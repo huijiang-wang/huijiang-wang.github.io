@@ -240,7 +240,7 @@ sitemap: true
       </thead>
       <tbody>
         <tr>
-          <td>2026</td>
+          <td>2026-2027</td>
           <td>Yijun Liu</td>
           <td>Semester Project, TUM&ndash;EPFL Double Degree</td>
         </tr>
