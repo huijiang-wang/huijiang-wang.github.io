@@ -241,6 +241,11 @@ sitemap: true
       <tbody>
         <tr>
           <td>2026</td>
+          <td>Yijun Liu</td>
+          <td>Semester Project, TUM&ndash;EPFL Double Degree</td>
+        </tr>
+        <tr>
+          <td>2026</td>
           <td>Baptiste Ferrer</td>
           <td>Semester Project, EPFL</td>
         </tr>

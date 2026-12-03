@@ -130,6 +130,21 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
           </div>
         </div>
       </article>
+
+      <article class="hj-affiliation-card">
+        <img
+          class="hj-affiliation-logo"
+          src="{{ '/assets/img/logos/cambridge-logo.png' | relative_url }}"
+          alt="University of Cambridge logo"
+        >
+        <div class="hj-affiliation-body">
+          <div class="hj-affiliation-name">University of Cambridge</div>
+          <div class="hj-affiliation-meta">
+            <span>Marie Skłodowska-Curie ESR Fellow</span>
+            <span class="hj-affiliation-date">Jan 2021 - Mar 2024</span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 </div>
