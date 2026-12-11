@@ -185,7 +185,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
         <a href="{{ '/talks/#icra-2026-presentation-video' | relative_url }}">oral presentation</a> at IEEE ICRA 2026.
       </li>
       <li>
-        <strong>18-20 March 2026:</strong> As Program Chair, we organized the 6th
+        <strong>18-20 March 2026:</strong> I serve as Program Chair for the 6th
         <a href="https://embodied-intelligence.org/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
         conference.
       </li>
@@ -223,7 +223,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
         <a href="{{ '/talks/#icra-2026-presentation-video' | relative_url }}">oral presentation</a> at IEEE ICRA 2026.
       </li>
       <li>
-        <strong>18-20 March 2026:</strong> As Program Chair, we organized the 6th
+        <strong>18-20 March 2026:</strong> I serve as Program Chair for the 6th
         <a href="https://embodied-intelligence.org/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
         conference.
       </li>
