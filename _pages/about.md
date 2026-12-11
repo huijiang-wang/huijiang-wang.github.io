@@ -186,7 +186,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
       </li>
       <li>
         <strong>2 - 18-20 March 2026:</strong> I serve as Program Chair for the 6th
-        <a href="https://embodied-intelligence.org/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
+        <a href="https://embodied-intelligence.org/embodied-intelligence-conference-2026/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
         conference.
       </li>
       <li><strong>1 - 16 June 2026:</strong> This academic website was officially launched.</li>
@@ -225,7 +225,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
       </li>
       <li>
         <strong>2 - 18-20 March 2026:</strong> I serve as Program Chair for the 6th
-        <a href="https://embodied-intelligence.org/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
+        <a href="https://embodied-intelligence.org/embodied-intelligence-conference-2026/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
         conference.
       </li>
       <li><strong>1 - 16 June 2026:</strong> This academic website was officially launched.</li>
