@@ -156,7 +156,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
     <ul class="hj-news-list">
       <li class="hj-news-item-wrap">
         <span class="hj-news-entry">
-          <strong>November 2026:</strong>
+          <strong>5 - November 2026:</strong>
           <span
             >Our
             <a href="https://huijiang-wang.github.io/selfsensing-hand/" target="_blank" rel="noopener noreferrer">Self-Sensing Compliant Hand</a>
@@ -167,7 +167,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
       </li>
       <li class="hj-news-item-wrap">
         <span class="hj-news-entry">
-          <strong>August 2026:</strong>
+          <strong>4 - August 2026:</strong>
           <span
             >I serve as Guest Editor for
             <a
@@ -181,20 +181,21 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
         </span>
       </li>
       <li>
-        <strong>04 June 2026:</strong> I gave an
+        <strong>3 - 04 June 2026:</strong> I gave an
         <a href="{{ '/talks/#icra-2026-presentation-video' | relative_url }}">oral presentation</a> at IEEE ICRA 2026.
       </li>
       <li>
-        <strong>18-20 March 2026:</strong> I serve as Program Chair for the 6th
+        <strong>2 - 18-20 March 2026:</strong> I serve as Program Chair for the 6th
         <a href="https://embodied-intelligence.org/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
         conference.
       </li>
-      <li><strong>16 June 2026:</strong> This academic website was officially launched.</li>
+      <li><strong>1 - 16 June 2026:</strong> This academic website was officially launched.</li>
+      <li class="hj-news-loop-end" aria-hidden="true"></li>
     </ul>
     <ul class="hj-news-list" aria-hidden="true">
       <li class="hj-news-item-wrap">
         <span class="hj-news-entry">
-          <strong>November 2026:</strong>
+          <strong>5 - November 2026:</strong>
           <span
             >Our
             <a href="https://huijiang-wang.github.io/selfsensing-hand/" target="_blank" rel="noopener noreferrer">Self-Sensing Compliant Hand</a>
@@ -205,7 +206,7 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
       </li>
       <li class="hj-news-item-wrap">
         <span class="hj-news-entry">
-          <strong>August 2026:</strong>
+          <strong>4 - August 2026:</strong>
           <span
             >I serve as Guest Editor for
             <a
@@ -219,15 +220,16 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
         </span>
       </li>
       <li>
-        <strong>04 June 2026:</strong> I gave an
+        <strong>3 - 04 June 2026:</strong> I gave an
         <a href="{{ '/talks/#icra-2026-presentation-video' | relative_url }}">oral presentation</a> at IEEE ICRA 2026.
       </li>
       <li>
-        <strong>18-20 March 2026:</strong> I serve as Program Chair for the 6th
+        <strong>2 - 18-20 March 2026:</strong> I serve as Program Chair for the 6th
         <a href="https://embodied-intelligence.org/" target="_blank" rel="noopener noreferrer">Embodied Intelligence</a>
         conference.
       </li>
-      <li><strong>16 June 2026:</strong> This academic website was officially launched.</li>
+      <li><strong>1 - 16 June 2026:</strong> This academic website was officially launched.</li>
+      <li class="hj-news-loop-end" aria-hidden="true"></li>
     </ul>
   </div>
 </div>

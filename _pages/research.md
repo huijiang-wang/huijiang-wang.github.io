@@ -193,7 +193,7 @@ sitemap: true
       <tbody>
         <tr>
           <td>Program Chair</td>
-          <td>The 6th International Conference on Embodied Intelligence</td>
+          <td>The 6th <a href="https://embodied-intelligence.org/embodied-intelligence-conference-2026/" target="_blank" rel="noopener noreferrer">International Conference on Embodied Intelligence</a></td>
           <td>Online, 2026</td>
         </tr>
         <tr>
@@ -218,7 +218,7 @@ sitemap: true
         </tr>
         <tr>
           <td>Reviewer</td>
-          <td>T-RO; T-ASE; MMT; SORO; RA-L; AISY; ARR; EAAI; SciRep; ICRA; IROS; RoboSoft; ASR; Front. Robot. AI; Sensors</td>
+          <td>T-RO; T-SRO; T-ASE; MMT; SORO; RSS; RA-L; AISY; ARR; EAAI; SciRep; ICRA; IROS; RoboSoft; ASR; Front. Robot. AI; Sensors</td>
           <td>Selected journals and conferences</td>
         </tr>
       </tbody>
