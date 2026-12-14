@@ -11,6 +11,33 @@ sitemap: true
 
 <div class="hj-research-current">
   <article class="hj-research-featured">
+    <a class="hj-research-featured-media" href="https://huijiang-wang.github.io/phantac/" target="_blank" rel="noopener noreferrer">
+      <img
+        src="{{ '/assets/img/research/phantac-strawberry.jpg' | relative_url }}"
+        alt="The three sensorized phalanges of the PhanTac finger curling around a strawberry"
+        loading="lazy"
+        decoding="async"
+      >
+    </a>
+    <div class="hj-research-featured-body">
+      <span class="hj-research-tag">2026 &middot; IEEE/ASME T-MECH (Accepted)</span>
+      <h3 class="hj-research-featured-title">PhanTac</h3>
+      <p class="hj-research-featured-subtitle">A fully sensorized finger with phalanx-level 3D tactile sensing</p>
+      <p>
+        Fingertip-only sensors miss most of a real grasp: when a finger curls around a strawberry, its middle and proximal segments touch the fruit too.
+        PhanTac distributes magnetic 3D tactile sensing across all three phalanges&mdash;silicone skin with embedded magnets over flexible Hall-sensor
+        boards&mdash;and a neural network turns the field readings into each phalanx's contact location and three-axis force, reaching 94.6% mean
+        localization accuracy.
+      </p>
+      <p class="hj-research-keywords"><strong>Keywords:</strong> tactile sensing, anthropomorphic fingers, magnetic skin, distributed sensing</p>
+      <div class="hj-research-links" aria-label="Resources for PhanTac">
+        <a href="https://huijiang-wang.github.io/phantac/" target="_blank" rel="noopener noreferrer">Project page</a>
+        <a href="{{ '/publications/' | relative_url }}?paper=wang2026phantac">Publication</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="hj-research-featured">
     <a class="hj-research-featured-media" href="https://huijiang-wang.github.io/selfsensing-hand/" target="_blank" rel="noopener noreferrer">
       <img
         src="{{ '/assets/img/research/selfsensing-hand-teleop.jpg' | relative_url }}"
@@ -126,6 +153,7 @@ sitemap: true
 
       <h4 class="hj-research-subtitle">Selected papers</h4>
       <ul class="hj-research-paper-list">
+        <li><a href="{{ '/publications/' | relative_url }}?paper=wang2026phantac" title="PhanTac: A Fully Sensorized Anthropomorphic Finger with Phalanx-level Distributed 3D Tactile Sensing">IEEE/ASME T-MECH, 2026 (PhanTac)</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2026selfsensinghand" title="Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation">arXiv, 2026 (Self-Sensing Hand)</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2026anthropomorphism" title="Balancing Anthropomorphism and Task Specificity for Dexterous Hand Design">Embodied Intell. Conf., 2026</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2024cooperativepiano" title="Human-Robot Cooperative Piano Playing with Learning-Based Real-Time Music Accompaniment">IEEE T-RO, 2024</a></li>

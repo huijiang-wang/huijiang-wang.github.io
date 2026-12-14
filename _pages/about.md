@@ -154,6 +154,11 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
 <div class="hj-news-ticker" aria-label="Recent news" style="--hj-news-visible-items: 4">
   <div class="hj-news-ticker-track">
     <ul class="hj-news-list">
+      <li>
+        <strong>6 - December 2026:</strong> Our
+        <a href="https://huijiang-wang.github.io/phantac/" target="_blank" rel="noopener noreferrer">PhanTac</a> paper has been accepted at IEEE/ASME
+        Transactions on Mechatronics.
+      </li>
       <li class="hj-news-item-wrap">
         <span class="hj-news-entry">
           <strong>5 - November 2026:</strong>
@@ -193,6 +198,11 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
       <li class="hj-news-loop-end" aria-hidden="true"></li>
     </ul>
     <ul class="hj-news-list" aria-hidden="true">
+      <li>
+        <strong>6 - December 2026:</strong> Our
+        <a href="https://huijiang-wang.github.io/phantac/" target="_blank" rel="noopener noreferrer">PhanTac</a> paper has been accepted at IEEE/ASME
+        Transactions on Mechatronics.
+      </li>
       <li class="hj-news-item-wrap">
         <span class="hj-news-entry">
           <strong>5 - November 2026:</strong>
