@@ -23,12 +23,6 @@ sitemap: true
       <span class="hj-research-tag">2026 &middot; IEEE/ASME T-MECH (Accepted)</span>
       <h3 class="hj-research-featured-title">PhanTac</h3>
       <p class="hj-research-featured-subtitle">A fully sensorized finger with phalanx-level 3D tactile sensing</p>
-      <p>
-        Fingertip-only sensors miss most of a real grasp: when a finger curls around a strawberry, its middle and proximal segments touch the fruit too.
-        PhanTac distributes magnetic 3D tactile sensing across all three phalanges&mdash;silicone skin with embedded magnets over flexible Hall-sensor
-        boards&mdash;and a neural network turns the field readings into each phalanx's contact location and three-axis force, reaching 94.6% mean
-        localization accuracy.
-      </p>
       <p class="hj-research-keywords"><strong>Keywords:</strong> tactile sensing, anthropomorphic fingers, magnetic skin, distributed sensing</p>
       <div class="hj-research-links" aria-label="Resources for PhanTac">
         <a href="https://huijiang-wang.github.io/phantac/" target="_blank" rel="noopener noreferrer">Project page</a>
@@ -50,12 +44,6 @@ sitemap: true
       <span class="hj-research-tag">2026 &middot; arXiv preprint</span>
       <h3 class="hj-research-featured-title">Self-Sensing Compliant Hand</h3>
       <p class="hj-research-featured-subtitle">Speed-dictated shared force control in VR teleoperation</p>
-      <p>
-        In VR teleoperation the operator sees the object but cannot feel it. We show that the elastic transmission of a compliant, tendon-driven
-        anthropomorphic hand can itself act as the sensor: series springs in the tendons, read by potentiometers in the forearm, let the hand estimate
-        joint states and finger forces without finger-mounted sensors. A contact-aware shared controller then hands over to finger-level force control
-        whose set point is dictated by the operator's grasping speed.
-      </p>
       <p class="hj-research-keywords"><strong>Keywords:</strong> compliant hands, self-sensing, shared control, VR teleoperation</p>
       <div class="hj-research-links" aria-label="Resources for the Self-Sensing Compliant Hand">
         <a href="https://huijiang-wang.github.io/selfsensing-hand/" target="_blank" rel="noopener noreferrer">Project page</a>
@@ -78,11 +66,6 @@ sitemap: true
       <span class="hj-research-tag">2026 &middot; arXiv preprint</span>
       <h3 class="hj-research-featured-title">Modular Hand Design</h3>
       <p class="hj-research-featured-subtitle">Multi-parameter finger benchmarking and selection</p>
-      <p>
-        Dexterous hand design spans morphology, actuation, and sensing, judged by both task-agnostic and task-dependent metrics. We built a hand platform
-        whose fingers snap into a teleoperated hand, so candidate fingers&mdash;varying joints, bones, skin, and sensor placement&mdash;can be screened
-        with quantitative benchmarks before full-hand validation. The optimized hand improves multi-object grasping and light-bulb screwing.
-      </p>
       <p class="hj-research-keywords"><strong>Keywords:</strong> anthropomorphic hands, modular design, benchmarking, embodiment</p>
       <div class="hj-research-links" aria-label="Resources for Modular Hand Design">
         <a href="https://arxiv.org/abs/2606.11826" target="_blank" rel="noopener noreferrer">arXiv</a>
