@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://huijiang-wang.github.io/assets/shug/cactus.jpg" />
     <meta property="og:image:alt" content="The self-healing gripper lifting a potted cactus" />
     <link rel="icon" href="../assets/shug/mark.svg" />
-    <link rel="stylesheet" href="../assets/shug/style.css?v=7" />
+    <link rel="stylesheet" href="../assets/shug/style.css?v=8" />
     <script defer src="../assets/shug/project.js?v=6"></script>
   </head>
   <body>
@@ -236,10 +236,16 @@
             </div>
             <div class="frames">
               <div>
-                <svg class="micro" viewBox="440 6 150 314" role="img" aria-label="Microscope image of the initial cut">
+                <svg class="micro" viewBox="440 6 150 314" role="img" aria-label="Initial cut under a microscope, scale bar 500 micrometres">
                   <image href="../assets/shug/microscopy.jpg" width="1031" height="654" />
+                  <!-- Fig. 7C: the 500 μm bar spans 14.1 image units between tick centres. -->
+                  <g class="scale-bar" transform="translate(480 300)">
+                    <rect x="-32" y="-27" width="64" height="38" rx="5" />
+                    <text y="-10" text-anchor="middle">500 μm</text>
+                    <path d="M-7.05 0h14.1M-7.05-3v6M7.05-3v6" />
+                  </g>
                 </svg>
-                <span>Initial cut</span>
+                <span>Initial cut <strong title="Initial scar length from Fig. 7A">≈ 6.3 mm</strong></span>
               </div>
               <div>
                 <svg class="micro" id="sample" viewBox="875 335 150 314" role="img" aria-label="The cut has closed after 9 minutes">
