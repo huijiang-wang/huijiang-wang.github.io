@@ -107,19 +107,56 @@ movie.addEventListener("timeupdate", () => {
 document.querySelector(".chapters").hidden = false;
 
 const stages = document.querySelectorAll(".cycle button");
-const descriptions = document.querySelectorAll("#cycle-detail p");
+const cycleDetail = document.querySelector("#cycle-detail");
+const descriptions = cycleDetail.querySelectorAll("p");
 const preview = document.querySelector(".stage-preview");
+const cycleToggle = document.querySelector("#cycle-toggle");
+let stageIndex = 0;
+let cycleTimer;
+let cycleVisible = false;
+let cyclePaused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function showStage(index) {
+  stageIndex = index;
   preview.replaceChildren(stages[index].querySelector("svg").cloneNode(true));
   stages.forEach((stage, i) => {
     stage.setAttribute("aria-pressed", i === index);
     descriptions[i].hidden = i !== index;
   });
 }
+
+function scheduleCycle() {
+  clearInterval(cycleTimer);
+  if (cyclePaused || !cycleVisible || document.hidden) return;
+  cycleTimer = setInterval(() => showStage((stageIndex + 1) % stages.length), 2000);
+}
+
+function setCyclePaused(value) {
+  cyclePaused = value;
+  cycleDetail.setAttribute("aria-live", value ? "polite" : "off");
+  cycleToggle.querySelector("use").setAttribute("href", value ? "#play" : "#pause");
+  cycleToggle.querySelector("span").textContent = value ? "Play" : "Pause";
+  scheduleCycle();
+}
+
 stages.forEach((button, index) => {
-  button.addEventListener("click", () => showStage(index));
+  button.addEventListener("click", () => {
+    setCyclePaused(true);
+    showStage(index);
+  });
 });
+cycleToggle.addEventListener("click", () => setCyclePaused(!cyclePaused));
+cycleToggle.hidden = false;
 showStage(0);
+setCyclePaused(cyclePaused);
+document.addEventListener("visibilitychange", scheduleCycle);
+new IntersectionObserver(
+  ([entry]) => {
+    cycleVisible = entry.intersectionRatio >= 0.4;
+    scheduleCycle();
+  },
+  { threshold: 0.4 }
+).observe(document.querySelector(".cycle"));
 
 const copy = document.querySelector("#copy-bib");
 const citation = document.querySelector("#citation");
