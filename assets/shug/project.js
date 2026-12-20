@@ -164,3 +164,35 @@ function updateNavigation() {
 window.addEventListener("scroll", updateNavigation, { passive: true });
 window.addEventListener("resize", updateNavigation);
 updateNavigation();
+
+// Keep a separate session number for SHUG, using the personal site's counter service.
+async function displayVisitorNumber() {
+  if (location.hostname !== "huijiang-wang.github.io") return;
+  const key = "huijiang-wang-github-io-shug-visits";
+  const visitor = document.querySelector("#visitor");
+  let number;
+  try {
+    number = Number(sessionStorage.getItem(key));
+  } catch {
+    // Storage may be disabled in private browsing.
+  }
+  if (!Number.isSafeInteger(number) || number <= 0) {
+    const response = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${key}`, {
+      cache: "no-store",
+      referrerPolicy: "no-referrer",
+    });
+    if (!response.ok) return;
+    number = Number((await response.json()).value);
+    if (!Number.isSafeInteger(number) || number <= 0) return;
+    try {
+      sessionStorage.setItem(key, String(number));
+    } catch {
+      // The current number can still be shown.
+    }
+  }
+  visitor.querySelector("strong").textContent = number.toLocaleString("en-US");
+  visitor.hidden = false;
+}
+displayVisitorNumber().catch(() => {
+  // Leave the counter hidden when its service is unreachable.
+});
