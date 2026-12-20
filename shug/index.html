@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Self-Healing Universal Gripper (SHUG)</title>
+    <title>SHUG: Self-Healing Universal Gripper</title>
     <meta name="theme-color" content="#f8f8f0" />
     <meta
       name="description"
       content="SHUG is a soft robotic gripper that detects leaks, heals punctures and grips again. See how its polymer skin can be recast into a new gripper."
     />
     <link rel="canonical" href="https://huijiang-wang.github.io/shug/" />
-    <meta property="og:title" content="Self-Healing Universal Gripper (SHUG)" />
+    <meta property="og:title" content="SHUG: Self-Healing Universal Gripper" />
     <meta
       property="og:description"
       content="A soft robot with a skin that heals and can be remoulded for reuse. Research by Huijiang Wang and colleagues."
@@ -19,8 +19,8 @@
     <meta property="og:image" content="https://huijiang-wang.github.io/assets/shug/cactus.jpg" />
     <meta property="og:image:alt" content="The self-healing gripper lifting a potted cactus" />
     <link rel="icon" href="../assets/shug/mark.svg" />
-    <link rel="stylesheet" href="../assets/shug/style.css?v=5" />
-    <script defer src="../assets/shug/project.js?v=4"></script>
+    <link rel="stylesheet" href="../assets/shug/style.css?v=6" />
+    <script defer src="../assets/shug/project.js?v=6"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -70,7 +70,9 @@
               <img src="../assets/shug/imec.svg" alt="imec" width="373" height="112" />
             </div>
             <p class="kicker">Sustainable soft robotics</p>
-            <h1 id="title"><em>Self-Healing</em> Universal <span>Gripper (SHUG)</span></h1>
+            <h1 id="title">
+              <span>SHUG: <em>Self-Healing</em></span> <span>Universal Gripper</span>
+            </h1>
             <div class="byline">
               <p class="authors">
                 <a href="../">Huijiang Wang¹</a>, <span>Seppe Terryn²˒³</span>, <span>Zhanwei Wang²</span>, <span>Guy Van Assche³</span>,
@@ -94,19 +96,24 @@
               >
             </div>
           </div>
-          <figure class="specimen">
-            <img
-              src="../assets/shug/cactus.jpg"
-              width="600"
-              height="1179"
-              alt="The SHUG prototype lifting a potted cactus by gripping its spines with an amber polymer membrane"
-              fetchpriority="high"
-            />
-            <figcaption>
-              <a class="tag membrane" href="#healing">Self-Healing<br />membrane</a>
-              <a class="tag spines" href="#grasping">Cactus<br />spines</a>
-            </figcaption>
-          </figure>
+          <div class="showcase">
+            <figure class="specimen">
+              <img
+                src="../assets/shug/cactus.jpg"
+                width="600"
+                height="1179"
+                alt="The SHUG prototype lifting a potted cactus by gripping its spines with an amber polymer membrane"
+                fetchpriority="high"
+              />
+              <figcaption>
+                <a class="tag membrane" href="#healing">Self-Healing<br />membrane</a>
+                <a class="tag spines" href="#grasping">Cactus<br />spines</a>
+              </figcaption>
+            </figure>
+            <blockquote class="quote">
+              <p>“SHUG can grasp a cactus and heal a puncture,” Dr Huijiang Wang said. “Even a torn skin can be remoulded for reuse.”</p>
+            </blockquote>
+          </div>
         </div>
       </section>
 
@@ -158,9 +165,6 @@
             </div>
           </a>
         </div>
-        <blockquote class="wrap quote">
-          <p>“SHUG can grasp a cactus and heal a puncture,” Dr Huijiang Wang said. “Even a torn skin can be remoulded for reuse.”</p>
-        </blockquote>
       </div>
 
       <section id="grasping" class="chapter">
@@ -169,8 +173,8 @@
           <div class="split">
             <h2>How SHUG <em>regains its grip</em></h2>
             <p>
-              A vacuum locks the steel beads together around an object. A puncture breaks the seal. After healing, SHUG recovered nearly all its
-              original holding force.
+              A vacuum locks the steel beads together around an object. A puncture breaks the seal. Once the skin heals, SHUG can grip the object
+              again.
             </p>
           </div>
           <ol class="sequence">
@@ -254,7 +258,10 @@
           <div class="text">
             <p class="kicker">03 &nbsp; / &nbsp; Recycling</p>
             <h2>A <em>second life</em> for the skin</h2>
-            <p>We recast a torn skin into a new one. The gripper worked as well as before.</p>
+            <p>
+              When microscale self-healing can’t close a large tear, we switch to macroscale recycling. We remove SHUG’s damaged skin, melt it down
+              and recast it.
+            </p>
           </div>
           <figure class="cycle" aria-label="Reprocessing the polymer skin, clockwise from the top">
             <svg class="arrows" viewBox="0 0 500 500" aria-hidden="true">
@@ -308,7 +315,7 @@
               </li>
             </ol>
             <div class="stage-preview" aria-hidden="true"></div>
-            <figcaption id="cycle-detail" aria-live="polite">
+            <figcaption id="cycle-detail" aria-live="off">
               <p>A · Torn skin</p>
               <p hidden>B · Clean skin</p>
               <p hidden>C · Viscous polymer</p>
@@ -316,7 +323,13 @@
               <p hidden>E · New membrane</p>
             </figcaption>
           </figure>
-          <p class="guide">Select a stage to enlarge it.</p>
+          <div class="guide">
+            <span>Select a stage to enlarge it.</span>
+            <button type="button" id="cycle-toggle" aria-controls="cycle-detail" hidden>
+              <svg aria-hidden="true"><use href="#pause" /></svg>
+              <span>Pause</span>
+            </button>
+          </div>
         </div>
       </section>
 
