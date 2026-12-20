@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070e1b">
+  <meta name="description" content="Explore the JCPB Hand from CREATE Lab at EPFL. Rotate the three-dimensional assembly, inspect the index finger and watch physical grasp tests.">
+  <title>JCPB Hand — CREATE Lab · EPFL</title>
+  <link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/index-BEaA-2FA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-dqxx1u.css">
+</head>
+<body>
+  <main>
+    <section id="overview" class="hero">
+      <header class="bar wrap">
+        <a class="brand" href="#overview"><span>JCPB</span> Hand</a>
+        <nav id="nav" aria-label="Main">
+          <a class="current" href="#overview">Overview</a>
+          <a href="#assembly">Hand Assembly</a>
+          <a href="#design">Design</a>
+          <a href="#demos">Demos</a>
+          <a href="#publication">Publication</a>
+        </nav>
+        <a class="lab" href="https://www.epfl.ch/labs/create/" target="_blank" rel="noopener"><img src="./epfl.png" width="90" height="26" alt="EPFL"></a>
+        <button id="menu" class="bare" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-icon="menu"></button>
+      </header>
+      <div class="hero-body wrap">
+        <div class="intro">
+          <h1><span>JCPB</span> Hand</h1>
+          <p class="sub">Modular Design and Evaluation of Tendon-Driven Fingers and Soft Skins for Anthropomorphic Robotic Hands</p>
+          <div class="byline"><a href="https://huijiang-wang.github.io/" target="_blank" rel="noopener">Huijiang Wang<sup>‡</sup></a><a href="https://www.antaresz.com/" target="_blank" rel="noopener">Yu Zhang<sup>‡</sup></a><a href="https://people.epfl.ch/josie.hughes/?lang=en" target="_blank" rel="noopener">Josie Hughes</a></div>
+          <p class="contribution"><sup>‡</sup> Equal contribution</p>
+          <p class="affiliation">CREATE Lab<br>Swiss Federal Institute of Technology in Lausanne (EPFL)<br>CH-1015 Lausanne, Switzerland</p>
+          <div class="links">
+            <a class="button primary" href="https://arxiv.org/abs/2606.11826" target="_blank" rel="noopener"><i data-icon="paper"></i>Paper</a>
+            <a class="button" href="#demos"><i data-icon="play"></i>Video</a>
+            <button id="cite" class="button"><i data-icon="quote"></i>BibTeX</button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <img id="poster" src="./poster.jpg" alt="CAD assembly of the JCPB robotic hand, from wrist to fingertips">
+          <canvas id="hand" aria-label="Interactive JCPB Hand. Drag or use arrow keys to rotate. Space pauses or resumes." tabindex="0"></canvas>
+          <div class="callouts" id="callouts"></div>
+          <div class="drag-label"><i data-icon="orbit"></i>Drag to rotate</div>
+          <button id="toggle" class="button" aria-label="Play animation" hidden><i data-icon="play"></i>Play</button>
+          <div id="static-message" hidden>Still view</div>
+        </div>
+        <p class="acronym"><strong>JCPB</strong> = <span><b>J</b>oint-<b>C</b>oupled</span> with <b>P</b>ulley and <b>B</b>earings</p>
+      </div>
+    </section>
+
+    <section id="assembly" class="wrap" aria-labelledby="assembly-title">
+      <span id="panel" aria-hidden="true"></span>
+      <h2 id="assembly-title"><small>01</small> Hand Assembly</h2>
+      <div class="pair">
+        <article>
+          <h3>Exploded view</h3>
+          <div id="exploded">
+            <img src="./media/exploded.jpg" loading="lazy" alt="Separated finger segments, palm and wrist">
+            <canvas id="scrub" aria-label="Exploded assembly"></canvas>
+          </div>
+          <label class="separate"><span>Assembled</span>
+            <input aria-label="Assembly separation" type="range" id="spread" min="0" max="100" value="100">
+            <span>Exploded</span>
+          </label>
+        </article>
+        <article>
+          <h3>Real test (Kapandji)</h3>
+          <video id="kapandji" muted controls playsinline loop preload="metadata" poster="./media/kapandji.jpg" src="./media/kapandji.mp4" aria-label="Kapandji test, simultaneous front and side views"></video>
+        </article>
+      </div>
+    </section>
+
+    <section id="design" class="content wrap">
+      <div class="eyebrow"><small>02</small><i></i>Design</div>
+      <h2>From AH to JCPB</h2>
+      <p class="lead">We developed JCPB in three steps, starting with the AH finger. We kept the motor, cable drive, finger dimensions and joint locations the same across all four designs to compare grip force, how closely each finger followed an object’s shape and how quickly it reopened.</p>
+      <ol class="evolution">
+        <li><h3>AH</h3><p>A single tendon bends two flexible TPU joints. Each joint can bend independently.</p></li>
+        <li><h3>JC</h3><p>We added a passive tendon so the fingertip joint (DIP) follows the middle joint (PIP).</p></li>
+        <li><h3>JCP</h3><p>We routed the driving tendon around a pulley in the middle phalanx, so two strands pull across the joint.</p></li>
+        <li><h3>JCPB</h3><p>We kept the coupling and pulley and replaced the TPU flexures with ball bearings. An elastic cord straightens the finger.</p></li>
+      </ol>
+      <figure class="paper-figure">
+        <a href="./media/figure-2.png" target="_blank" rel="noopener"><img loading="lazy" width="2600" height="1664" src="./media/figure-2.png" alt="Figure 2. (a) AH, JC, JCP and JCPB tendon paths. (b) Fabricated finger modules. (c) The JCPB Hand. (d) Exploded view of the modular finger–palm interface."></a>
+        <figcaption><b>Fig. 2</b> Four finger designs, the fabricated modules and their integration into the JCPB Hand. <a href="./media/figure-2.png" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
+      </figure>
+      <div class="comparison" id="geometry">
+        <h3>How the joints changed</h3>
+        <p class="lead">In AH, each TPU plate bends to form a joint. In JCPB, a pair of bearings defines each rotation axis. Compared with JCP, JCPB opened faster after release but followed object contours less closely. We chose JCPB for the skin tests and the complete hand.</p>
+        <figure class="paper-figure">
+          <a href="./media/joint-geometry.png" target="_blank" rel="noopener"><img loading="lazy" width="2494" height="1190" src="./media/joint-geometry.png" alt="Figure 1. Half-sections of AH and JCPB showing the tendon paths, joint construction and forces at each joint."></a>
+          <figcaption><b>Fig. 1</b> AH and JCPB finger sections, tendon routing and joint force geometry. Dimensions in millimeters. <a href="./media/joint-geometry.png" target="_blank" rel="noopener">Enlarge ↗</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="content wrap" id="demos">
+      <div class="eyebrow"><small>03</small><i></i>Demonstrations</div>
+      <h2>Grasp tests</h2>
+      <div class="video-layout">
+        <video id="demo" controls playsinline preload="none" poster="./media/V1.jpg" src="./media/V1.mp4" aria-label="Object grasp tests"></video>
+        <div class="playlist">
+          <button class="selected" aria-pressed="true" data-film="V1"><small>01</small>Different objects<i data-icon="play"></i></button>
+          <button aria-pressed="false" data-film="V2"><small>02</small>Multiple objects<i data-icon="play"></i></button>
+          <button aria-pressed="false" data-film="V3"><small>03</small>Water bottle<i data-icon="play"></i></button>
+        </div>
+      </div>
+    </section>
+    <section class="content wrap" id="publication">
+      <div class="eyebrow"><small>04</small><i></i>Publication</div>
+      <h2>Modular Anthropomorphic Hand Design via Multi-Parameter Finger Benchmarking and Selection</h2>
+      <div class="byline"><a href="https://www.antaresz.com/" target="_blank" rel="noopener">Yu Zhang<sup>*</sup></a><a href="https://huijiang-wang.github.io/" target="_blank" rel="noopener">Huijiang Wang<sup>*</sup></a><a href="https://people.epfl.ch/josie.hughes/?lang=en" target="_blank" rel="noopener">Josie Hughes</a></div>
+      <p class="note"><em>arXiv preprint arXiv:2606.11826</em>, 2026 &nbsp; · &nbsp; <sup>*</sup> Equal contribution</p>
+      <div class="links">
+        <a class="button primary" href="https://arxiv.org/abs/2606.11826" target="_blank" rel="noopener"><i data-icon="paper"></i>Read paper</a>
+        <a href="./JCPB-Hand.bib" download class="button"><i data-icon="download"></i>Download .bib</a>
+      </div>
+      <section id="bibtex" aria-labelledby="bib-heading">
+        <h3 id="bib-heading">BibTeX</h3>
+        <div class="bib-panel">
+          <button class="button copy" aria-label="Copy BibTeX" aria-live="polite"><i data-icon="copy"></i>Copy</button>
+          <pre id="citation"></pre>
+        </div>
+      </section>
+      <aside id="related">
+        <h3>Related work</h3>
+        <p>H. Wang et al., “PhanTac: A Fully Sensorized Anthropomorphic Finger with Phalanx-level Distributed 3D Tactile Sensing,” <em>IEEE/ASME Transactions on Mechatronics</em>, 2026. <a href="https://doi.org/10.1109/TMECH.2026.3764770" target="_blank" rel="noopener">doi:10.1109/TMECH.2026.3764770 <i data-icon="upRight"></i></a></p>
+        <p>H. Wang et al., “Self-Sensing Compliant Anthropomorphic Hand for Speed-Dictated Shared Force Control in Teleoperation,” <em>arXiv preprint</em>, 2026. <a href="https://arxiv.org/abs/2611.32937" target="_blank" rel="noopener">arXiv:2611.32937 <i data-icon="upRight"></i></a></p>
+      </aside>
+    </section>
+  </main>
+  <section id="contact" class="wrap">
+    <div><h3>CREATE Lab · EPFL</h3><a href="mailto:huijiang.wang@epfl.ch">huijiang.wang@epfl.ch <i data-icon="upRight"></i></a></div>
+  </section>
+  <footer class="wrap">
+    <div id="visitors">You are Visitor No. <strong id="visitor-no">–</strong></div>
+    <a href="#overview" class="text-link">Back to top ↑</a>
+  </footer>
+  <dialog id="dialog">
+    <form method="dialog"><button aria-label="Close" class="bare" data-icon="close"></button></form>
+    <div id="cite-panel"><h3>Cite the arXiv preprint</h3><pre></pre>
+      <div class="links"><button class="button copy"><i data-icon="copy"></i>Copy BibTeX</button>
+      <a class="button" href="./JCPB-Hand.bib" download><i data-icon="download"></i>Download .bib</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

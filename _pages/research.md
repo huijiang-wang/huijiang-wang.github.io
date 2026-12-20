@@ -54,7 +54,7 @@ sitemap: true
   </article>
 
   <article class="hj-research-featured">
-    <a class="hj-research-featured-media hj-research-featured-media-light" href="{{ '/assets/img/research/modular-hand.jpg' | relative_url }}" target="_blank" rel="noopener noreferrer" title="Open full figure">
+    <a class="hj-research-featured-media hj-research-featured-media-light" href="https://huijiang-wang.github.io/jcpb-hand/" target="_blank" rel="noopener noreferrer" aria-label="JCPB Hand project page">
       <img
         src="{{ '/assets/img/research/modular-hand.jpg' | relative_url }}"
         alt="Finger module designs, fabricated finger modules, the assembled modular hand, and a CAD rendering of the modular finger-palm interface with interchangeable finger modules"
@@ -68,6 +68,7 @@ sitemap: true
       <p class="hj-research-featured-subtitle">Multi-parameter finger benchmarking and selection</p>
       <p class="hj-research-keywords"><strong>Keywords:</strong> anthropomorphic hands, modular design, benchmarking, embodiment</p>
       <div class="hj-research-links" aria-label="Resources for Modular Hand Design">
+        <a href="https://huijiang-wang.github.io/jcpb-hand/" target="_blank" rel="noopener noreferrer">Project page</a>
         <a href="https://arxiv.org/abs/2606.11826" target="_blank" rel="noopener noreferrer">arXiv</a>
         <a href="{{ '/publications/' | relative_url }}?paper=zhang2026modularhand">Publication</a>
       </div>
