@@ -1,6 +1,18 @@
-// Figure 7C contains eight measured frames at unequal intervals. The two
-// panels before these frames show the intact sample and the blade.
-const times = ["00:00", "05:10", "06:00", "06:36", "07:10", "08:04", "08:26", "09:00"];
+// Each 150 x 314 window in Fig. 7C is registered to the same texture around
+// the cut. The last frame shifts to the right by about 25 source pixels.
+// Approximate remaining scar lengths (mm) read at the eight markers in Fig. 7A.
+const frames = [
+  { time: "00:00", x: 440, y: 6, length: 6.3 },
+  { time: "05:10", x: 647.1, y: 5.7, length: 6.2 },
+  { time: "06:00", x: 849.4, y: 5.7, length: 5.8 },
+  { time: "06:36", x: 20.2, y: 334.4, length: 5.3 },
+  { time: "07:10", x: 227, y: 334.8, length: 4.1 },
+  { time: "08:04", x: 434.4, y: 334.8, length: 2.6 },
+  { time: "08:26", x: 642.8, y: 334.6, length: 1.8 },
+  { time: "09:00", x: 875, y: 335.1, length: 0 },
+];
+const closure = document.querySelector("#closure");
+const closureValue = document.querySelector("#closure-value");
 const slider = document.querySelector("#time");
 const sample = document.querySelector("#sample");
 const elapsed = document.querySelector("#elapsed");
@@ -12,20 +24,24 @@ let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let resumeAfter = 0;
 
 function showFrame(index) {
+  const { time, x, y, length } = frames[index];
+  const percent = Math.round(100 * (1 - length / frames[0].length));
   slider.value = index;
-  slider.setAttribute("aria-valuetext", times[index]);
-  elapsed.value = times[index];
-  sample.style.backgroundPosition = `${0.3 + ((index + 2) % 5) * 24.86}% ${index < 3 ? 6 : 94}%`;
-  sample.setAttribute("aria-label", "Polymer sample after " + times[index] + " of heating");
+  slider.setAttribute("aria-valuetext", `${time}, ${percent}% closed`);
+  elapsed.value = time;
+  sample.setAttribute("viewBox", `${x} ${y} 150 314`);
+  sample.setAttribute("aria-label", "Polymer sample after " + time + " of heating");
+  closure.value = percent;
+  closureValue.textContent = percent + "% closed";
 }
 
 function scheduleFrame() {
   clearTimeout(timer);
   if (paused || !visible || dragging || document.hidden) return;
-  const delay = slider.valueAsNumber === times.length - 1 ? 2000 : 1000;
+  const delay = slider.valueAsNumber === frames.length - 1 ? 2000 : 1000;
   timer = setTimeout(
     () => {
-      showFrame((slider.valueAsNumber + 1) % times.length);
+      showFrame((slider.valueAsNumber + 1) % frames.length);
       scheduleFrame();
     },
     Math.max(delay, resumeAfter - performance.now())
@@ -60,10 +76,9 @@ slider.addEventListener("input", () => {
   holdFrame();
 });
 document.addEventListener("visibilitychange", scheduleFrame);
-showFrame(paused ? times.length - 1 : 0);
+showFrame(paused ? frames.length - 1 : 0);
 setPaused(paused);
 document.querySelector(".controls").hidden = false;
-document.querySelector("#hint").hidden = false;
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   scheduleFrame();
@@ -93,14 +108,18 @@ document.querySelector(".chapters").hidden = false;
 
 const stages = document.querySelectorAll(".cycle button");
 const descriptions = document.querySelectorAll("#cycle-detail p");
-stages.forEach((button, index) => {
-  button.addEventListener("click", () => {
-    stages.forEach((stage, i) => {
-      stage.setAttribute("aria-pressed", i === index);
-      descriptions[i].hidden = i !== index;
-    });
+const preview = document.querySelector(".stage-preview");
+function showStage(index) {
+  preview.replaceChildren(stages[index].querySelector("svg").cloneNode(true));
+  stages.forEach((stage, i) => {
+    stage.setAttribute("aria-pressed", i === index);
+    descriptions[i].hidden = i !== index;
   });
+}
+stages.forEach((button, index) => {
+  button.addEventListener("click", () => showStage(index));
 });
+showStage(0);
 
 const copy = document.querySelector("#copy-bib");
 const citation = document.querySelector("#citation");
