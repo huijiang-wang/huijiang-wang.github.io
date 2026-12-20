@@ -79,14 +79,14 @@ sitemap: true
 
 <div class="hj-research-grid">
   <article class="hj-research-card">
-    <div class="hj-research-card-media">
+    <a class="hj-research-card-media" href="{{ '/shug/' | relative_url }}" aria-label="SHUG — Self-healing Universal Gripper project page">
       <img
         src="{{ '/assets/img/research/intelligent-soft-robot.jpg' | relative_url }}"
         alt="Self-healing soft robotic grippers featured on the cover of Advanced Intelligent Systems"
         loading="lazy"
         decoding="async"
       >
-    </div>
+    </a>
     <div class="hj-research-card-body">
       <h3 class="hj-research-card-title">Soft &amp; Sensorised Grippers</h3>
       <p>
@@ -100,7 +100,7 @@ sitemap: true
       <ul class="hj-research-paper-list">
         <li><a href="{{ '/publications/' | relative_url }}?paper=trehan2026eitgripper" title="An EIT-based Sensorised Universal Jamming Gripper for Intrinsic Localisation and Object Detection">IEEE/RSJ IROS, 2026</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2025selfclosing" title="Self-Closing Suction Grippers for Industrial Grasping via Form-Flexible Design">IEEE RA-P, 2025</a></li>
-        <li><a href="{{ '/publications/' | relative_url }}?paper=wang2023selfhealinggripper" title="Self-Regulated Self-Healing Robotic Gripper for Resilient and Adaptive Grasping">Adv. Intell. Syst., 2023 (Universal Gripper)</a> <span>(Issue Cover)</span></li>
+        <li><a href="{{ '/shug/' | relative_url }}" title="SHUG — Self-Regulated Self-Healing Robotic Gripper for Resilient and Adaptive Grasping">Adv. Intell. Syst., 2023 (Universal Gripper)</a> <span>(Issue Cover)</span></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2023suctioncups" title="Self-Closing and Self-Healing Multi-Material Suction Cups for Energy-Efficient Vacuum Grippers">Adv. Intell. Syst., 2023 (Suction Cup)</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=legrand2024variablestiffness" title="A Variable Stiffness Anthropomorphic Finger Through Embodied Intelligence Design">IEEE RA-L, 2024</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2026fibresensor" title="Integrated Sensing and Colour Expression of Spatial Status Using a Fibre Optic Sensor Pair">Opt. Laser Technol., 2026</a></li>
@@ -114,6 +114,7 @@ sitemap: true
         <a href="{{ '/talks/#icra-2026-presentation-video' | relative_url }}">ICRA26 oral</a>
       </div>
     </div>
+
   </article>
 
   <article class="hj-research-card">
@@ -151,6 +152,7 @@ sitemap: true
         <a href="https://www.eng.cam.ac.uk/news/research-human-robot-cooperative-piano-playing-hits-high-note-ai-conference" target="_blank" rel="noopener noreferrer">Cambridge feature</a>
       </div>
     </div>
+
   </article>
 
   <article class="hj-research-card">
@@ -186,6 +188,7 @@ sitemap: true
         <a href="{{ '/talks/' | relative_url }}">Talks</a>
       </div>
     </div>
+
   </article>
 </div>
 
