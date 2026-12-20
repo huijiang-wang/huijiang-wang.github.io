@@ -380,12 +380,6 @@ h1 em {
 .principles h2 {
   letter-spacing: -0.025em;
 }
-.principles p {
-  margin-top: 5px;
-  max-width: 26ch;
-  line-height: 1.45;
-  color: var(--slate);
-}
 
 .chapter {
   padding-block: clamp(64px, 6.7vw, 96px);
@@ -455,11 +449,8 @@ h1 em {
 .sequence li:nth-child(5) {
   --x: 99.6%;
 }
-.note {
-  max-width: 82ch;
-  margin-top: 32px;
-}
 #healing {
+  padding-block: clamp(38px, 4vw, 64px);
   background: #153e33;
   color: #dce8db;
 }
@@ -481,33 +472,61 @@ h1 em {
   border-top: 1px solid #f8f8f033;
   padding-top: 20px;
 }
+.experiment {
+  width: min(100%, 460px);
+  margin-inline: auto;
+}
+.healing-meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  color: var(--paper);
+  font-weight: 600;
+}
+#closure-value {
+  color: #ffa7be;
+  font-variant-numeric: tabular-nums;
+}
+#closure {
+  appearance: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 10px;
+  background: #426359;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  accent-color: #ff92af;
+}
+#closure::-webkit-progress-bar {
+  background: #426359;
+}
+#closure::-webkit-progress-value {
+  background: #ff92af;
+}
+#closure::-moz-progress-bar {
+  background: #ff92af;
+}
 .frames {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
 .frames > div {
-  position: relative;
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .micro {
+  display: block;
+  overflow: hidden;
   width: 100%;
-  aspect-ratio: 198/278;
-  background: url("microscopy.jpg") 50% 6%/520.7% auto no-repeat;
+  height: auto;
+  aspect-ratio: 150 / 314;
   border-radius: 10px;
-}
-#sample {
-  background-position: 99.8% 94%;
-}
-.frames span,
-.frames output {
-  position: absolute;
-  left: 14px;
-  bottom: 14px;
-  color: #fff;
-  background: #10261de3;
-  border-radius: 5px;
-  padding: 4px 11px;
-  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
 }
 .controls:not([hidden]) {
   display: flex;
@@ -535,7 +554,8 @@ h1 em {
   accent-color: #fa88ac;
 }
 .experiment figcaption {
-  margin-top: 14px;
+  margin-top: 10px;
+  text-align: center;
   color: #c0d2c9;
 }
 
@@ -592,6 +612,20 @@ header nav a span + span {
   border: 1px solid #99ad9d;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
+}
+@media (min-width: 901px) {
+  .progress a:first-child {
+    height: auto;
+    margin-top: -4.5em;
+  }
+  .progress a:first-child span {
+    height: auto;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    border-radius: 1em;
+    padding-block: 0;
+    padding-inline: 0.65em;
+  }
 }
 .progress [aria-current] span,
 .progress a:hover span {
@@ -690,37 +724,30 @@ video {
   --y: 12%;
   --tx: 70%;
   --ty: 18%;
-  --bg: 0% 0%;
 }
 .cycle li:nth-child(2) {
   --x: 86.14%;
   --y: 38.26%;
   --tx: 87%;
   --ty: 58.8%;
-  --bg: 31.4% 0%;
 }
 .cycle li:nth-child(3) {
   --x: 72.34%;
   --y: 80.74%;
   --tx: 51%;
   --ty: 88%;
-  --bg: 100% 99.8%;
-  --scale: 595%;
 }
 .cycle li:nth-child(4) {
   --x: 27.66%;
   --y: 80.74%;
   --tx: 15%;
   --ty: 64%;
-  --bg: 32% 94%;
 }
 .cycle li:nth-child(5) {
   --x: 13.86%;
   --y: 38.26%;
   --tx: 26%;
   --ty: 21%;
-  --bg: 1.8% 63%;
-  --scale: 775%;
 }
 .cycle button,
 .cycle li span {
@@ -733,39 +760,54 @@ video {
   left: var(--x);
   width: 20%;
   aspect-ratio: 1;
+  background: var(--paper);
   border: 3px solid var(--paper);
-  border-radius: 50%;
-  background: url("recasting.png") var(--bg) / var(--scale, 490%) auto no-repeat;
+  border-radius: 8px;
   box-shadow: 0 0 0 1px var(--line);
-  color: white;
-  font-weight: 700;
-  display: grid;
-  align-content: end;
-  justify-content: start;
   padding: 0;
-  isolation: isolate;
 }
-.cycle button::before {
-  content: "";
+.stage-preview {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  background: var(--ink);
-  width: 1.85em;
-  height: 1.85em;
-  border-radius: 50%;
-  z-index: -1;
+  width: 34%;
+  aspect-ratio: 1;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
-.cycle button {
-  line-height: 1.85em;
-  text-indent: 0.55em;
+.cycle button svg,
+.stage-preview svg {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.cycle svg.portrait {
+  width: auto;
+  height: 100%;
+}
+.cycle button b {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translate(-45%, 45%);
+  background: var(--ink);
+  color: white;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 50%;
 }
 .cycle button[aria-pressed="true"],
 .cycle button:hover {
   box-shadow: 0 0 0 3px var(--accent);
 }
-.cycle button[aria-pressed="true"]::before,
-.cycle button:hover::before {
+.cycle button[aria-pressed="true"] b,
+.cycle button:hover b {
   background: var(--accent);
 }
 .cycle li span {
@@ -788,18 +830,14 @@ video {
   color: #235d82;
 }
 #cycle-detail {
-  text-align: center;
   position: absolute;
-  top: 50%;
+  top: 63%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 44%;
-  line-height: 1.4;
-}
-#cycle-detail strong {
-  display: block;
-  margin-bottom: 0.55em;
+  transform: translateX(-50%);
   color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+  width: 46%;
 }
 #publication {
   background: #e9efe3;
@@ -1090,10 +1128,6 @@ footer > a {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .principles p {
-    max-width: none;
-    margin-top: 4px;
-  }
   .chapter {
     padding: 52px 0;
   }
@@ -1121,9 +1155,6 @@ footer > a {
   }
   .sequence span {
     margin-bottom: 10px;
-  }
-  .note {
-    margin-top: 25px;
   }
   .chapters button {
     min-height: 44px;
@@ -1162,28 +1193,27 @@ footer > a {
     display: inline;
   }
   .cycle {
-    margin-bottom: 10em;
+    margin-bottom: 4em;
+  }
+  .stage-preview {
+    top: 48%;
+    width: 38%;
   }
   #cycle-detail {
-    top: calc(100% + 2em);
-    left: 0;
-    transform: none;
+    top: calc(100% + 1.45em);
     width: 100%;
   }
-  .cycle button::before {
-    width: 1.55em;
-    height: 1.55em;
-  }
-  .cycle button {
-    line-height: 1.55em;
-    text-indent: 0.4em;
+  .cycle button b {
+    width: 1.45em;
+    height: 1.45em;
+    transform: translate(-35%, 35%);
   }
   .cycle li span {
     max-width: 29%;
     padding: 2px;
   }
   .cycle li:nth-child(3) span {
-    max-width: 31%;
+    max-width: 70%;
   }
   .cycle li:nth-child(1) {
     --tx: 77%;
@@ -1195,7 +1225,7 @@ footer > a {
   }
   .cycle li:nth-child(3) {
     --tx: 50%;
-    --ty: 97%;
+    --ty: calc(91% + 1.4em);
   }
   .cycle li:nth-child(4) {
     --tx: 13%;
@@ -1204,14 +1234,6 @@ footer > a {
   .cycle li:nth-child(5) {
     --tx: 26%;
     --ty: 17%;
-  }
-  .cycle::after {
-    content: "";
-    position: absolute;
-    inset: 38%;
-    background: url("mark.svg") center/90% no-repeat;
-    opacity: 0.8;
-    z-index: -1;
   }
 }
 @media (max-width: 420px) {
