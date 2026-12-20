@@ -1107,6 +1107,32 @@ video {
   user-select: all;
   color: var(--ink);
 }
+.related {
+  margin-top: 2.5em;
+  color: var(--ink);
+}
+.related p {
+  margin-top: 1em;
+  text-wrap: pretty;
+}
+.related p + p {
+  border-top: 1px solid var(--line);
+  padding-top: 1em;
+}
+.related a {
+  color: var(--dark-accent);
+  font-weight: 600;
+}
+.related a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.related .doi {
+  font-weight: 400;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
 footer {
   justify-content: space-between;
   gap: 24px;
