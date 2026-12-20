@@ -6,7 +6,7 @@
   --accent: #c73a64;
   --dark-accent: #a8274d;
   --body: clamp(16px, 1.25vw, 18px);
-  --title: clamp(36px, 4.7vw, 66px);
+  --title: clamp(34px, 4.25vw, 62px);
   --bar: 78px;
   scroll-padding-top: var(--bar);
   scroll-behavior: smooth;
@@ -197,11 +197,24 @@ footer > a,
   min-height: clamp(520px, 42vw, 650px);
 }
 .intro {
-  padding: 76px 0;
+  padding: clamp(32px, 3.4vw, 56px) 0;
   width: 60%;
 }
 .intro > * {
   width: fit-content;
+}
+.institutions {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.3vw, 36px);
+  margin-bottom: clamp(24px, 2.2vw, 34px);
+}
+.institutions img {
+  width: auto;
+  height: clamp(34px, 3.05vw, 46px);
+}
+.institutions img:last-child {
+  height: clamp(25px, 2.25vw, 34px);
 }
 .kicker {
   display: flex;
@@ -219,7 +232,7 @@ footer > a,
   background: var(--accent);
 }
 h1 {
-  margin: 24px 0;
+  margin: 16px 0 22px;
   line-height: 1.05;
   letter-spacing: -0.036em;
   word-spacing: 0.05em;
@@ -227,11 +240,53 @@ h1 {
 h1 em {
   display: block;
 }
-.lead {
-  max-width: min(40vw, 500px);
-  line-height: 1.55;
+h1 span,
+.byline h2 span,
+.authors span,
+.authors a {
+  white-space: nowrap;
+}
+.byline {
+  max-width: 90%;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.byline h2 {
+  font-weight: 700;
+  text-wrap: balance;
+}
+.authors {
+  margin: 13px 0;
+  text-wrap: balance;
+}
+.authors a {
+  font-weight: bold;
+  color: var(--dark-accent);
+}
+.byline ol {
+  list-style: none;
+  padding: 0;
   color: var(--slate);
-  letter-spacing: -0.015em;
+}
+.byline li {
+  padding-left: 1em;
+  text-indent: -1em;
+}
+.byline li::before {
+  display: inline-block;
+  width: 1em;
+  text-indent: 0;
+  color: var(--dark-accent);
+  font-weight: bold;
+}
+.byline li:first-child::before {
+  content: "¹";
+}
+.byline li:nth-child(2)::before {
+  content: "²";
+}
+.byline li:nth-child(3)::before {
+  content: "³";
 }
 .actions {
   flex-wrap: wrap;
@@ -352,7 +407,7 @@ h1 em {
 .principles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  padding-block: clamp(34px, 3vw, 53px);
+  padding-block: clamp(26px, 2.35vw, 38px);
 }
 .principles a {
   display: flex;
@@ -379,6 +434,20 @@ h1 em {
 }
 .principles h2 {
   letter-spacing: -0.025em;
+}
+.principles p {
+  margin-top: 4px;
+  line-height: 1.35;
+  color: var(--slate);
+  text-wrap: balance;
+}
+.quote {
+  margin-block: 0;
+  padding-block: 1.3em;
+  border-top: 1px solid var(--line);
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .chapter {
@@ -553,11 +622,6 @@ h1 em {
   height: 40px;
   accent-color: #fa88ac;
 }
-.experiment figcaption {
-  margin-top: 10px;
-  text-align: center;
-  color: #c0d2c9;
-}
 
 header nav a span + span {
   display: none;
@@ -694,12 +758,12 @@ video {
   align-items: center;
   justify-content: space-between;
 }
-.recycling h2 em {
-  display: block;
-}
 .guide {
-  color: var(--dark-accent);
-  font-weight: 600;
+  grid-column: 2;
+  color: #666b67;
+  font-size: 0.85em;
+  margin-top: 1em;
+  text-align: center;
 }
 .cycle {
   position: relative;
@@ -915,10 +979,10 @@ footer {
 footer small {
   text-align: center;
   color: var(--slate);
+  font-variant-numeric: tabular-nums;
 }
-footer small a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+footer strong {
+  color: var(--dark-accent);
 }
 footer > a {
   flex: none;
@@ -956,9 +1020,6 @@ footer > a {
   .recycling {
     display: block;
   }
-  .recycling h2 em {
-    display: inline;
-  }
   .cycle {
     width: min(100%, 620px);
     margin: 32px auto 0;
@@ -974,8 +1035,8 @@ footer > a {
   .intro {
     padding-block: 48px;
   }
-  .lead {
-    max-width: 42vw;
+  .byline {
+    max-width: 86%;
   }
   .tag {
     --reach: 2.6vw;
@@ -1027,7 +1088,7 @@ footer > a {
 @media (max-width: 810px) {
   :root {
     --bar: 104px;
-    --title: clamp(30px, 10.1vw, 54px);
+    --title: clamp(26px, 8.2vw, 54px);
     --body: 16px;
   }
   .bar {
@@ -1061,11 +1122,20 @@ footer > a {
   }
   .intro {
     width: 88%;
-    padding: 46px 0 32px;
+    padding: 32px 0;
     text-align: center;
   }
   .intro > * {
     margin-inline: auto;
+  }
+  .institutions {
+    gap: min(4vw, 26px);
+  }
+  .institutions img {
+    height: min(8.25vw, 42px);
+  }
+  .institutions img:last-child {
+    height: min(6vw, 31px);
   }
   .kicker {
     gap: 8px;
@@ -1080,8 +1150,21 @@ footer > a {
   h1 {
     margin: 20px auto;
   }
-  .lead {
-    max-width: 440px;
+  h1 em {
+    display: inline;
+  }
+  .byline {
+    max-width: 530px;
+    text-wrap: balance;
+  }
+  .byline ol {
+    text-align: left;
+    width: fit-content;
+    margin: 0 auto;
+    text-wrap: pretty;
+  }
+  .byline li + li {
+    margin-top: 5px;
   }
   .actions {
     gap: 10px;
@@ -1179,13 +1262,12 @@ footer > a {
     gap: 15px;
     padding-block: 24px;
   }
-  footer small {
-    order: 1;
-    text-align: left;
-    width: 100%;
-  }
 }
 @media (max-width: 580px) {
+  footer small {
+    order: 1;
+    width: 100%;
+  }
   header nav a span:first-child {
     display: none;
   }

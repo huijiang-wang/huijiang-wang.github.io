@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SHUG | Self-healing Universal Gripper</title>
+    <title>Self-healing Universal Gripper (SHUG)</title>
     <meta name="theme-color" content="#f8f8f0" />
     <meta
       name="description"
       content="SHUG is a soft robotic gripper that detects leaks, heals punctures and grips again. See how its polymer skin can be recast into a new gripper."
     />
     <link rel="canonical" href="https://huijiang-wang.github.io/shug/" />
-    <meta property="og:title" content="SHUG | Self-healing Universal Gripper" />
+    <meta property="og:title" content="Self-healing Universal Gripper (SHUG)" />
     <meta
       property="og:description"
       content="A soft robot with a skin that heals and can be remoulded for reuse. Research by Huijiang Wang and colleagues."
@@ -19,8 +19,8 @@
     <meta property="og:image" content="https://huijiang-wang.github.io/assets/shug/cactus.jpg" />
     <meta property="og:image:alt" content="The self-healing gripper lifting a potted cactus" />
     <link rel="icon" href="../assets/shug/mark.svg" />
-    <link rel="stylesheet" href="../assets/shug/style.css?v=3" />
-    <script defer src="../assets/shug/project.js?v=3"></script>
+    <link rel="stylesheet" href="../assets/shug/style.css?v=4" />
+    <script defer src="../assets/shug/project.js?v=4"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -61,9 +61,25 @@
       <section id="overview" aria-labelledby="title">
         <div class="wrap hero">
           <div class="intro">
+            <div class="institutions">
+              <img src="../assets/shug/cambridge.svg" alt="University of Cambridge" width="2363" height="492" />
+              <img src="../assets/shug/vub.svg" alt="Vrije Universiteit Brussel" width="126" height="59" />
+              <img src="../assets/shug/imec.svg" alt="imec" width="373" height="112" />
+            </div>
             <p class="kicker">Sustainable soft robotics</p>
-            <h1 id="title"><em>Self-healing</em> Universal Gripper</h1>
-            <p class="lead">SHUG can grasp a cactus and heal a puncture. Even a torn skin can be remoulded for reuse.</p>
+            <h1 id="title"><em>Self-healing</em> Universal <span>Gripper (SHUG)</span></h1>
+            <div class="byline">
+              <h2>Self-Regulated Self-Healing <span>Robotic Gripper</span> for Resilient and Adaptive Grasping</h2>
+              <p class="authors">
+                <a href="../">Huijiang Wang¹</a>, <span>Seppe Terryn²˒³</span>, <span>Zhanwei Wang²</span>, <span>Guy Van Assche³</span>,
+                <span>Fumiya Iida¹</span> and <span>Bram Vanderborght²</span>
+              </p>
+              <ol aria-label="Author affiliations">
+                <li>Bio-Inspired Robotics Lab, University of Cambridge</li>
+                <li>BruBotics, Vrije Universiteit Brussel and imec</li>
+                <li>Physical Chemistry and Polymer Science, Vrije Universiteit Brussel</li>
+              </ol>
+            </div>
             <div class="actions">
               <a class="button primary" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202300223" target="_blank" rel="noopener"
                 >Read paper <svg aria-hidden="true"><use href="#out" /></svg
@@ -106,23 +122,35 @@
                 <path d="M25 45a7 7 0 1 0 14 0M10 37v-9m-4 4 4-4 4 4m40 5v-9m-4 4 4-4 4 4" />
               </g>
             </svg>
-            <h2>Adaptive grasp</h2>
+            <div>
+              <h2>Adaptive grasp</h2>
+              <p>The skin fits varied shapes.</p>
+            </div>
           </a>
           <a href="#healing">
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <path d="M25 27H8v25h18l5-7-4-5 5-7-4-6zm14 0h17v25H32l5-7-4-5 5-7-4-6z" />
               <path class="spot" d="M23 20c-6-6 5-8 0-14m10 14c-6-6 5-8 0-14m10 14c-6-6 5-8 0-14M13 39h9m-4-4 4 4-4 4m33-4h-9m4-4-4 4 4 4" />
             </svg>
-            <h2>Autonomous healing</h2>
+            <div>
+              <h2>Autonomous healing</h2>
+              <p>Heat seals punctures.</p>
+            </div>
           </a>
           <a href="#recycling">
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <path d="M10 34a22 22 0 0 1 40-15m0-10v11H39M54 30a22 22 0 0 1-40 15m0 10V44h11" />
               <path class="spot" d="M24 38c-5-17 10-13 19-19 0 16-4 23-17 21m-4 3 13-13" />
             </svg>
-            <h2>Material reuse</h2>
+            <div>
+              <h2>Material reuse</h2>
+              <p>Torn skins can be recast.</p>
+            </div>
           </a>
         </div>
+        <blockquote class="wrap quote">
+          <p>“SHUG can grasp a cactus and heal a puncture,” Dr Huijiang Wang said. “Even a torn skin can be remoulded for reuse.”</p>
+        </blockquote>
       </div>
 
       <section id="grasping" class="chapter">
@@ -185,7 +213,7 @@
             <div class="healing-meter">
               <label for="closure">Healing progress</label>
               <span id="closure-value">100% closed</span>
-              <progress id="closure" value="100" max="100" aria-describedby="closure-source"></progress>
+              <progress id="closure" value="100" max="100" aria-label="Estimated cut closure"></progress>
             </div>
             <div class="frames">
               <div>
@@ -207,7 +235,6 @@
               </button>
               <input type="range" id="time" aria-label="Sample heating time" min="0" max="7" value="7" step="1" />
             </div>
-            <figcaption id="closure-source">Estimated from scar length (Fig. 7A).</figcaption>
           </figure>
         </div>
       </section>
@@ -216,9 +243,8 @@
         <div class="wrap recycling">
           <div class="text">
             <p class="kicker">03 &nbsp; / &nbsp; Recycling</p>
-            <h2>A second life <em>for the skin</em></h2>
+            <h2>A <em>second life</em> for the skin</h2>
             <p>We recast a torn skin into a new one. The gripper worked as well as before.</p>
-            <p class="guide">Select a stage to enlarge it.</p>
           </div>
           <figure class="cycle" aria-label="Reprocessing the polymer skin, clockwise from the top">
             <svg class="arrows" viewBox="0 0 500 500" aria-hidden="true">
@@ -280,6 +306,7 @@
               <p hidden>E · New membrane</p>
             </figcaption>
           </figure>
+          <p class="guide">Select a stage to enlarge it.</p>
         </div>
       </section>
 
@@ -340,10 +367,7 @@
     </main>
     <footer class="wrap">
       <a href="../research/">← Back to Research</a>
-      <small
-        >Research images from <a href="https://doi.org/10.1002/aisy.202300223">Wang et al. (2023)</a>, Figs. 1, 5, 7 and 9, cropped for display.
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small
-      >
+      <small id="visitor" hidden>Visitor No. <strong></strong></small>
       <a href="#overview"
         >Top <svg aria-hidden="true"><use href="#up" /></svg
       ></a>
