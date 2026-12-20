@@ -19,10 +19,8 @@
     <meta property="og:image" content="https://huijiang-wang.github.io/assets/shug/cactus.jpg" />
     <meta property="og:image:alt" content="The self-healing gripper lifting a potted cactus" />
     <link rel="icon" href="../assets/shug/mark.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="../assets/shug/newsreader.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="../assets/shug/newsreader-italic.woff2" crossorigin />
-    <link rel="stylesheet" href="../assets/shug/style.css" />
-    <script defer src="../assets/shug/project.js"></script>
+    <link rel="stylesheet" href="../assets/shug/style.css?v=2" />
+    <script defer src="../assets/shug/project.js?v=2"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,23 +28,34 @@
       <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" /></symbol>
       <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="4" /></symbol>
       <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M4 16H3V3h13v1" />
+      </symbol>
     </svg>
     <a class="skip" href="#overview">Skip to project</a>
     <header>
       <div class="wrap bar">
         <a href="#overview" class="brand"><img src="../assets/shug/mark.svg" alt="" width="39" height="39" />SHUG</a>
         <nav aria-label="Project">
-          <a href="#overview" aria-current="location">Overview</a>
-          <a href="#grasping">Grasping</a>
-          <a href="#healing">Self-healing</a>
-          <a href="#recycling">Recycling</a>
-          <a href="#publication">Publication</a>
+          <a href="#overview" aria-current="location"><span>Overview</span><span>Home</span></a>
+          <a href="#grasping"><span>Grasping</span><span>Grasp</span></a>
+          <a href="#healing"><span>Self-healing</span><span>Heal</span></a>
+          <a href="#recycling"><span>Recycling</span><span>Reuse</span></a>
+          <a href="#publication"><span>Publication</span><span>Paper</span></a>
         </nav>
         <a class="profile" href="../"
           >Huijiang Wang <svg aria-hidden="true"><use href="#out" /></svg
         ></a>
       </div>
     </header>
+    <nav class="progress" aria-label="Section progress">
+      <a href="#overview" aria-label="Overview" aria-current="location"><span>00</span></a>
+      <a href="#grasping" aria-label="01 Grasping"><span>01</span></a>
+      <a href="#healing" aria-label="02 Self-healing"><span>02</span></a>
+      <a href="#recycling" aria-label="03 Recycling"><span>03</span></a>
+      <a href="#publication" aria-label="04 Publication"><span>04</span></a>
+    </nav>
 
     <main>
       <section id="overview" aria-labelledby="title">
@@ -61,8 +70,11 @@
               <a class="button primary" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202300223" target="_blank" rel="noopener"
                 >Read paper <svg aria-hidden="true"><use href="#out" /></svg
               ></a>
-              <a class="button" href="https://www.youtube.com/watch?v=96Zf6kjGASw" target="_blank" rel="noopener"
+              <a class="button" href="#demo"
                 ><svg aria-hidden="true"><use href="#play" /></svg> Watch demo</a
+              >
+              <a class="button" href="#bibtex"
+                ><svg aria-hidden="true"><use href="#copy" /></svg> BibTeX</a
               >
             </div>
           </div>
@@ -128,7 +140,7 @@
         <div class="wrap">
           <p class="kicker">01 &nbsp; / &nbsp; Grasping</p>
           <div class="split">
-            <h2>What happens when <em>a spine gets through?</em></h2>
+            <h2>When a spine <em>gets through</em></h2>
             <p>
               Loose steel beads let the soft skin wrap around an object. A vacuum then presses the beads together, locking the shape in place. A
               single puncture can break that vacuum and loosen the grip.
@@ -145,6 +157,29 @@
             In the holding force test, the punctured gripper could no longer hold the test piece. After healing, it recovered nearly all of its
             original holding force.
           </p>
+          <div id="demo">
+            <video
+              id="movie"
+              controls
+              playsinline
+              preload="metadata"
+              poster="../assets/shug/demo-poster.jpg"
+              src="../assets/shug/demo.mp4"
+              width="1920"
+              height="1080"
+              aria-label="SHUG demonstration of grasping, damage and recovery"
+            >
+              <a href="../assets/shug/demo.mp4">View the SHUG demonstration</a>
+            </video>
+            <div class="chapters" hidden>
+              <h3>SHUG in action</h3>
+              <button type="button" data-time="0"><span>00:00</span> Adaptive grasping</button>
+              <button type="button" data-time="28"><span>00:28</span> Puncture</button>
+              <button type="button" data-time="42"><span>00:42</span> Loss of grip</button>
+              <button type="button" data-time="51"><span>00:51</span> Self-healing</button>
+              <button type="button" data-time="70"><span>01:10</span> Recovery</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -152,7 +187,7 @@
         <div class="wrap split">
           <div class="text">
             <p class="kicker">02 &nbsp; / &nbsp; Self-healing</p>
-            <h2>How the skin <em>heals.</em></h2>
+            <h2>How the skin <em>heals</em></h2>
             <p>
               When the sensor detects a leak, the robot turns the gripper upside down. The steel beads settle against an internal heater and carry
               heat to the skin.
@@ -174,7 +209,7 @@
               </div>
               <div>
                 <div class="micro" id="sample" role="img" aria-label="The cut has closed after 9 minutes"></div>
-                <output id="elapsed" for="time">09:00</output>
+                <output id="elapsed" for="time" aria-live="off">09:00</output>
               </div>
             </div>
             <div class="controls" hidden>
@@ -184,44 +219,68 @@
               <input type="range" id="time" aria-label="Sample heating time" min="0" max="7" value="7" step="1" />
             </div>
             <figcaption>
-              Microscopy of a heated polymer sample. <span hidden id="hint">Drag to compare eight recorded frames (min:s).</span>
+              Eight microscope images of the same cut, recorded at uneven intervals. <span hidden id="hint">Drag to compare frames (min:s).</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
       <section id="recycling" class="chapter">
-        <div class="wrap">
-          <p class="kicker">03 &nbsp; / &nbsp; Recycling</p>
-          <div class="split">
-            <h2>A second life for <em>the same material.</em></h2>
+        <div class="wrap recycling">
+          <div class="text">
+            <p class="kicker">03 &nbsp; / &nbsp; Recycling</p>
+            <h2>A second life <em>for the skin</em></h2>
             <p>
-              A large tear can leave the edges too far apart to heal on their own. We removed the damaged skin and cast a new one from the same
-              polymer. The rebuilt gripper performed as well as the original in our tests.
+              When a tear is too wide to heal, we can still recover the polymer. We removed the damaged skin, remoulded it and fitted the new skin to
+              the gripper.
             </p>
+            <p>The rebuilt gripper performed as well as the original in our tests. The steel beads can also go back into service.</p>
+            <p class="guide">Select a photograph to explore the five stages in Figure 9.</p>
           </div>
-          <ol class="cycle">
-            <li>
-              <span role="img" aria-label="Amber gripper skin with a deep tear"></span>
-              <h3>Remove</h3>
-              Separate the torn skin from the reusable steel beads.
-            </li>
-            <li>
-              <span role="img" aria-label="The cleaned membrane lying in a tray"></span>
-              <h3>Heat</h3>
-              Clean and dry the polymer, then heat it to 150 °C until it flows.
-            </li>
-            <li>
-              <span role="img" aria-label="Reprocessed polymer spread evenly in the tray"></span>
-              <h3>Recast</h3>
-              Pour the polymer into a mould to give the skin its shape.
-            </li>
-            <li>
-              <span role="img" aria-label="A researcher holding the new gripper cover next to the mould"></span>
-              <h3>Reuse</h3>
-              Fit the new skin to the gripper and return it to service.
-            </li>
-          </ol>
+          <figure class="cycle" aria-label="Reprocessing the polymer skin, clockwise from the top">
+            <svg class="arrows" viewBox="0 0 500 500" aria-hidden="true">
+              <defs>
+                <g id="arc">
+                  <path d="M250 60A190 190 0 0 1 401.74 135.66" />
+                  <path d="M390 132l12 4-1-13" />
+                </g>
+              </defs>
+              <use href="#arc" />
+              <use href="#arc" transform="rotate(72 250 250)" class="hot" />
+              <use href="#arc" transform="rotate(144 250 250)" class="hot" />
+              <use href="#arc" transform="rotate(216 250 250)" class="cool" />
+              <use href="#arc" transform="rotate(288 250 250)" />
+            </svg>
+            <ol>
+              <li>
+                <button type="button" aria-pressed="true" aria-controls="cycle-detail" aria-label="A. Torn skin">A</button>
+                <span>Wash &amp; dry</span>
+              </li>
+              <li>
+                <button type="button" aria-pressed="false" aria-controls="cycle-detail" aria-label="B. Clean skin">B</button>
+                <span class="hot">Heat to<br />150 °C</span>
+              </li>
+              <li>
+                <button type="button" aria-pressed="false" aria-controls="cycle-detail" aria-label="C. Viscous polymer">C</button>
+                <span class="hot">Isothermal hold</span>
+              </li>
+              <li>
+                <button type="button" aria-pressed="false" aria-controls="cycle-detail" aria-label="D. Uniform melt">D</button>
+                <span class="cool">Controlled cooling</span>
+              </li>
+              <li>
+                <button type="button" aria-pressed="false" aria-controls="cycle-detail" aria-label="E. New membrane">E</button>
+                <span>Reuse</span>
+              </li>
+            </ol>
+            <figcaption id="cycle-detail" aria-live="polite">
+              <p><strong>A · Torn skin</strong>Remove the torn membrane and set the steel beads aside for reuse.</p>
+              <p hidden><strong>B · Clean skin</strong>Wash and dry the polymer, then place it in a non-stick tray.</p>
+              <p hidden><strong>C · Viscous polymer</strong>At 150 °C the polymer network breaks down enough for the material to flow.</p>
+              <p hidden><strong>D · Uniform melt</strong>Hold the temperature steady until the melt is uniform, then pour it into a mould.</p>
+              <p hidden><strong>E · New membrane</strong>During controlled cooling, bonds reform in the mould. Fit the new skin to the gripper.</p>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -238,14 +297,14 @@
             <p class="kicker">04 &nbsp; / &nbsp; Cover article</p>
             <h2>Self-Regulated Self-Healing Robotic Gripper for Resilient and Adaptive Grasping</h2>
             <p><a href="../">Huijiang Wang</a>, Seppe Terryn, Zhanwei Wang, Guy Van Assche, Fumiya Iida and Bram Vanderborght</p>
-            <p><i>Advanced Intelligent Systems</i> 5 (12), 2300223 · 2023</p>
+            <p>Advanced Intelligent Systems 5 (12), 2300223 · 2023</p>
             <div class="actions">
               <a class="button primary" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aisy.202300223" target="_blank" rel="noopener"
                 >Read on Wiley <svg aria-hidden="true"><use href="#out" /></svg
               ></a>
-              <a class="button" href="../assets/shug/shug.bib" download
-                >Download BibTeX <svg class="down" aria-hidden="true"><use href="#up" /></svg
-              ></a>
+              <a class="button" href="#bibtex"
+                ><svg aria-hidden="true"><use href="#copy" /></svg> BibTeX</a
+              >
             </div>
             <a
               class="story"
@@ -255,6 +314,28 @@
               >Read the University of Cambridge feature <svg aria-hidden="true"><use href="#out" /></svg
             ></a>
           </div>
+        </div>
+        <div id="bibtex" class="wrap">
+          <div class="bib-heading">
+            <h3>BibTeX</h3>
+            <button id="copy-bib" type="button" aria-label="Copy BibTeX" hidden>
+              <svg aria-hidden="true"><use href="#copy" /></svg>
+              <span aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <pre id="citation">
+@article{wang2023selfhealinggripper,
+  title   = {Self-Regulated Self-Healing Robotic Gripper for Resilient and Adaptive Grasping},
+  author  = {Wang, Huijiang and Terryn, Seppe and Wang, Zhanwei and Van Assche, Guy and Iida, Fumiya and Vanderborght, Bram},
+  journal = {Advanced Intelligent Systems},
+  year    = {2023},
+  volume  = {5},
+  number  = {12},
+  pages   = {2300223},
+  doi     = {10.1002/aisy.202300223},
+  url     = {https://doi.org/10.1002/aisy.202300223}
+}</pre
+          >
         </div>
       </section>
     </main>
