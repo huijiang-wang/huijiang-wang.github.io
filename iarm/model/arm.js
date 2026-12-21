@@ -392,7 +392,7 @@
       camera.updateMatrixWorld();
       plot.clearRect(0, 0, w, h);
       plot.lineCap = "round";
-      const scale = Math.min(w, h) / 1500;
+      const scale = w / (camera.right - camera.left);
       function screen(v) {
         const p = v.project(camera);
         return [((1 + p.x) * w) / 2, ((1 - p.y) * h) / 2];
@@ -408,34 +408,60 @@
         plot.lineTo(...b);
         plot.stroke();
       }
-      stroke(point(arm, 0, 0, -75), point(arm, 0, 0, -10), 100, "#63839c");
-      const corners = [
-        [0, -173, -429],
-        [0, 173, -429],
-        [0, 173, -75],
-        [0, -173, -75],
-      ].map((a) => point(arm, ...a));
-      plot.beginPath();
-      corners.forEach((p) => plot.lineTo(...p));
-      plot.closePath();
-      plot.fillStyle = "#f3f2f0";
-      plot.fill();
-      plot.strokeStyle = "#858190";
-      plot.lineWidth = 3 * scale;
-      plot.stroke();
-      for (let i = 0; i < 7; i++) stroke(point(arm, 0, 30 - 17 * i, -370), point(arm, 0, 30 - 17 * i, -130), 6, "#92909a");
-      stroke(point(arm, 0, 100, -370), point(arm, 0, 100, -210), 10, "#cc0054");
-      for (const { seg } of joints) {
-        const a = point(seg, 0, 0, 0),
-          b = point(seg, 0, 0, 150);
-        stroke(a, b, 44, "#716d7a");
-        stroke(point(seg, 0, 0, 31), point(seg, 0, 0, 119), 72, paths[0].visible ? "#e7e6ed" : "#fdfbf9");
-        stroke(a, a, 32, indicator.parent === seg ? "#ad0058" : "#ec5889");
+      function face(vertices, fill) {
+        plot.beginPath();
+        for (const v of vertices) plot.lineTo(...point(arm, ...v));
+        plot.closePath();
+        plot.fillStyle = fill;
+        plot.fill();
+        plot.strokeStyle = "#aaa6b1";
+        plot.lineWidth = 2 * scale;
+        plot.stroke();
       }
+      for (const z of [-380, -134]) stroke(point(arm, 126, -187, z - 18), point(arm, 126, -187, z + 18), 20, "#585363");
+      face(
+        [
+          [-175, -178, -80],
+          [-175, 178, -80],
+          [175, 178, -80],
+          [175, -178, -80],
+        ],
+        "#f5f4f1"
+      );
+      face(
+        [
+          [-175, 178, -435],
+          [175, 178, -435],
+          [175, 178, -80],
+          [-175, 178, -80],
+        ],
+        "#fffefc"
+      );
+      face(
+        [
+          [175, -178, -435],
+          [175, 178, -435],
+          [175, 178, -80],
+          [175, -178, -80],
+        ],
+        "#e2e1e5"
+      );
+      for (let i = 0; i < 10; i++) stroke(point(arm, 176, 22 - 14 * i, -362), point(arm, 176, 22 - 14 * i, -160), 6, "#777584");
+      stroke(point(arm, 176, 100, -245), point(arm, 176, 100, -160), 9, "#cc0054");
+      stroke(point(arm, 0, 0, -72), point(arm, 0, 0, -45), 109, "#95909d");
+      stroke(point(arm, 0, 0, -40), point(arm, 0, 0, -10), 78, "#5d5966");
+      for (const { seg } of joints) {
+        const pt = (z) => point(seg, 0, 0, z);
+        stroke(pt(0), pt(150), 39, "#6a6573");
+        stroke(pt(42), pt(108), 81, "#b8b6c0");
+        stroke(pt(42), pt(108), 76, paths[0].visible ? "#eceaf0" : "#fdfcf9");
+        stroke(pt(0), pt(0), 17, "#d31160");
+      }
+      stroke(point(tool, 0, 0, 0), point(jaw, 0, 0, 0), 42, "#5d5966");
       paths.forEach((path, k) => {
         if (!path.visible) return;
         const curves = path.geometry.parameters.path.curves;
-        for (const part of curves) stroke(screen(part.v1.clone()), screen(part.v2.clone()), 6, "#" + leadColor[k].toString(16));
+        for (const part of curves) stroke(screen(part.v1.clone()), screen(part.v2.clone()), 6, "#" + leadColor[k].toString(16).padStart(6, "0"));
       });
       for (const d of [-1, 1]) {
         stroke(point(jaw, 0, 0, 0), point(jaw, 0, d * 63, 45), 22, "#d20b5f");
