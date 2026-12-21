@@ -157,14 +157,14 @@ sitemap: true
   </article>
 
   <article class="hj-research-card">
-    <div class="hj-research-card-media">
+    <a class="hj-research-card-media" href="{{ '/piano-octaves/' | relative_url }}" aria-label="Piano Octaves — upper-limb coordination project page">
       <img
         src="{{ '/assets/img/research/group3-new.png' | relative_url }}"
         alt="Bio-inspired embodied control and human-robot cooperative piano-playing frameworks"
         loading="lazy"
         decoding="async"
       >
-    </div>
+    </a>
     <div class="hj-research-card-body">
       <h3 class="hj-research-card-title">Bio-Inspired Design &amp; Control</h3>
       <p>
@@ -177,7 +177,7 @@ sitemap: true
       <h4 class="hj-research-subtitle">Selected papers</h4>
       <ul class="hj-research-paper-list">
         <li><a href="{{ '/publications/' | relative_url }}?paper=zhang2026modularhand" title="Modular Anthropomorphic Hand Design via Multi-Parameter Finger Benchmarking and Selection">arXiv, 2026 (Hand Design)</a></li>
-        <li><a href="{{ '/publications/' | relative_url }}?paper=wang2023upperlimbs" title="Coordinating Upper Limbs for Octave Playing on the Piano via Neuro-Musculoskeletal Modeling">Bioinspir. Biomim., 2023</a></li>
+        <li><a href="{{ '/piano-octaves/' | relative_url }}" title="Coordinating Upper Limbs for Octave Playing on the Piano via Neuro-Musculoskeletal Modeling">Bioinspir. Biomim., 2023 (Piano Octaves)</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2023selforganization" title="Self-Organization in Piano Playing: Why Pattern Transition?">Embodied Intell. Conf., 2023</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=wang2024emotionalalignment" title="Emotional Alignment for Human-Robot Cooperation in Musical Tasks">Embodied Intell. Conf., 2024</a></li>
         <li><a href="{{ '/publications/' | relative_url }}?paper=zhang2023locomotion" title="Adaptive Locomotion Learning for Quadruped Robots by Combining DRL with a Cosine Oscillator Based Rhythm Controller">Appl. Sci., 2023</a></li>
