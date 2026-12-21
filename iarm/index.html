@@ -83,13 +83,23 @@
               loop
               playsinline
               poster="media/pla.webp"
-              src="media/pla.mp4"
-              aria-label="六节机械臂与走线透视 · Six-joint arm and exploded cable detail"
+              src="media/mechanism.mp4"
+              aria-label="六节机械臂、线缆与丝杠驱动 · Arm, cable routing and lead screw drive"
+              aria-describedby="step"
+              id="overview"
             ></video>
-            <figcaption><span id="progress" aria-hidden="true"></span><span id="step"></span></figcaption>
-            <button class="round" id="motion" aria-label="暂停动画 Pause">
-              <svg><use href="#stop" /></svg>
-            </button>
+            <figcaption>
+              <div class="scenes" role="group" aria-label="动画章节 · Animation chapters">
+                <button data-start="0" aria-controls="overview" data-en="Motion">臂身</button>
+                <button data-start="6.4" aria-controls="overview" data-en="Cables">走线</button>
+                <button id="drive-box" data-start="16" aria-controls="overview" data-en="Drive box">控制箱</button>
+                <button data-start="20.3" aria-controls="overview" data-en="Screw">丝杠</button>
+                <button class="round" id="motion" aria-controls="overview" aria-label="暂停动画 Pause">
+                  <svg><use href="#stop" /></svg>
+                </button>
+              </div>
+              <div id="step"><span lang="zh-CN">六个关节协同抬升机械臂</span><span lang="en">Six joints lift the arm together.</span></div>
+            </figcaption>
           </figure>
         </div>
         <div class="specs wrap">
@@ -208,7 +218,7 @@
           <div class="lab">
             <div class="stage">
               <canvas id="model" role="img" aria-label="六关节运动学模型 · Six-joint kinematic model"></canvas>
-              <video muted loop playsinline hidden class="fallback" src="media/pla.mp4" poster="media/pla.webp" preload="none" controls></video>
+              <video muted loop playsinline hidden class="fallback" src="media/mechanism.mp4" poster="media/pla.webp" preload="none" controls></video>
               <div class="stage-top"><span class="dot"></span><span id="status"></span></div>
             </div>
             <div class="panel">
