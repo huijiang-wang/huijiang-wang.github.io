@@ -77,6 +77,7 @@
   viewer.onclose = () => sync();
   function caption() {
     const t = hero.currentTime;
+    $("#progress").style.setProperty("--playhead", (t / (hero.duration || 16)).toFixed(4));
     $("#step").textContent =
       t < 3.1
         ? tr("六关节协同抬升", "Six joints lift together")

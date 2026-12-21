@@ -19,50 +19,51 @@
     triangles.computeVertexNormals();
     return (partCache[index] = triangles);
   }
-  function finish(color, metal = 0.45, glow = 0, kind = 0) {
+  // Linear-light studio model. Broad diffuse lobes keep the white polymer matte.
+  function finish(color, shell = false) {
     return new T.ShaderMaterial({
-      uniforms: { tint: { value: new T.Color(color) }, shine: { value: metal }, glow: { value: glow }, shell: { value: kind } },
+      uniforms: { tint: { value: new T.Color(color) } },
+      defines: shell ? { PLA_TUBE: 1 } : {},
       vertexShader: `
-    varying vec3 N; varying vec3 P; varying vec3 L;
-    void main(){
-      N = normalize(normalMatrix * normal);
-      L = position;
-      vec4 pos=modelViewMatrix*vec4(position,1.);
-      P = pos.xyz;
-      gl_Position=projectionMatrix*pos;
-    }`,
+        varying vec3 N;
+        varying vec3 L;
+        void main(){
+          N = normalMatrix * normal;
+          L = position;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+        }`,
       fragmentShader: `
-    uniform vec3 tint; uniform float shine;uniform float glow;uniform float shell;
-    varying vec3 N; varying vec3 P; varying vec3 L;
-    float lamp(vec3 r,vec3 pos,float falloff){return pow(max(dot(r,normalize(pos)),0.),falloff);}
-    void main(){
-      vec3 n=normalize(N);
-      if(shell>0.5 && abs(n.z)<1.01 && length(L.xy)>39.93 && L.z>11.02 && L.z<138.98){
-        n = normalize(normalMatrix * vec3(normalize(L.xy),0.));
-      }
-      vec3 eye=normalize(-P);
-      vec3 r=reflect(-eye,n);
-      float fres=pow(1.0-max(0.,dot(eye,n)),3.);
-      vec3 key=normalize(vec3(-.55,.75,.58));
-      float diffuse=max(dot(n,key),0.);
-      vec3 light=vec3(.12,.17,.26)+vec3(1.08,1.1,1.14)*diffuse;
-      light+=vec3(.18,.36,.55)*max(dot(n,normalize(vec3(.6,.15,-.3))),0.);
-      float ao=1.;
-      if(shell>.5){
-        ao=mix(.42,1.,smoothstep(31.,40.,length(L.xy)));
-        ao*=.78+.22*smoothstep(18.,46.,min(L.z,150.-L.z));
-      }
-      vec3 spec=vec3(.65,.83,1.)*(lamp(r,vec3(1.,.3,.1),12.)*.85+lamp(r,vec3(-1.,.2,-.5),16.));
-      spec+=vec3(.8,.94,1.)*1.55*lamp(r,vec3(-.4,1.,.25),28.);
-      spec+=vec3(.35,.83,1.)*2.*lamp(r,vec3(.85,.2,-.65),20.);
-      spec+=vec3(.84,.95,1.)*smoothstep(.74,.96,r.y)*.5;
-      spec+=vec3(.63,.84,1.)*smoothstep(.27,.29,r.x)*(1.-smoothstep(.30,.5,r.x))*.26;
-      spec+=vec3(.96,.16,.31)*lamp(r,vec3(-.65,-.55,-.6),11.)*.52;
-      vec3 col=(tint*light+spec*shine + fres*vec3(.16,.41,.58)*(.6+shine))*ao;
-      col+=tint*glow;
-      gl_FragColor=vec4(col,1.);
-      #include <colorspace_fragment>
-    }`.replace("uniform vec3 tint;", "uniform mat3 normalMatrix; uniform vec3 tint;"),
+        uniform mat3 normalMatrix;
+        uniform vec3 tint;
+        varying vec3 N;
+        varying vec3 L;
+        float wrapLight(vec3 n, vec3 l) {
+          float d=dot(n,normalize(l));
+          return .5*(d+sqrt(d*d+.11));
+        }
+        void main(){
+          vec3 n=normalize(N);
+          float occlusion=1.;
+          #ifdef PLA_TUBE
+            float dist=length(L.xy);
+            float shoulder=min(L.z,150.-L.z);
+            if(dist>39.92 && shoulder>11.02){
+              n = normalize(normalMatrix * vec3(normalize(L.xy),0.));
+            }
+            occlusion=mix(.48,1.,smoothstep(34.,40.,dist));
+            occlusion*=.77+.23*smoothstep(12.,32.,shoulder);
+          #endif
+          // Wide softbox above left, neutral overhead fill and reflected light from the table.
+          float up=dot(n,vec3(0.,.978,.208));
+          vec3 light=mix(vec3(.28,.30,.34),vec3(.46,.455,.45),up*.5+.5);
+          light+=vec3(.56,.54,.52)*wrapLight(n,vec3(-.58,.84,.58));
+          light+=vec3(.16,.17,.18)*wrapLight(n,vec3(.9,.34,.1));
+          light+=vec3(.105,.096,.10)*smoothstep(.72,1.,-up);
+          float grazing=pow(1.-clamp(n.z,0.,1.),3.);
+          light*=1.-.19*grazing;
+          gl_FragColor=vec4(tint*light*occlusion,1.);
+          #include <colorspace_fragment>
+        }`,
     });
   }
   function makeScene(canvas, capture = false) {
@@ -81,19 +82,22 @@
     const arm = new T.Group();
     scene.add(arm);
     arm.rotation.y = -Math.PI / 2;
-    const silver = finish(0xc1d0da, 0.39, 0, 1),
-      white = finish(0xd7e6ee, 0.42),
-      steel = finish(0x546b82, 0.87),
-      black = finish(0x122132, 0.48),
-      deep = finish(0x050d1a, 0.28),
-      gold = finish(0xc89247, 0.55),
-      rose = finish(0xe71e5e, 0.28, 0.21),
-      red = finish(0xb5073e, 0.32),
-      light = finish(0x4ceaff, 0.18, 1.6),
-      pink = finish(0xff2264, 0.1, 1.55);
-    const ghost = new T.MeshBasicMaterial({ color: 0x9ed6ef, transparent: true, opacity: 0.105, depthWrite: false });
-    const leadColor = [0xff336c, 0x47ecff, 0xffb64f];
-    const leadMats = leadColor.map((c) => finish(c, 0.1, 1.2));
+
+    const tube = finish(0xfffefa, true),
+      white = finish(0xfffefa),
+      porcelain = finish(0xf0f0ef),
+      trim = finish(0xc6c8cd),
+      steel = finish(0x8e939e),
+      black = finish(0x505262),
+      deep = finish(0x393946),
+      gold = finish(0xb49d80),
+      rose = finish(0xe11b69),
+      red = finish(0xb20850),
+      light = finish(0xb30d58),
+      pink = finish(0xe21c6b);
+    const ghost = new T.MeshBasicMaterial({ color: 0x979cb1, transparent: true, opacity: 0.2, depthWrite: false });
+    const leadColor = [0xec1163, 0x008d95, 0xe49616];
+    const leadMats = leadColor.map((c) => finish(c));
     const pieces = [],
       flanges = [],
       joints = [],
@@ -138,41 +142,93 @@
       a.position.set(x, y, z + 0.25);
     }
 
-    // The origin is the first pivot. Nothing downstream can move the housing.
+    // The fixed drive box uses a softly radiused, two-piece plastic enclosure.
+    function casing(g, w, h, d, radius, x, y, z, m) {
+      const geo = new T.BoxGeometry(w, h, d, 8, 8, 8);
+      const { position, normal } = geo.attributes;
+      const corner = new V(w / 2 - radius, h / 2 - radius, d / 2 - radius);
+      const low = corner.clone().negate();
+      const p = new V(),
+        q = new V();
+      for (let i = 0; i < position.count; i++) {
+        p.fromBufferAttribute(position, i);
+        // Concentrate vertices along the fillet rather than the flat faces.
+        for (const axis of ["x", "y", "z"]) {
+          if (p[axis] !== 0) p[axis] = Math.sign(p[axis]) * (corner[axis] + (radius * ((4 * Math.abs(p[axis])) / (corner[axis] + radius) - 1)) / 3);
+        }
+        q.copy(p).clamp(low, corner);
+        p.sub(q).normalize();
+        normal.setXYZ(i, p.x, p.y, p.z);
+        p.multiplyScalar(radius).add(q);
+        position.setXYZ(i, p.x, p.y, p.z);
+      }
+      return mesh(g, geo, m, x, y, z);
+    }
     const base = group(arm);
-    box(base, 330, 354, 350, 0, 0, -259, black);
-    box(base, 338, 322, 324, 0, 0, -259, steel);
-    box(base, 340, 296, 287, 0, 0, -259, black);
+    casing(base, 348, 356, 355, 19, 0, -2, -259, white);
+    casing(base, 351, 337, 343, 15, 0, -2, -259, trim);
+    casing(base, 355, 330, 339, 14, 0, -2, -259, porcelain);
+    casing(base, 357, 322, 331, 11, 0, -2, -259, white);
     for (const dir of [-1, 1]) {
-      box(base, 352, 19, 359, 0, dir * 171, -259, steel);
-      box(base, 351, 4, 359, 0, dir * 159, -259, dir > 0 ? white : deep);
-      box(base, 350, 344, 14, 0, 0, -259 + dir * 167, deep);
-      box(base, 346, 344, 9, 0, 0, -259 + dir * 176, white);
-      box(base, 344, 318, 6, 0, 0, -259 + dir * 182, steel);
-      box(base, 8, 288, 300, dir * 170, 0, -260, steel);
-      box(base, 9, 272, 284, dir * 172, 0, -260, black);
-      box(base, 10, 202, 255, dir * 173, -28, -260, deep);
-      for (let i = 0; i < 11; i++) box(base, 10, 6, 219, dir * 176, -105 + i * 15, -260, steel);
-      box(base, 11, 6, 114, dir * 176, 99, -211, pink);
-      for (let i = 0; i < 3; i++) box(base, 11, 8, 9, dir * 176, 99, -315 - i * 19, i === 0 ? light : gold);
+      casing(base, 324, 324, 18, 9, 0, -2, -259 + dir * 173, porcelain);
+      casing(base, 315, 315, 15, 7, 0, -2, -259 + dir * 177, white);
+      for (let i = 0; i < 10; i++) {
+        casing(base, 6, 7, 196, 2.8, dir * 178, -105 + i * 14, -257, steel);
+        box(base, 6, 3.6, 192, dir * 178.6, -104 + i * 14, -257, black);
+      }
+      casing(base, 7, 10, 86, 3, dir * 178, 103, -201, rose);
+      for (let i = 0; i < 3; i++) casing(base, 7, 9, 9, 3, dir * 178, 103, -320 - i * 16, i === 0 ? pink : trim);
       for (let k of [-1, 1]) {
-        box(base, 66, 21, 57, dir * 125, -189, -259 + k * 125, deep);
-        bolt(base, dir * 149, k * 143, -71, 9);
-        bolt(base, dir * 149, k * 65, -71, 6);
+        casing(base, 62, 27, 57, 7, dir * 125, -186, -259 + k * 125, black);
+        bolt(base, dir * 130, k * 130, -72, 6);
       }
     }
-    for (let i = 0; i < 4; i++) box(base, 264, 6, 4, 0, 104 + i * 11, -72, deep);
-    box(base, 250, 14, 4, 0, -126, -72, black);
-    box(base, 158, 4, 5, -30, -126, -69, light);
+    for (let i = 0; i < 3; i++) casing(base, 187, 5, 5, 2, 0, 105 + i * 10, -74, steel);
+    box(base, 162, 6, 4, 0, -120, -73, trim);
+    box(base, 62, 6, 5, -50, -120, -72, rose);
     [
-      [93, 10, -68, deep],
-      [84, 14, -57, steel],
-      [76, 8, -46, black],
-      [72, 4, -40, rose],
+      [93, 10, -68, trim],
+      [84, 14, -57, porcelain],
+      [76, 8, -46, steel],
+      [72, 5, -40, rose],
       [60, 13, -32, white],
-      [55, 10, -22, steel],
+      [55, 10, -22, trim],
       [49, 5, -14, black],
     ].forEach((v) => drum(base, ...v));
+    // Finite, feathered contact shadows follow the housing, independent of the joint transforms.
+    function shadow(x, z, halfW, halfD, spread, opacity) {
+      const pad = spread * 3;
+      const plane = new T.PlaneGeometry(2 * (halfW + pad), 2 * (halfD + pad));
+      const material = new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { halfSize: { value: new T.Vector2(halfW, halfD) }, blur: { value: spread }, density: { value: opacity } },
+        vertexShader: `
+          varying vec2 local;
+          varying float edge;
+          void main(){
+            local=position.xy;
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+            edge=gl_Position.x;
+          }`,
+        fragmentShader: `
+          uniform vec2 halfSize;
+          uniform float blur;
+          uniform float density;
+          varying vec2 local;
+          varying float edge;
+          void main(){
+            float d=length(max(abs(local)-halfSize,vec2(0.)))/blur;
+            gl_FragColor=vec4(.09,.073,.105,density*exp(-d*d)*(1.-smoothstep(.85,1.,edge)));
+            #include <colorspace_fragment>
+          }`,
+      });
+      const shade = mesh(base, plane, material, x, -200, z);
+      shade.rotation.x = -Math.PI / 2;
+    }
+    shadow(4, -269, 112, 125, 132, 0.17);
+    shadow(0, -259, 120, 131, 59, 0.25);
+    for (const x of [-125, 125]) for (const z of [-384, -134]) shadow(x, z, 25, 24, 16, 0.52);
     for (let i = 0; i < 8; i++) bolt(base, 68 * Math.cos((i * Math.PI) / 4), 68 * Math.sin((i * Math.PI) / 4), -43, 5);
     const parts = [];
     let prev = arm;
@@ -193,7 +249,7 @@
       parts.push(part);
       let body = group(part);
       body.rotation.z = ((i + 1) * Math.PI) / 2;
-      const segment = mesh(body, cylinderMesh(i + 1), silver);
+      const segment = mesh(body, cylinderMesh(i + 1), tube);
       pieces.push(segment);
       const detail = group(part);
       flanges.push(detail);
@@ -201,17 +257,17 @@
         [11, 1],
         [139, -1],
       ]) {
-        band(detail, 40.35, 3.8, z + dir * 2.2, black);
-        band(detail, 40.55, 2.2, z + dir * 5.4, steel);
-        band(detail, 40.22, 1.05, z + dir * 8.1, black);
+        band(detail, 40.35, 3.8, z + dir * 2.2, trim);
+        band(detail, 40.55, 2.2, z + dir * 5.4, porcelain);
+        band(detail, 40.22, 1.05, z + dir * 8.1, trim);
         band(detail, 40.22, 0.9, z + dir * 10.3, white);
       }
-      band(detail, 40.42, 2.4, 29, i === 5 ? pink : rose);
-      band(detail, 40.15, 0.7, 32.7, steel);
+      band(detail, 40.42, 3.3, 29, i === 5 ? pink : rose);
+      band(detail, 40.15, 0.7, 33.7, trim);
       for (let j = 0; j < 4; j++) {
         const plate = radial(detail, (j * Math.PI) / 2, 40, 106);
-        box(plate, 1, 13, 26, 0, 0, 0, steel);
-        box(plate, 1, 11, 24, 0.32, 0, 0, black);
+        box(plate, 1, 13, 26, 0, 0, 0, trim);
+        box(plate, 1, 11, 24, 0.32, 0, 0, porcelain);
         box(plate, 1, 3, 12, 0.72, 0, -1, light);
         for (let k = 0; k < 3; k++) box(plate, 0.7, 9, 1, -0.06, 0, 18 + k * 3, steel);
       }
@@ -254,12 +310,12 @@
       joints.forEach(({ cross, seg }, i) => {
         cross.rotation.x = angles[i][0] * rad;
         seg.rotation.y = angles[i][1] * rad;
-        pieces[i].material = xray ? ghost : silver;
+        pieces[i].material = xray ? ghost : tube;
         flanges[i].visible = guides[i].visible = !xray;
       });
       joints[selected].seg.add(indicator);
       indicator.position.z = 19;
-      indicator.visible = !capture;
+      indicator.visible = !capture && xray;
       arm.updateMatrixWorld(true);
       const local = [],
         upstream = [],
@@ -299,7 +355,7 @@
     const insert = group(scene);
     const leaders = new T.LineSegments(
       new T.BufferGeometry(),
-      new T.LineDashedMaterial({ color: 0x73d4f7, transparent: true, opacity: 0.7, dashSize: 12, gapSize: 9 })
+      new T.LineDashedMaterial({ color: 0xbe4379, transparent: true, opacity: 0.7, dashSize: 12, gapSize: 9 })
     );
     leaders.geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(12), 3));
     leaders.frustumCulled = false;
@@ -307,14 +363,14 @@
     const shell = mesh(
       insert,
       cylinderMesh(4),
-      new T.MeshBasicMaterial({ color: 0x488cbb, transparent: true, opacity: 0.085, depthWrite: false }),
+      new T.MeshBasicMaterial({ color: 0xa3a5b7, transparent: true, opacity: 0.12, depthWrite: false }),
       0,
       0,
       -75
     );
     const edge = new T.LineSegments(
       new T.EdgesGeometry(shell.geometry, 28),
-      new T.LineBasicMaterial({ color: 0x91d9ff, transparent: true, opacity: 0.17 })
+      new T.LineBasicMaterial({ color: 0x595974, transparent: true, opacity: 0.16 })
     );
     shell.add(edge);
     for (const z of [-63, 63]) {
@@ -324,7 +380,7 @@
     for (let i = 0; i < 3; i++) {
       const a = (i * 120 + 15) * rad;
       const route = radial(insert, a, 34, 0);
-      drum(route, 2.7, 204, 0, leadMats[i], 2.7, 12);
+      drum(route, 3.1, 204, 0, leadMats[i], 3.1, 12);
       drum(route, 4.4, 92, -31, steel, 4.4, 18);
       for (let z of [-65, 12, 64]) drum(route, 5, 6, z, leadMats[i], 5, 18);
     }
@@ -362,19 +418,19 @@
       plot.beginPath();
       corners.forEach((p) => plot.lineTo(...p));
       plot.closePath();
-      plot.fillStyle = "#284467";
+      plot.fillStyle = "#f3f2f0";
       plot.fill();
-      plot.strokeStyle = "#a7ddff";
+      plot.strokeStyle = "#858190";
       plot.lineWidth = 3 * scale;
       plot.stroke();
-      for (let i = 0; i < 7; i++) stroke(point(arm, 0, 30 - 17 * i, -370), point(arm, 0, 30 - 17 * i, -130), 6, "#7592ad");
-      stroke(point(arm, 0, 100, -370), point(arm, 0, 100, -210), 10, "#ff457e");
+      for (let i = 0; i < 7; i++) stroke(point(arm, 0, 30 - 17 * i, -370), point(arm, 0, 30 - 17 * i, -130), 6, "#92909a");
+      stroke(point(arm, 0, 100, -370), point(arm, 0, 100, -210), 10, "#cc0054");
       for (const { seg } of joints) {
         const a = point(seg, 0, 0, 0),
           b = point(seg, 0, 0, 150);
-        stroke(a, b, 44, "#3d5870");
-        stroke(point(seg, 0, 0, 31), point(seg, 0, 0, 119), 72, paths[0].visible ? "#446582" : "#ceddea");
-        stroke(a, a, 32, indicator.parent === seg ? "#61f6ff" : "#ec5889");
+        stroke(a, b, 44, "#716d7a");
+        stroke(point(seg, 0, 0, 31), point(seg, 0, 0, 119), 72, paths[0].visible ? "#e7e6ed" : "#fdfbf9");
+        stroke(a, a, 32, indicator.parent === seg ? "#ad0058" : "#ec5889");
       }
       paths.forEach((path, k) => {
         if (!path.visible) return;
@@ -382,8 +438,8 @@
         for (const part of curves) stroke(screen(part.v1.clone()), screen(part.v2.clone()), 6, "#" + leadColor[k].toString(16));
       });
       for (const d of [-1, 1]) {
-        stroke(point(jaw, 0, 0, 0), point(jaw, 0, d * 63, 45), 22, "#fc5387");
-        stroke(point(jaw, 0, d * 63, 45), point(jaw, 0, d * 43, 105), 22, "#fc5387");
+        stroke(point(jaw, 0, 0, 0), point(jaw, 0, d * 63, 45), 22, "#d20b5f");
+        stroke(point(jaw, 0, d * 63, 45), point(jaw, 0, d * 43, 105), 22, "#d20b5f");
       }
     }
     function render(az = -0.36, el = 0.21) {
@@ -403,8 +459,8 @@
       // An orthographic, fixed frame. Presets never recenter on the moving links.
       const span = Math.max(1740, ((capture ? 1050 : 986) * w) / h);
       const hSpan = (span * h) / w;
-      camera.left = -span * 0.685;
-      camera.right = span * 0.315;
+      camera.left = -span * (capture ? 0.685 : 0.649);
+      camera.right = camera.left + span;
       camera.top = hSpan * (capture ? 0.622 : 0.535);
       camera.bottom = camera.top - hSpan;
       camera.updateProjectionMatrix();
