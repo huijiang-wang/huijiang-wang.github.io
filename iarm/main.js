@@ -75,20 +75,54 @@
     if (e.target === viewer) viewer.close();
   };
   viewer.onclose = () => sync();
+  // Bilingual cues, in seconds. Both language lines follow the same video clock.
+  const cues = [
+    [0, "六个关节协同抬升机械臂", "Six joints lift the arm together."],
+    [3.1, "改变弯曲方向，臂身形成 S 形", "Reversing the bends forms an S-curve."],
+    [6.4, "放大第 4 节，观察钢丝穿出外管", "Link 4 opens up to show the cables leaving their sheaths."],
+    [9.6, "三根钢丝穿过相隔 120° 的导向孔", "The three cable guides are spaced 120° apart."],
+    [13.5, "末端关节弯曲，夹爪随之抬起", "The distal joints bend to lift the gripper."],
+    [16, "透视固定的控制箱，取出一层驱动板", "The housing stays fixed as one drive tray lifts out."],
+    [18.35, "一层有六套驱动器，每套控制一根钢丝", "Each tray has six drives, one per cable."],
+    [20.3, "放大品红色标记的电机和丝杠", "The highlighted motor and screw lift off the tray."],
+    [22.4, "T8 丝杠每转一圈，滑块移动 8 mm", "One turn of the T8 screw moves the carriage 8 mm."],
+    [23.75, "滑块收线，根部关节上弯至 12°", "The carriage pulls the cable to bend the first joint up 12°."],
+    [25.22, "模型收线 6.95 mm，另两根放出 4.93 和 1.74 mm", "Model travel at 12° is +6.95, −4.93 and −1.74 mm."],
+    [26.9, "丝杠反转放线，另两根收线，关节转至 −6°", "The screw reverses. The other cables pull the joint to −6°."],
+    [29.2, "三根钢丝回到初始长度，关节复位", "All three cables return to their neutral lengths."],
+    [30.95, "驱动器归位，驱动板装回控制箱", "The drive returns to its tray and the tray slides back in."],
+  ];
+  const sceneButtons = all(".scenes [data-start]");
+  const zhLine = $("#step [lang=zh-CN]"),
+    enLine = $("#step [lang=en]");
+  let currentCue;
   function caption() {
     const t = hero.currentTime;
-    $("#progress").style.setProperty("--playhead", (t / (hero.duration || 16)).toFixed(4));
-    $("#step").textContent =
-      t < 3.1
-        ? tr("六关节协同抬升", "Six joints lift together")
-        : t < 6.4
-          ? tr("反向弯曲形成 S 形", "Reversing the bend")
-          : t < 9.6
-            ? tr("第 4 节 · 钢丝穿出银色外管", "Link 4 · Cores exit the silver sheaths")
-            : t < 13.5
-              ? tr("三根钢丝穿过相隔 120° 的导向孔", "Three guides spaced 120° apart")
-              : tr("远端关节带动夹爪", "Distal joints steer the gripper");
+    const cue = cues.filter(([at]) => t >= at).at(-1) || cues[0];
+    if (currentCue !== cue) {
+      zhLine.textContent = cue[1];
+      enLine.textContent = cue[2];
+      currentCue = cue;
+    }
+    const which = sceneButtons.filter((b) => Number(b.dataset.start) <= t).at(-1);
+    for (let k = 0; k < sceneButtons.length; k++) {
+      const b = sceneButtons[k];
+      const start = Number(b.dataset.start),
+        end = Number(sceneButtons[k + 1]?.dataset.start) || hero.duration || 35;
+      b.style.setProperty("--playhead", Math.max(0, Math.min(1, (t - start) / (end - start))).toFixed(4));
+      if (b === which) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    }
   }
+  sceneButtons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        hero.currentTime = Number(b.dataset.start);
+        runHero = true;
+        caption();
+        sync();
+      })
+  );
   hero.ontimeupdate = caption;
   hero.onseeking = caption;
   hero.onseeked = caption;
@@ -317,6 +351,10 @@
     english = !english;
     translate();
   };
-  english = new URLSearchParams(location.search).get("lang") === "en";
+  const params = new URLSearchParams(location.search);
+  english = params.get("lang") === "en";
+  if (params.get("scene") === "drive") {
+    hero.currentTime = Number($("#drive-box").dataset.start);
+  }
   translate();
 })();

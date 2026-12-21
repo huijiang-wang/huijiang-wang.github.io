@@ -252,53 +252,83 @@ h1 svg {
 .button:hover {
   transform: translateY(-2px);
 }
+.intro {
+  flex-shrink: 0;
+}
 .orbit {
-  position: absolute;
   width: 70%;
-  right: -3.5%;
-  aspect-ratio: 1.28;
-  pointer-events: none;
+  flex-shrink: 0;
+  margin: 24px 0 25px -8.5%;
 }
 .orbit video,
 .fallback {
-  position: absolute;
-  inset: 0;
   mix-blend-mode: multiply;
 }
 .orbit video {
-  z-index: 1;
-  height: 100%;
+  aspect-ratio: 8/5;
   object-fit: contain;
 }
-.orbit figcaption,
 .stage-top {
   color: var(--muted);
   font-weight: 500;
 }
 .orbit figcaption {
-  z-index: 2;
-  position: absolute;
-  left: 10%;
-  right: 0;
-  bottom: 5%;
-  display: flex;
-  gap: 15px;
+  margin: 0 5% 0 11%;
+}
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
   align-items: center;
+  gap: 14px;
 }
-#progress {
-  width: 84px;
-  height: 3px;
-  border-radius: 6px;
-  overflow: hidden;
-  background: #ded9e0;
+.scenes [data-start] {
+  position: relative;
+  min-height: 46px;
+  text-align: left;
+  padding: 10px 0 4px;
+  color: var(--muted);
+  font-weight: 500;
 }
-#progress:before {
-  display: block;
+.scenes [data-start]::before,
+.scenes [data-start]::after {
   content: "";
-  height: 100%;
+  position: absolute;
+  inset: 4px 0 auto;
+  height: 3px;
+  border-radius: 4px;
+  background: #dedbe2;
+}
+.scenes [data-start]::after {
   background: var(--pink);
   transform: scaleX(var(--playhead, 0));
   transform-origin: left;
+}
+.scenes [aria-current="step"],
+.scenes [data-start]:hover {
+  color: var(--pink);
+  font-weight: 650;
+}
+.scenes [aria-current="step"]::before {
+  background: #f4ccdd;
+}
+#step {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1.45;
+  min-height: 3.25em;
+  margin-top: 8px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+html[lang="en"] #step {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+html[lang="zh-CN"] #step [lang="zh-CN"],
+html[lang="en"] #step [lang="en"] {
+  font-weight: 600;
+  color: var(--ink);
 }
 .dot {
   width: 7px;
@@ -316,13 +346,6 @@ h1 svg {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-}
-#motion {
-  position: absolute;
-  right: 5%;
-  bottom: 4%;
-  z-index: 2;
-  pointer-events: auto;
 }
 .specs {
   display: grid;
@@ -823,7 +846,7 @@ footer {
   }
   .orbit {
     width: 65%;
-    right: -3%;
+    margin-left: -4%;
   }
   .lab {
     grid-template-columns: minmax(0, 1fr) 240px;
@@ -833,6 +856,11 @@ footer {
   }
   .study {
     gap: 4%;
+  }
+}
+@media (min-width: 921px) and (max-width: 1080px) {
+  #step {
+    min-height: 4.65em;
   }
 }
 @media (max-width: 920px) {
@@ -886,18 +914,16 @@ footer {
   }
   .orbit {
     width: 61%;
-    right: -2%;
-  }
-  #motion {
-    bottom: 1%;
-  }
-  #progress {
-    width: 44px;
+    margin-left: -4%;
   }
   .orbit figcaption {
+    margin: 0 5%;
+  }
+  .scenes {
     gap: 9px;
-    bottom: 2%;
-    left: 4%;
+  }
+  #step {
+    min-height: 4.65em;
   }
   .button {
     padding: 10px 12px;
@@ -983,30 +1009,26 @@ footer {
     gap: 8px;
   }
   .orbit {
-    position: relative;
     width: 106%;
-    right: 0;
-    aspect-ratio: 1.28;
+    margin: 12px 0 7px;
   }
   .orbit figcaption {
-    bottom: 1.8%;
-    left: 0;
-    justify-content: center;
-    width: 100%;
-    letter-spacing: 0;
+    margin: 0 3%;
+  }
+  .scenes {
+    gap: 8px;
+  }
+  .scenes [data-start] {
+    text-align: center;
   }
   #motion {
-    top: 6%;
-    right: 5%;
-    bottom: auto;
     width: 36px;
     height: 36px;
   }
-  #progress {
-    width: 38px;
-  }
-  .orbit figcaption {
-    gap: 8px;
+  #step {
+    text-align: center;
+    margin: 5px 0 0;
+    min-height: 4.75em;
   }
   .specs svg {
     display: block;
@@ -1082,8 +1104,11 @@ footer {
   .specs strong {
     white-space: nowrap;
   }
-  #progress {
-    width: 24px;
+  .scenes {
+    gap: 5px;
+  }
+  #step {
+    min-height: 6.2em;
   }
   .tag {
     letter-spacing: 0.04em;
