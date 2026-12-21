@@ -13,3 +13,6 @@ _scripts/*
 _data/citations.yml
 # Built Vite project, formatted in its source workspace
 jcpb-hand/**
+# Standalone project pages, published as-is
+phantac/**
+selfsensing-hand/**
