@@ -11,7 +11,7 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" as="image" href="media/orbit.webp" />
+    <link rel="preload" as="image" href="media/six.webp" />
     <script defer src="main.js"></script>
   </head>
   <body>
@@ -37,15 +37,12 @@
         <a href="#home" class="brand"><img src="mark.svg" alt="" />iArm</a>
         <nav id="links">
           <a href="#home" data-en="Home">首页</a>
-          <a href="#design" data-en="Mechanism">机械设计</a>
+          <a href="#movie" data-en="Film">项目影片</a><a href="#design" data-en="Mechanism">机械设计</a>
           <a href="#simulation" data-en="Kinematics">交互仿真</a>
-          <a href="#analysis" data-en="Analysis">仿真分析</a>
+          <a href="#analysis" data-en="Cable travel">拉线行程</a>
           <a href="#experiments" data-en="Experiments">样机实测</a>
         </nav>
         <div class="actions">
-          <a class="author" href="https://huijiang-wang.github.io/" target="_blank" rel="noopener"
-            >Huijiang Wang <svg><use href="#out" /></svg
-          ></a>
           <button id="language" aria-label="Switch to English">
             <svg><use href="#globe" /></svg><span>EN</span>
           </button>
@@ -59,45 +56,74 @@
       <section id="home">
         <div class="hero wrap">
           <div class="intro">
-            <div class="tag">BEIHANG UNIVERSITY <b>/</b> 2017</div>
-            <h1><span>i</span>Arm</h1>
-            <p class="subtitle" data-en="A multi-DOF cable-driven arm">多自由度线驱动机械臂</p>
-            <p class="byline" data-en="Huijiang Wang &amp; team · 27th Feng Ru Cup">王慧疆与团队 · 第二十七届冯如杯</p>
+            <div class="tag">CABLE-DRIVEN ROBOTICS</div>
+            <h1 aria-label="iArm">
+              <svg viewBox="0 0 306 91" aria-hidden="true">
+                <circle cx="11" cy="11" r="10" fill="#ff497f" />
+                <path fill="currentColor" d="M2 29H20V89H2ZM28 89L61 4H83L116 89H96L90 72H54L48 89ZM59 56H85L72 20Z" fill-rule="evenodd" />
+                <path
+                  fill="currentColor"
+                  d="M123 29H140V40Q146 26 164 28V46Q141 43 141 64V89H123ZM173 29H190V37C199 23 223 24 230 39C243 20 277 23 277 51V89H259V55C259 37 235 37 235 57V89H217V55C217 37 191 37 191 57V89H173Z"
+                />
+              </svg>
+            </h1>
+            <p class="subtitle" data-en="A six-joint cable-driven arm">六关节线驱动机械臂</p>
             <div class="buttons">
-              <button id="watch" class="button primary">
-                <svg><use href="#play" /></svg><span data-en="Watch demo">观看演示</span>
-              </button>
-              <a class="button outline" href="#simulation"
-                ><svg><use href="#cube" /></svg><span data-en="3D simulator">交互仿真</span></a
+              <a href="#movie" class="button primary"
+                ><svg><use href="#play" /></svg><span data-en="Watch film">项目影片</span></a
+              >
+              <a href="#simulation" class="button outline"
+                ><svg><use href="#cube" /></svg><span data-en="3D model">交互仿真</span></a
               >
             </div>
           </div>
           <figure class="orbit">
-            <div class="scope" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="scope" aria-hidden="true"></div>
             <div class="floor"></div>
             <video
               muted
-              playsinline
               loop
-              poster="media/orbit.webp"
-              class="auto"
-              src="media/orbit.mp4"
-              aria-label="iArm CAD 运动重建 · CAD motion reconstruction"
+              playsinline
+              poster="media/six.webp"
+              src="media/six.mp4"
+              aria-label="六节机械臂与走线透视 · Six-joint arm and exploded cable detail"
             ></video>
-            <figcaption><span class="dot"></span> CAD <span data-en="Reconstruction">运动重建</span></figcaption>
-            <button class="round" id="motion" aria-label="暂停动画 Pause animation">
+            <figcaption><span class="dot"></span><span id="step"></span></figcaption>
+            <button class="round" id="motion" aria-label="暂停动画 Pause">
               <svg><use href="#stop" /></svg>
             </button>
           </figure>
         </div>
         <div class="specs wrap">
-          <div><strong>08</strong><span data-en="Articulated joints">活动关节</span></div>
-          <div><strong>24</strong><span data-en="Drive cables">驱动线</span></div>
-          <div><strong>17</strong><span data-en="Degrees of freedom">设计自由度</span></div>
+          <div><strong>06</strong><span data-en="Joints">活动关节</span></div>
+          <div><strong>18</strong><span data-en="Cables">驱动钢丝</span></div>
+          <div><strong>12</strong><span data-en="Rotational DOF">转动自由度</span></div>
           <div>
             <strong>Ø80<small> mm</small></strong
-            ><span data-en="Link diameter">臂节外径</span>
+            ><span data-en="Diameter">臂节外径</span>
           </div>
+        </div>
+      </section>
+      <section id="movie" class="dark section">
+        <div class="wrap">
+          <div class="label">00 <i></i> PROJECT FILM</div>
+          <div class="heading">
+            <h2 data-en="iArm in motion">iArm 项目影片</h2>
+            <p data-en="The original defense film follows the design from assembly to the bench tests. It includes the early simulation models.">
+              最终答辩原片，记录了从机构装配到样机试验的过程，保留了早期方案的仿真画面。
+            </p>
+          </div>
+          <video
+            controls
+            muted
+            playsinline
+            loop
+            preload="none"
+            id="feature"
+            poster="media/final.webp"
+            src="media/final.mp4"
+            aria-label="最终答辩影片 · Original project film"
+          ></video>
         </div>
       </section>
       <section id="design" class="paper section">
@@ -127,9 +153,9 @@
                 布置，改变它们的相对长度，就能控制下一节的朝向。
               </p>
               <p
-                data-en="The full design uses nine tubes and eight joints. Sixteen rotations and one linear feed give 17 degrees of freedom. The 2017 demonstration used a shorter, six-joint prototype."
+                data-en="Each cable runs inside a sheath. The sheath stops at the tube just before the target joint. The steel core continues through the guide and pulls the next tube."
               >
-                完整方案由九段圆筒和八个活动关节组成。十六个转动自由度加上整体直线进给，共十七个自由度。2017 年答辩实拍展示的是六关节样机。
+                每根钢丝在外管内滑动。外管固定在目标关节前一节的筒体上，钢丝从管口穿出，跨过关节，牵引下一节圆筒。
               </p>
             </div>
           </div>
@@ -151,8 +177,59 @@
               <img loading="lazy" src="media/drives.webp" alt="" /><span data-en="Drive electronics">基座驱动单元</span><svg><use href="#out" /></svg>
             </button>
           </div>
-          <details class="worksheet">
-            <summary><span data-en="Inside the drive box · 2017 control data">打开驱动箱 · 2017 年控制数据</span></summary>
+        </div>
+      </section>
+      <section class="section dark" id="simulation">
+        <div class="wrap">
+          <div class="label">02 <i></i> KINEMATICS</div>
+          <div class="heading">
+            <h2 data-en="One base, six moving joints">固定底座，六节联动</h2>
+            <p data-en="Choose a motion to play it. Turn on the cable view to follow the three cables that steer the last joint.">
+              点选动作即可播放。打开走线透视，可以沿臂身追踪控制末端关节的三根钢丝。
+            </p>
+          </div>
+          <div class="lab">
+            <div class="stage">
+              <canvas id="model" role="img" aria-label="六关节运动学模型 · Six-joint kinematic model"></canvas>
+              <video muted loop playsinline hidden class="fallback" src="media/six.mp4" poster="media/six.webp" preload="none" controls></video>
+              <div class="stage-top"><span class="dot"></span><span id="status"></span></div>
+            </div>
+            <div class="panel">
+              <div class="presets">
+                <button data-move="wave" aria-pressed="true">
+                  <svg viewBox="0 0 60 22"><path d="M1 11Q15 -7 30 11T59 11" /></svg><span data-en="Traveling wave">波浪传递</span>
+                </button>
+                <button data-move="bend" aria-pressed="false">
+                  <svg viewBox="0 0 60 22"><path d="M1 3C35 3 25 19 59 19" /></svg><span data-en="S-bend">S 形弯曲</span>
+                </button>
+                <button data-move="tip" aria-pressed="false">
+                  <svg viewBox="0 0 60 22"><path d="M1 2Q10 19 30 19H59" /></svg><span data-en="Tip sweep">末端摆动</span>
+                </button>
+              </div>
+              <div class="utilities">
+                <button id="pause">
+                  <svg><use href="#stop" /></svg><span></span></button
+                ><button id="reset">
+                  <svg><use href="#reset-icon" /></svg><span data-en="Straighten">伸直</span>
+                </button>
+                <label class="toggle"><input type="checkbox" id="xray" /><span data-en="Cable view">走线透视</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="analysis" class="paper section">
+        <div class="wrap">
+          <div class="label">03 <i></i> CABLE EXCURSION</div>
+          <div class="heading">
+            <h2 data-en="How far does each cable move?">弯曲 12°，每根线要走多远？</h2>
+            <p
+              data-en="Guide patterns rotate by 15° between groups. Even at the same bend angle, each group needs a different set of cable movements."
+            >
+              相邻线组的穿线孔沿圆周错开 15°。即使弯曲角度相同，每组钢丝的收放量也不同。
+            </p>
+          </div>
+          <div class="worksheet">
             <div class="study">
               <div class="copy">
                 <h3 data-en="From motor steps to cable travel">电机怎样收放钢丝？</h3>
@@ -188,194 +265,16 @@
                 >
               </div>
             </div>
-          </details>
-        </div>
-      </section>
-      <section id="simulation" class="section dark">
-        <div class="wrap">
-          <div class="label">02 <i></i> KINEMATICS</div>
-          <div class="heading">
-            <h2 data-en="Bend the arm, trace the cables">弯曲臂身，追踪线长</h2>
-            <p
-              data-en="Select a joint and change its angles. Switch to the cable view to see how an upstream bend also changes the route to a downstream joint."
-            >
-              选中一个关节，改变它的两个角度。打开透视走线后，可以观察近端的弯曲如何改变通往远端的线长。
-            </p>
-          </div>
-          <div class="lab">
-            <div class="stage">
-              <img class="fallback" src="media/orbit.webp" alt="iArm" />
-              <canvas id="model" tabindex="0" aria-label="机械臂三维视图，方向键旋转 · Rotate with arrow keys"></canvas>
-              <div class="stage-top"><span class="dot"></span><span id="status" data-en="3D kinematic model">三维运动学模型</span></div>
-              <div class="stage-bottom">
-                <span
-                  ><svg><use href="#move" /></svg><span data-en="Drag to orbit">拖动旋转</span></span
-                ><button id="view-reset">
-                  <svg><use href="#reset-icon" /></svg><span data-en="Reset view">复位视角</span>
-                </button>
-              </div>
-            </div>
-            <div class="panel">
-              <div class="panel-title">
-                <h3 data-en="Joint controls">关节控制</h3>
-                <button id="reset" data-en="Straighten">全部伸直</button>
-              </div>
-              <div class="presets">
-                <button data-pose="arc" data-en="Arc">圆弧</button><button data-pose="s" data-en="S-bend">S 弯</button
-                ><button data-pose="tip" data-en="Distal bend">末端弯曲</button>
-              </div>
-              <div class="row"><label data-en="Select joint">选择关节</label><span id="index">J08</span></div>
-              <div id="joints" aria-label="选择关节 Select joint"></div>
-              <div class="angles">
-                <label class="row" for="axisX"><span data-en="Rotation X">绕 X 轴</span><output id="outX">0°</output></label
-                ><input id="axisX" type="range" min="-20" max="20" step="0.5" value="0" />
-                <label class="row" for="axisY"><span data-en="Rotation Y">绕 Y 轴</span><output id="outY">0°</output></label
-                ><input id="axisY" type="range" min="-20" max="20" step="0.5" value="0" />
-              </div>
-              <label class="toggle"><input type="checkbox" id="xray" /><span data-en="Show cable paths">透视走线</span></label>
-              <div id="lengths">
-                <div class="row"><span data-en="Cable length change">线长变化</span><small>ΔL / mm</small></div>
-                <table>
-                  <thead>
-                    <tr>
-                      <th data-en="Cable">驱动线</th>
-                      <th data-en="Local">本节</th>
-                      <th data-en="Upstream">近端累积</th>
-                      <th data-en="Total">总变化</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th>A</th>
-                      <td>—</td>
-                      <td>—</td>
-                      <td>—</td>
-                    </tr>
-                    <tr>
-                      <th>B</th>
-                      <td>—</td>
-                      <td>—</td>
-                      <td>—</td>
-                    </tr>
-                    <tr>
-                      <th>C</th>
-                      <td>—</td>
-                      <td>—</td>
-                      <td>—</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-          <div class="notes">
-            <p
-              data-en="Try straightening the arm, bending J02, then selecting J08. Its local change stays at zero while the route through J02 has changed."
-            >
-              试试看：先全部伸直，转动 J02，再选 J08。此时 J08 本节的线长变化为零，但穿过 J02 的部分已发生变化。
-            </p>
-            <details>
-              <summary data-en="Geometry and assumptions">几何参数与模型边界</summary>
-              <p
-                data-en="The tube meshes come from the original STL files. The pedestal, joint details, cable paths and gripper are illustrative reconstructions. Joint spacing is 150 mm, cable radius 34 mm and cable groups are offset by 15°. The angular limit is 20° per joint."
-              >
-                圆筒网格来自原始 STL，底座、万向节细节、走线和夹具为示意重建。关节间距 150 mm，布线半径 34 mm，各组错开 15°。单关节合成弯角限制在 20°
-                内。
-              </p>
-              <p
-                data-en="Following the MATLAB geometry, the two guides are 16 mm before and 6 mm after each pivot. We sum the changes in straight spans relative to 22 mm. Positive means lengthening. This fixed-base model excludes sheath slack, friction, elasticity and load. It estimates geometry, not motor commands or measured errors."
-              >
-                参照 MATLAB 几何参数，将导向点设在转轴前后 16 mm 与 6 mm 处。按各跨段相对 22 mm
-                初长的直线距离变化求和，正值表示伸长。固定底座，不计线管余量、摩擦、弹性和负载。表内是几何估算，不能直接作为电机指令或实测误差。
-              </p>
-            </details>
           </div>
         </div>
       </section>
-      <section id="analysis" class="section paper">
+      <section id="experiments" class="dark section">
         <div class="wrap">
-          <div class="label">03 <i></i> SIMULATION STUDIES</div>
+          <div class="label">04 <i></i> BENCH TESTS</div>
           <div class="heading">
-            <h2 data-en="When one joint moves, what else changes?">一个关节动了，其他关节呢？</h2>
-            <p
-              data-en="A distal cable passes through several joints. To keep the same relative angle at the tip, we must account for changes along the path. The prototype also used flexible outer sheaths with slack to accommodate upstream motion."
-            >
-              通往末端的线穿过多个关节。想保持末端的相对角度，就需要考虑沿途的线长变化。样机把外管末端固定在前一节，在管路中留出余量，以减小上游运动对线芯的影响。
-            </p>
-          </div>
-          <div class="comparison">
-            <figure>
-              <video
-                class="auto"
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="media/local.webp"
-                src="media/local.mp4"
-                aria-label="仅考虑本节 Local geometry"
-              ></video>
-              <figcaption data-en="A  /  Without coupling">A / 不考虑耦合</figcaption>
-            </figure>
-            <figure>
-              <video
-                class="auto"
-                muted
-                loop
-                playsinline
-                preload="none"
-                poster="media/coupled.webp"
-                src="media/coupled.mp4"
-                aria-label="考虑耦合 Coupled geometry"
-              ></video>
-              <figcaption data-en="B  /  With coupling">B / 考虑耦合</figcaption>
-            </figure>
-          </div>
-          <div class="compare-bar">
-            <span data-en="2017 simulation footage · Compare the orientation of the last link.">2017 年原始仿真 · 留意最后一节的朝向变化。</span
-            ><button id="compare">
-              <svg><use href="#stop" /></svg><span data-en="Pause both">同步暂停</span>
-            </button>
-          </div>
-          <div class="study archive">
-            <div class="copy">
-              <h3 data-en="Motion and vibration">运动与振动</h3>
-              <p
-                data-en="ADAMS illustrates eight joints bending in one plane. ANSYS isolates the three sections nearest the base, fixes the base face, and calculates the first six natural modes. These frequencies belong to the three-section model."
-              >
-                ADAMS 展示八个活动关节在同一平面内弯曲。ANSYS 则截取靠近底座的三段结构，固定底面，计算前六阶振型。下列频率只对应这一局部模型。
-              </p>
-              <button id="adams" class="tab" aria-pressed="true">
-                ADAMS <span data-en="Planar bending">平面弯曲</span><svg><use href="#play" /></svg>
-              </button>
-              <div class="mode-head">ANSYS <span data-en="Modes 01 – 06">第 01 – 06 阶振型</span></div>
-              <div class="modes">
-                <button class="tab" aria-pressed="false" data-mode="1"><b>01</b> 50.29 Hz</button>
-                <button class="tab" aria-pressed="false" data-mode="2"><b>02</b> 52.73 Hz</button>
-                <button class="tab" aria-pressed="false" data-mode="3"><b>03</b> 323.60 Hz</button>
-                <button class="tab" aria-pressed="false" data-mode="4"><b>04</b> 334.17 Hz</button>
-                <button class="tab" aria-pressed="false" data-mode="5"><b>05</b> 547.99 Hz</button>
-                <button class="tab" aria-pressed="false" data-mode="6"><b>06</b> 553.70 Hz</button>
-              </div>
-            </div>
-            <figure>
-              <div class="analysis-screen">
-                <video id="modes" src="media/adams.mp4" poster="media/adams.webp" controls playsinline muted loop preload="none"></video>
-              </div>
-              <figcaption id="analysis-caption" data-en="ADAMS · Virtual prototype, 2017">ADAMS · 2017 年虚拟样机</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-      <section id="experiments" class="section dark">
-        <div class="wrap">
-          <div class="label">04 <i></i> BENCH EXPERIMENTS</div>
-          <div class="heading">
-            <h2 data-en="Through a narrow opening">穿过一道窄孔</h2>
-            <p
-              data-en="Watch the body from above, then follow the ball from the far side of the panel. These bench tests document a sequence of motions. They do not establish positioning accuracy or a success rate."
-            >
-              俯视镜头记录臂身如何绕开障碍，隔板另一侧的镜头则拍下夹具递出网球的过程。这些台架实测记录了动作过程，未给出定位精度或重复成功率。
+            <h2 data-en="Through the opening">穿过一道窄孔</h2>
+            <p data-en="Watch the arm lift, curl its tip and guide a ball through a ring. Four fixed-camera excerpts play at the original speed.">
+              先看臂身抬升和末端弯曲，再看夹爪带球穿环、从隔板后撤回。四段固定机位实拍均按原速播放。
             </p>
           </div>
           <div class="cinema">
@@ -383,55 +282,24 @@
               id="film"
               controls
               playsinline
-              preload="none"
               muted
-              poster="media/pass.webp"
-              src="media/demonstration.mp4"
-              aria-label="2017 年样机实验记录 · Prototype experiments"
+              preload="none"
+              src="media/trials.mp4"
+              poster="media/trials.webp"
+              aria-label="样机实测 · Prototype trials"
             ></video>
             <div class="chapters">
-              <button data-at="0"><time>00:00</time><span data-en="Joint detail">关节特写</span><small>1×</small></button>
-              <button data-at="3.4"><time>00:03</time><span data-en="Elevation">整体抬升</span><small>3×</small></button>
-              <button data-at="13"><time>00:13</time><span data-en="Tip motion">末端摆动</span><small>3×</small></button>
-              <button data-at="25"><time>00:25</time><span data-en="Overhead view">俯视绕障</span><small>8×</small></button>
-              <button data-at="41.52"><time>00:41</time><span data-en="Ball transfer">穿孔递球</span><small>8×</small></button>
-              <button data-at="57.52"><time>00:57</time><span data-en="Withdrawal">回撤</span><small>8×</small></button>
-            </div>
-          </div>
-          <p
-            class="film-note"
-            data-en="Beihang University · May 2017. Edited from the original recordings. Playback speeds are marked for each shot."
-          >
-            北京航空航天大学 · 2017 年 5 月。原始录像剪辑，各镜头标有播放倍速。
-          </p>
-        </div>
-      </section>
-      <section id="record" class="section paper">
-        <div class="wrap">
-          <div class="label">05 <i></i> PROJECT ARCHIVE</div>
-          <div class="record">
-            <div class="cover"><img loading="lazy" src="media/cover.webp" alt="冯如杯竞赛论文封面 · Project report" /></div>
-            <div>
-              <h2 data-en="iArm: A multi-DOF cable-driven arm">iArm 多自由度线驱动机械臂</h2>
-              <p data-en="27th Feng Ru Cup · Beihang University · 2017">北京航空航天大学第二十七届冯如杯学生学术科技作品竞赛 · 2017</p>
-              <p
-                data-en="The original competition report includes the kinematic derivation, mechanism drawings, modal analysis and bench photographs."
-              >
-                原始竞赛论文收录了运动学推导、机构图纸、模态分析和样机照片。
-              </p>
-              <a class="button primary" href="media/iArm-2017.pdf" target="_blank" rel="noopener"
-                ><span data-en="Report in Chinese">查看项目论文</span> <small>PDF · 27 P</small> <svg><use href="#out" /></svg
-              ></a>
+              <button data-at="0"><time>00:00</time><span data-en="Lift">臂身抬升</span></button
+              ><button data-at="10"><time>00:10</time><span data-en="Tip curl">末端弯曲</span></button
+              ><button data-at="20"><time>00:20</time><span data-en="Through the ring">带球穿环</span></button
+              ><button data-at="35"><time>00:35</time><span data-en="Retraction">撤回夹爪</span></button>
             </div>
           </div>
         </div>
       </section>
     </main>
     <footer>
-      <div class="wrap">
-        <a class="brand" href="#home"><img src="mark.svg" alt="" />iArm</a><span>Huijiang Wang · Beihang University · 2017</span
-        ><a href="#home"><span data-en="Back to top">返回顶部</span> ↑</a>
-      </div>
+      <span id="visitor" title="此浏览器的访问次数 · Visits on this browser">Visitor No. <span id="count">—</span></span>
     </footer>
     <dialog id="viewer" aria-labelledby="caption">
       <form method="dialog">
@@ -440,7 +308,7 @@
           <svg><use href="#close" /></svg>
         </button>
       </form>
-      <img alt="" hidden /><video controls muted playsinline hidden preload="none"></video>
+      <img alt="" hidden />
     </dialog>
   </body>
 </html>

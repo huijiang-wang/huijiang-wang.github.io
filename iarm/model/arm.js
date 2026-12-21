@@ -1,5 +1,5 @@
 /* iArm / original cylinder meshes with reconstructed joint, tool and pedestal details.
-   All geometric inputs are in millimetres. The eight pivots are 150 mm apart. */
+   All geometric inputs are in millimetres. The six pivots are 150 mm apart. */
 (function () {
   "use strict";
   const T = window.THREE;
@@ -77,10 +77,10 @@
     const renderer = gl ? new T.WebGLRenderer({ ...options, context: gl }) : null;
     const plot = renderer ? null : canvas.getContext("2d");
     const scene = new T.Scene(),
-      camera = new T.PerspectiveCamera(27, 1, 2, 9500);
+      camera = new T.OrthographicCamera(-800, 800, 520, -520, 1, 9500);
     const arm = new T.Group();
     scene.add(arm);
-    arm.rotation.x = -Math.PI / 2;
+    arm.rotation.y = -Math.PI / 2;
     const silver = finish(0xc1d0da, 0.39, 0, 1),
       white = finish(0xd7e6ee, 0.42),
       steel = finish(0x546b82, 0.87),
@@ -137,33 +137,46 @@
       a = drum(g, r * 0.57, r * 0.5, z + 0.25, deep, r * 0.57, 6);
       a.position.set(x, y, z + 0.25);
     }
+
+    // The origin is the first pivot. Nothing downstream can move the housing.
     const base = group(arm);
-    [
-      [164, 18, -164, black],
-      [156, 4, -153, light],
-      [160, 20, -142, steel],
-      [146, 9, -129, black],
-      [116, 24, -116, steel, 139],
-      [113, 4, -102, deep],
-      [111, 10, -96, white],
-      [85, 4, -88, black],
-      [75, 9, -82, steel, 82],
-      [57, 8, -75, black],
-      [53, 24, -60, steel, 53],
-      [53, 3, -47, pink],
-      [54, 6, -42, deep],
-      [48, 14, -32, steel, 54],
-    ].forEach((a) => drum(base, ...a));
-    for (let i = 0; i < 16; i++) {
-      let b = radial(base, (i * Math.PI) / 8, 147, -131);
-      bolt(b, 0, 0, 0, 7);
+    box(base, 330, 354, 350, 0, 0, -259, black);
+    box(base, 338, 322, 324, 0, 0, -259, steel);
+    box(base, 340, 296, 287, 0, 0, -259, black);
+    for (const dir of [-1, 1]) {
+      box(base, 352, 19, 359, 0, dir * 171, -259, steel);
+      box(base, 351, 4, 359, 0, dir * 159, -259, dir > 0 ? white : deep);
+      box(base, 350, 344, 14, 0, 0, -259 + dir * 167, deep);
+      box(base, 346, 344, 9, 0, 0, -259 + dir * 176, white);
+      box(base, 344, 318, 6, 0, 0, -259 + dir * 182, steel);
+      box(base, 8, 288, 300, dir * 170, 0, -260, steel);
+      box(base, 9, 272, 284, dir * 172, 0, -260, black);
+      box(base, 10, 202, 255, dir * 173, -28, -260, deep);
+      for (let i = 0; i < 11; i++) box(base, 10, 6, 219, dir * 176, -105 + i * 15, -260, steel);
+      box(base, 11, 6, 114, dir * 176, 99, -211, pink);
+      for (let i = 0; i < 3; i++) box(base, 11, 8, 9, dir * 176, 99, -315 - i * 19, i === 0 ? light : gold);
+      for (let k of [-1, 1]) {
+        box(base, 66, 21, 57, dir * 125, -189, -259 + k * 125, deep);
+        bolt(base, dir * 149, k * 143, -71, 9);
+        bolt(base, dir * 149, k * 65, -71, 6);
+      }
     }
-    for (let i = 0; i < 40; i++) box(radial(base, (i * Math.PI) / 20, 118, -116), 6, 3, 19, 0, 0, 0, deep).rotation.y = -0.72;
-    torus(base, 158, 1.7, -146, black);
-    torus(base, 157, 1.5, -134, black);
-    mesh(arm, cylinderMesh(0), steel);
+    for (let i = 0; i < 4; i++) box(base, 264, 6, 4, 0, 104 + i * 11, -72, deep);
+    box(base, 250, 14, 4, 0, -126, -72, black);
+    box(base, 158, 4, 5, -30, -126, -69, light);
+    [
+      [93, 10, -68, deep],
+      [84, 14, -57, steel],
+      [76, 8, -46, black],
+      [72, 4, -40, rose],
+      [60, 13, -32, white],
+      [55, 10, -22, steel],
+      [49, 5, -14, black],
+    ].forEach((v) => drum(base, ...v));
+    for (let i = 0; i < 8; i++) bolt(base, 68 * Math.cos((i * Math.PI) / 4), 68 * Math.sin((i * Math.PI) / 4), -43, 5);
+    const parts = [];
     let prev = arm;
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 6; i++) {
       const cross = group(prev, i === 0 ? 0 : 150);
       const seg = group(cross);
       joints.push({ cross, seg });
@@ -176,11 +189,13 @@
         cap.rotation.y = Math.PI / 2;
         cap.position.x = 5;
       }
-      let body = group(seg);
+      const part = group(seg);
+      parts.push(part);
+      let body = group(part);
       body.rotation.z = ((i + 1) * Math.PI) / 2;
       const segment = mesh(body, cylinderMesh(i + 1), silver);
       pieces.push(segment);
-      const detail = group(seg);
+      const detail = group(part);
       flanges.push(detail);
       for (const [z, dir] of [
         [11, 1],
@@ -191,7 +206,7 @@
         band(detail, 40.22, 1.05, z + dir * 8.1, black);
         band(detail, 40.22, 0.9, z + dir * 10.3, white);
       }
-      band(detail, 40.42, 2.4, 29, i === 7 ? pink : rose);
+      band(detail, 40.42, 2.4, 29, i === 5 ? pink : rose);
       band(detail, 40.15, 0.7, 32.7, steel);
       for (let j = 0; j < 4; j++) {
         const plate = radial(detail, (j * Math.PI) / 2, 40, 106);
@@ -200,11 +215,11 @@
         box(plate, 1, 3, 12, 0.72, 0, -1, light);
         for (let k = 0; k < 3; k++) box(plate, 0.7, 9, 1, -0.06, 0, 18 + k * 3, steel);
       }
-      const fork = group(seg);
-      for (let j = 0; j < 24 - 3 * i; j++) {
-        const a = (j * 15 - 45) * rad,
+      const fork = group(part);
+      for (let j = 0; j < 18 - 3 * i; j++) {
+        const a = ((Math.floor(j / 3) + i) * 15 - 45 + (j % 3) * 120) * rad,
           r = 34;
-        const w = drum(fork, 1.25, 20, 0, j % 8 === 0 ? gold : steel, 1.25, 6);
+        const w = drum(fork, 1.25, 20, 0, j % 3 === 0 ? gold : steel, 1.25, 6);
         w.position.set(r * Math.cos(a), r * Math.sin(a), 1);
       }
       guides.push(fork);
@@ -218,7 +233,7 @@
     drum(tool, 26, 4, 22, pink);
     drum(tool, 27, 10, 28, black);
     const jaw = group(tool, 35);
-    jaw.rotation.z = -0.74;
+    jaw.rotation.z = -0.23;
     box(jaw, 28, 68, 20, 0, 0, 0, red);
     for (const d of [-1, 1]) {
       const side = group(jaw);
@@ -235,7 +250,7 @@
     const indicator = torus(arm, 49, 1.8, 0, light);
     indicator.visible = false;
     const paths = leadMats.map((m) => mesh(scene, new T.BufferGeometry(), m));
-    function update(angles, selected = 7, xray = false) {
+    function update(angles, selected = 5, xray = false) {
       joints.forEach(({ cross, seg }, i) => {
         cross.rotation.x = angles[i][0] * rad;
         seg.rotation.y = angles[i][1] * rad;
@@ -278,12 +293,42 @@
           line.geometry = new T.TubeGeometry(path, Math.max(selected * 20, 10), 2.6, 7, false);
         }
       }
-      const anchors = [new V(0, -173, 0), ...joints.map((j) => j.seg.getWorldPosition(new V())), prev.localToWorld(new V(0, 0, 295))];
-      const center = new T.Box3().setFromPoints(anchors).getCenter(new V());
-      const radius = Math.max(...anchors.map((p) => p.distanceTo(center)));
-      return { local, upstream, total, center: center.toArray(), radius };
-    }
 
+      return { local, upstream, total };
+    }
+    const insert = group(scene);
+    const leaders = new T.LineSegments(
+      new T.BufferGeometry(),
+      new T.LineDashedMaterial({ color: 0x73d4f7, transparent: true, opacity: 0.7, dashSize: 12, gapSize: 9 })
+    );
+    leaders.geometry.setAttribute("position", new T.BufferAttribute(new Float32Array(12), 3));
+    leaders.frustumCulled = false;
+    scene.add(leaders);
+    const shell = mesh(
+      insert,
+      cylinderMesh(4),
+      new T.MeshBasicMaterial({ color: 0x488cbb, transparent: true, opacity: 0.085, depthWrite: false }),
+      0,
+      0,
+      -75
+    );
+    const edge = new T.LineSegments(
+      new T.EdgesGeometry(shell.geometry, 28),
+      new T.LineBasicMaterial({ color: 0x91d9ff, transparent: true, opacity: 0.17 })
+    );
+    shell.add(edge);
+    for (const z of [-63, 63]) {
+      torus(insert, 39.8, 1.05, z, steel);
+      torus(insert, 27, 1.0, z, white);
+    }
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 120 + 15) * rad;
+      const route = radial(insert, a, 34, 0);
+      drum(route, 2.7, 204, 0, leadMats[i], 2.7, 12);
+      drum(route, 4.4, 92, -31, steel, 4.4, 18);
+      for (let z of [-65, 12, 64]) drum(route, 5, 6, z, leadMats[i], 5, 18);
+    }
+    insert.visible = leaders.visible = false;
     // Use the same projected pivots and guides when hardware acceleration is unavailable.
     function drawDiagram() {
       const w = canvas.width,
@@ -307,8 +352,23 @@
         plot.lineTo(...b);
         plot.stroke();
       }
-      stroke(point(arm, 0, 0, -142), point(arm, 0, 0, -30), 99, "#63839c");
-      stroke(point(arm, -122, 0, -153), point(arm, 122, 0, -153), 36, "#79c5e2");
+      stroke(point(arm, 0, 0, -75), point(arm, 0, 0, -10), 100, "#63839c");
+      const corners = [
+        [0, -173, -429],
+        [0, 173, -429],
+        [0, 173, -75],
+        [0, -173, -75],
+      ].map((a) => point(arm, ...a));
+      plot.beginPath();
+      corners.forEach((p) => plot.lineTo(...p));
+      plot.closePath();
+      plot.fillStyle = "#284467";
+      plot.fill();
+      plot.strokeStyle = "#a7ddff";
+      plot.lineWidth = 3 * scale;
+      plot.stroke();
+      for (let i = 0; i < 7; i++) stroke(point(arm, 0, 30 - 17 * i, -370), point(arm, 0, 30 - 17 * i, -130), 6, "#7592ad");
+      stroke(point(arm, 0, 100, -370), point(arm, 0, 100, -210), 10, "#ff457e");
       for (const { seg } of joints) {
         const a = point(seg, 0, 0, 0),
           b = point(seg, 0, 0, 150);
@@ -326,7 +386,7 @@
         stroke(point(jaw, 0, d * 63, 45), point(jaw, 0, d * 43, 105), 22, "#fc5387");
       }
     }
-    function render(az, el, center, distance) {
+    function render(az = -0.36, el = 0.21) {
       const w = canvas.clientWidth || canvas.width,
         h = canvas.clientHeight || canvas.height;
       let d = capture ? 1 : Math.min(1.7, devicePixelRatio);
@@ -339,22 +399,55 @@
           canvas.height = Math.floor(h * d);
         }
       }
-      camera.aspect = w / h;
+
+      // An orthographic, fixed frame. Presets never recenter on the moving links.
+      const span = Math.max(1740, ((capture ? 1050 : 986) * w) / h);
+      const hSpan = (span * h) / w;
+      camera.left = -span * 0.685;
+      camera.right = span * 0.315;
+      camera.top = hSpan * (capture ? 0.622 : 0.535);
+      camera.bottom = camera.top - hSpan;
       camera.updateProjectionMatrix();
-      const target = new V(...center);
-      camera.position.set(distance * Math.sin(az) * Math.cos(el), distance * Math.sin(el), distance * Math.cos(az) * Math.cos(el)).add(target);
-      camera.lookAt(target);
+      camera.position.set(3000 * Math.sin(az) * Math.cos(el), 3000 * Math.sin(el), 3000 * Math.cos(az) * Math.cos(el));
+      camera.lookAt(0, 0, 0);
       if (renderer) renderer.render(scene, camera);
       else drawDiagram();
     }
     function hero(t) {
-      const a = t * Math.PI * 2;
-      const angles = [1, 8, 15, 19, 19, 19, 18, 16].map((r, i) => [
-        (i < 4 ? 4.5 : 6) * Math.cos(i * 0.54 + a),
-        -r + Math.cos(a - i * 0.35) * (r >= 18 ? 0.85 : 3.6),
+      const time = t * 16;
+      const smooth = (from, to) => {
+        const a = Math.min(1, Math.max(0, (time - from) / (to - from)));
+        return a * a * (3 - 2 * a);
+      };
+      const lift = smooth(0, 2.2) - smooth(2.2, 4.6);
+      const sBend = smooth(2.2, 4.6) - smooth(4.6, 6.4);
+      const pop = smooth(6.4, 7.7) - smooth(12.2, 13.5);
+      const back = smooth(13.5, 14.8) - smooth(14.8, 16);
+      const pose = [-8, -13, -9, 12, 15, 13].map((n, i) => [
+        n * lift + [10, 12, 7, -18, -18, -16][i] * sBend + [0, 0, -5, -15, -16, -15][i] * back,
+        4 * (lift - sBend),
       ]);
-      update(angles);
-      render(-0.36 + 0.15 * Math.sin(a), 0.17, [-390, 306, 0], 2300);
+      update(pose, 3, false);
+      parts[3].visible = pop === 0;
+      insert.visible = leaders.visible = pop > 0;
+      if (pop > 0) {
+        const q = smooth(7.7, 12.2);
+        insert.position.set(-525, 370 * pop, 0);
+        insert.scale.setScalar(1 + 2.24 * pop);
+        insert.rotation.set(0, -Math.PI / 2 + (0.02 + 1.16 * q) * pop, pop * (-0.06 + 0.14 * q), "ZYX");
+        insert.rotateZ(q * 1.68);
+        insert.updateMatrixWorld(true);
+        const arr = leaders.geometry.attributes.position;
+        for (let i = 0; i < 2; i++) {
+          const dir = i ? 1 : -1;
+          const p = insert.localToWorld(new V(0, -35, dir * 64));
+          arr.setXYZ(i * 2, -525 - dir * 64, 40, 0);
+          arr.setXYZ(i * 2 + 1, p.x, p.y, p.z);
+        }
+        arr.needsUpdate = true;
+        leaders.computeLineDistances();
+      }
+      render();
     }
     return { update, render, hero, schematic: !renderer, dispose: () => renderer?.dispose() };
   }

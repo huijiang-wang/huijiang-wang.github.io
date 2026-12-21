@@ -2,8 +2,7 @@
   "use strict";
   const $ = (q) => document.querySelector(q),
     all = (q) => [...document.querySelectorAll(q)];
-  let english = false,
-    mode = 0;
+  let english = false;
   const tr = (a, b) => (english ? b : a);
   const lang = $("#language"),
     nav = $("nav"),
@@ -34,11 +33,12 @@
   document.addEventListener("scroll", scrollSpy, { passive: true });
   scrollSpy();
   const film = $("#film"),
+    feature = $("#feature"),
+    hero = $(".orbit video"),
     viewer = $("#viewer"),
-    demo = viewer.querySelector("video"),
-    photo = viewer.querySelector("img");
+    photo = $("#viewer img"),
+    loopButton = $("#motion");
   const chapters = all("[data-at]");
-  const modes = $("#modes");
   function play(v) {
     v.play().catch(() => {});
   }
@@ -59,102 +59,66 @@
   );
   film.addEventListener("timeupdate", selectChapter);
   selectChapter();
-  function showMedia(src, title, video) {
-    film.pause();
-    modes.pause();
-    $("#caption").textContent = title;
-    demo.hidden = !video;
-    photo.hidden = video;
-    if (video) {
-      demo.src = src;
-      demo.currentTime = 0;
-    } else {
-      photo.src = src;
-      photo.alt = title;
-    }
-    viewer.showModal();
-    if (video) play(demo);
-    updateVideos();
-  }
-  $("#watch").onclick = () =>
-    showMedia(film.src, tr("样机实测 · 2017 年 5 月 · 加速剪辑", "Bench experiments · May 2017 · Time-compressed footage"), true);
+
   all("[data-photo]").forEach(
     (button) =>
-      (button.onclick = () =>
-        showMedia(
-          button.querySelector("img").src,
-          (button.querySelector("span") || button.closest("figure").querySelector("figcaption")).textContent,
-          false
-        ))
+      (button.onclick = () => {
+        const title = (button.querySelector("span") || button.closest("figure").querySelector("figcaption")).textContent;
+        $("#caption").textContent = photo.alt = title;
+        photo.src = button.querySelector("img").src;
+        photo.hidden = false;
+        viewer.showModal();
+        sync();
+      })
   );
-  viewer.addEventListener("click", (e) => {
+  viewer.onclick = (e) => {
     if (e.target === viewer) viewer.close();
-  });
-  viewer.addEventListener("close", () => {
-    demo.pause();
-    demo.removeAttribute("src");
-    demo.load();
-    updateVideos();
-  });
-  const hero = $(".orbit video"),
-    pair = all(".comparison video"),
-    loopButton = $("#motion"),
-    compare = $("#compare");
-  let runHero = !motion.matches,
-    runPair = !motion.matches;
+  };
+  viewer.onclose = () => sync();
+  function caption() {
+    const t = hero.currentTime;
+    $("#step").textContent =
+      t < 3.1
+        ? tr("六关节协同抬升", "Six joints lift together")
+        : t < 6.4
+          ? tr("反向弯曲形成 S 形", "Reversing the bend")
+          : t < 9.6
+            ? tr("第 4 节 · 钢丝穿出银色外管", "Link 4 · Cores exit the silver sheaths")
+            : t < 13.5
+              ? tr("三根钢丝穿过相隔 120° 的导向孔", "Three guides spaced 120° apart")
+              : tr("远端关节带动夹爪", "Distal joints steer the gripper");
+  }
+  hero.ontimeupdate = caption;
+  hero.onseeking = caption;
+  hero.onseeked = caption;
   const visible = new Set();
-  function updateVideos() {
-    const allow = !document.hidden && !viewer.open;
-    for (const el of [hero, ...pair]) {
-      const run = allow && (el === hero ? runHero && visible.has(el) : runPair && pair.some((v) => visible.has(v)));
-      if (run && el.paused) play(el);
-      if (!run && !el.paused) el.pause();
+  let runHero = !motion.matches,
+    runFeature = !motion.matches;
+  loopButton.onclick = () => {
+    runHero = !runHero;
+    sync();
+  };
+  feature.onpause = () => {
+    if (allowed(feature)) runFeature = false;
+  };
+  feature.onplay = () => {
+    runFeature = true;
+    film.pause();
+  };
+  film.onplay = () => feature.pause();
+  const allowed = (el) => !document.hidden && !viewer.open && visible.has(el);
+  function sync() {
+    if (!allowed(film)) film.pause();
+    for (const el of [hero, feature]) {
+      if (allowed(el) && (el === hero ? runHero : runFeature)) {
+        if (el.paused) play(el);
+      } else if (!el.paused) el.pause();
     }
     icon(loopButton, runHero ? "stop" : "play");
     loopButton.setAttribute("aria-label", runHero ? tr("暂停动画", "Pause animation") : tr("播放动画", "Play animation"));
-    icon(compare, runPair ? "stop" : "play");
-    compare.querySelector("span").textContent = runPair ? tr("同步暂停", "Pause both") : tr("同步播放", "Play both");
+    animate();
   }
-  const monitor = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) visible.add(e.target);
-      else {
-        visible.delete(e.target);
-        if (e.target === film || e.target === modes) e.target.pause();
-      }
-    }
-    updateVideos();
-  });
-  [hero, ...pair, film, modes].forEach((v) => monitor.observe(v));
-  pair[0].addEventListener("timeupdate", () => {
-    if (!pair[0].paused && pair[1].readyState >= 2 && Math.abs(pair[0].currentTime - pair[1].currentTime) > 0.1)
-      pair[1].currentTime = pair[0].currentTime;
-  });
-  motion.addEventListener("change", () => {
-    runHero = runPair = !motion.matches;
-    updateVideos();
-  });
-  loopButton.onclick = () => {
-    runHero = !runHero;
-    updateVideos();
-  };
-  compare.onclick = () => {
-    runPair = !runPair;
-    updateVideos();
-  };
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      film.pause();
-      modes.pause();
-      demo.pause();
-    }
-    updateVideos();
-  });
-  for (const v of [film, modes, demo])
-    v.onplay = () => {
-      for (const other of [film, modes, demo]) if (other !== v) other.pause();
-    };
-  const tabs = all(".archive .tab");
+  document.addEventListener("visibilitychange", sync);
   // Last four-group step of the horizontal and vertical tables in the 12° worksheet.
   const driveData = [
     [
@@ -190,119 +154,6 @@
   }
   directions.forEach((b, i) => (b.onclick = () => worksheet(i)));
   worksheet(0);
-  function modeCaption() {
-    if (!mode) return;
-    const hz = tabs[mode].textContent.trim().slice(2).trim();
-    $("#analysis-caption").textContent = "ANSYS · " + tr("第 " + mode + " 阶振型", "Mode " + mode) + " · " + hz;
-  }
-  tabs.forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        mode = i;
-        tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        if (!i) modes.poster = "media/adams.webp";
-        else if (i === 1) modes.poster = "media/mode-1.webp";
-        else modes.removeAttribute("poster");
-        modes.src = i ? "media/mode-" + i + ".mp4" : "media/adams.mp4";
-        $("#analysis-caption").textContent = tr("ADAMS · 2017 年虚拟样机", "ADAMS · Virtual prototype, 2017");
-        modeCaption();
-        play(modes);
-      })
-  );
-  const canvas = $("#model"),
-    axes = [$("#axisX"), $("#axisY")],
-    xray = $("#xray");
-  let selected = 7,
-    scene,
-    failed = false,
-    az = -0.34,
-    el = 0.15,
-    activePose = "arc";
-  const angles = Array.from({ length: 8 }, () => [0, -10]),
-    jointButtons = [];
-  for (let i = 0; i < 8; i++) {
-    const button = document.createElement("button");
-    button.textContent = i + 1;
-    button.setAttribute("aria-label", "J0" + (i + 1));
-    $("#joints").append(button);
-    jointButtons.push(button);
-    button.onclick = () => {
-      selected = i;
-      update();
-    };
-  }
-  function render() {
-    if (!scene) return;
-    if (scene.schematic) $("#status").textContent = tr("三维运动学简图", "Kinematic diagram");
-    const data = scene.update(angles, selected, xray.checked);
-    // Frame the entire articulated centre line, including the base and tool.
-    const { center, radius } = data;
-    const aspect = canvas.clientWidth / canvas.clientHeight;
-    const distance = (radius + 90) / Math.sin(Math.atan(Math.tan((13.5 * Math.PI) / 180) * Math.min(1, aspect)));
-    scene.render(az, el, center, distance);
-    all("#lengths td").forEach((cell, i) => {
-      let v = [data.local, data.upstream, data.total][i % 3][Math.floor(i / 3)];
-      cell.textContent = Math.abs(v) < 0.005 ? "0.00" : (v > 0 ? "+" : "") + v.toFixed(2);
-    });
-  }
-  function update() {
-    jointButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(selected === i)));
-    $("#index").textContent = "J0" + (selected + 1);
-    all("[data-pose]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pose === activePose)));
-    axes.forEach((a, i) => {
-      a.value = angles[selected][i];
-      $("#out" + (i ? "Y" : "X")).textContent = a.value + "°";
-    });
-    render();
-  }
-  axes.forEach(
-    (a, i) =>
-      (a.oninput = () => {
-        const other = angles[selected][1 - i];
-        const limit = Math.floor(Math.sqrt(Math.max(0, 400 - other * other)) * 2) / 2;
-        angles[selected][i] = Math.min(limit, Math.max(-limit, +a.value));
-        activePose = "";
-        update();
-      })
-  );
-  function pose(key) {
-    activePose = key;
-    angles.forEach((a, i) => {
-      a[0] = key === "tip" && i >= 5 ? 8 : 0;
-      a[1] = key === "arc" ? -10 : key === "s" ? (i < 4 ? -13 : 16) : 0;
-    });
-    update();
-  }
-  all("[data-pose]").forEach((b) => (b.onclick = () => pose(b.dataset.pose)));
-  $("#reset").onclick = () => pose("straight");
-  xray.onchange = render;
-  $("#view-reset").onclick = () => {
-    az = -0.34;
-    el = 0.15;
-    render();
-  };
-  let drag;
-  canvas.onpointerdown = (e) => {
-    canvas.setPointerCapture(e.pointerId);
-    drag = [e.clientX, e.clientY, az, el];
-  };
-  canvas.onlostpointercapture = () => (drag = null);
-  function orbit(angle, elevation) {
-    az = angle;
-    el = Math.max(-1.45, Math.min(1.45, elevation));
-    render();
-  }
-  canvas.onpointermove = (e) => {
-    if (drag) orbit(drag[2] - (e.clientX - drag[0]) * 0.008, drag[3] + (e.clientY - drag[1]) * 0.008);
-  };
-  canvas.onkeydown = (e) => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp"].includes(e.key)) return;
-    e.preventDefault();
-    orbit(
-      az + (e.key === "ArrowRight" ? -0.16 : e.key === "ArrowLeft" ? 0.16 : 0),
-      el + (e.key === "ArrowUp" ? 0.12 : e.key === "ArrowDown" ? -0.12 : 0)
-    );
-  };
   const script = (src) =>
     new Promise((resolve, reject) => {
       const s = document.createElement("script");
@@ -311,14 +162,101 @@
       s.onerror = reject;
       document.head.append(s);
     });
-  function fallback() {
-    failed = true;
-    $("#status").textContent = tr("三维视图不可用 · 查看重建动画", "3D unavailable · Watch reconstruction");
-    $(".fallback").hidden = false;
-    canvas.hidden = true;
-    all(".panel button, .panel input, #view-reset").forEach((b) => (b.disabled = true));
-    $(".fallback").onclick = () => showMedia(hero.src, tr("三维重建", "CAD reconstruction"), true);
+
+  const canvas = $("#model"),
+    pause = $("#pause"),
+    xray = $("#xray"),
+    buttons = all("[data-move]");
+  let scene,
+    failed = false,
+    active = "wave",
+    playing = !motion.matches,
+    elapsed = 0,
+    last = 0,
+    frame = 0;
+  const straight = () => Array.from({ length: 6 }, () => [0, 0]);
+  let angles = straight(),
+    start = straight();
+  function labels() {
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.move === active));
+    icon(pause, playing ? "stop" : "play");
+    pause.querySelector("span").textContent = playing ? tr("暂停", "Pause") : tr("播放", "Play");
+    $("#status").textContent = failed
+      ? tr("六节运动重建", "Reconstruction")
+      : scene?.schematic
+        ? tr("运动示意图", "Kinematic diagram")
+        : xray.checked
+          ? tr("末端线组 · 三线透视", "Distal cable paths")
+          : tr("三维运动学模型", "3D kinematics");
   }
+  function draw() {
+    if (!scene) return;
+    scene.update(angles, 5, xray.checked);
+    scene.render();
+  }
+  function tick(now) {
+    frame = 0;
+    if (!playing || !allowed(canvas) || !scene) return;
+    if (last && now - last < 39) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    elapsed += last ? Math.min(0.09, (now - last) / 1000) : 0;
+    last = now;
+    const time = elapsed * 1.15,
+      blend = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, elapsed / 0.65));
+    angles = start.map(([x, y], i) => {
+      let a, b;
+      if (active === "wave") {
+        a = -15 * Math.sin(time + 0.9 - 1.18 * i);
+        b = 4 * Math.sin(0.72 * time - 0.82 * i);
+      } else if (active === "bend") {
+        a = [-11, -13, -7, 16, 17, 16][i] * Math.sin(time + 0.57);
+        b = 0;
+      } else {
+        a = [0, 0, 0, 12, 16, 18][i] * Math.sin(time + 0.9);
+        b = [0, 0, 0, 10, 12, 16][i] * Math.cos(time + 0.9);
+      }
+      return [x + (a - x) * blend, y + (b - y) * blend];
+    });
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  function animate() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (scene && playing && allowed(canvas)) frame = requestAnimationFrame(tick);
+  }
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        start = angles;
+        active = b.dataset.move;
+        playing = true;
+        elapsed = 0;
+        labels();
+        animate();
+      })
+  );
+  pause.onclick = () => {
+    playing = !playing;
+    active ||= "wave";
+    labels();
+    animate();
+  };
+  $("#reset").onclick = () => {
+    playing = false;
+    active = "";
+    elapsed = 0;
+    start = angles = straight();
+    draw();
+    labels();
+    animate();
+  };
+  xray.onchange = () => {
+    labels();
+    draw();
+  };
   const init = new IntersectionObserver(
     async (entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
@@ -327,26 +265,51 @@
         await Promise.all([script("lib/three.min.js"), script("model/segments.js")]);
         await script("model/arm.js");
         scene = window.iArmScene(canvas);
-        update();
-        $(".fallback").hidden = true;
-        new ResizeObserver(render).observe(canvas.parentElement);
+        draw();
+        new ResizeObserver(draw).observe(canvas);
+        animate();
       } catch {
-        fallback();
+        failed = true;
+        canvas.hidden = true;
+        $(".fallback").hidden = false;
+        $(".panel").hidden = true;
       }
+      labels();
     },
-    { rootMargin: "700px" }
+    { rootMargin: "720px" }
   );
   init.observe(canvas);
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting && e.intersectionRatio >= 0.18) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      sync();
+    },
+    { threshold: [0, 0.18] }
+  );
+  for (const el of [hero, feature, film, canvas]) watch.observe(el);
+  try {
+    const key = "iarm-visits";
+    let n = Number(localStorage.getItem(key)) || 0;
+    if (!sessionStorage.getItem(key)) {
+      localStorage.setItem(key, ++n);
+      sessionStorage.setItem(key, "1");
+    }
+    $("#count").textContent = String(n).padStart(3, "0");
+  } catch {
+    $("#count").textContent = "—";
+  }
   function translate() {
     for (const [node, zh, en] of phrases) node.textContent = english ? en : zh;
     document.documentElement.lang = english ? "en" : "zh-CN";
     document.title = tr("iArm · 多自由度线驱动机械臂 | Huijiang Wang", "iArm · Cable-driven robotic arm | Huijiang Wang");
     lang.querySelector("span").textContent = tr("EN", "中文");
     lang.setAttribute("aria-label", tr("Switch to English", "切换为中文"));
-    modeCaption();
-    updateVideos();
-    if (failed) fallback();
-    else if (scene?.schematic) render();
+    caption();
+    labels();
+    sync();
     scrollSpy();
   }
   lang.onclick = () => {
@@ -355,5 +318,4 @@
   };
   english = new URLSearchParams(location.search).get("lang") === "en";
   translate();
-  update();
 })();
