@@ -75,15 +75,7 @@ npm run test:visual
 
 ## AI Agent Guidance
 
-This repository includes agent entrypoints and skills for Codex, Claude, Copilot, and similar coding agents.
-
-### CLAUDE.md
-
-The `CLAUDE.md` file serves as an entry point for Claude (Anthropic's AI assistant) when working with this repository. It uses Claude's `@path/to/import` syntax (as described in [Claude's best practices](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md)) to dynamically import the `AGENTS.md` file. This approach keeps documentation centralized while providing a convenient entry point for AI assistants. The file simply contains:
-
-```
-@AGENTS.md
-```
+This repository includes agent entrypoints and skills for Codex, Copilot, and similar coding agents.
 
 ### Agent Skills
 
@@ -92,7 +84,7 @@ Agents can use repo-local skills for common v1 workflows:
 - `.agents/skills/al-folio-bootstrap/SKILL.md` for new site setup and safe starter customization.
 - `.agents/skills/al-folio-v1-migration/SKILL.md` for customized fork migration and override drift auditing.
 
-The canonical skill files live in `.agents/skills/`. `.codex/skills/` and `.claude/skills/` are symlinks for agent-specific discovery.
+The canonical skill files live in `.agents/skills/`. `.codex/skills/` is a symlink for agent-specific discovery.
 
 ### Customization Agent
 

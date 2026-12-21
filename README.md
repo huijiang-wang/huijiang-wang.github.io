@@ -260,7 +260,6 @@ Run the test yourself: [Google Lighthouse PageSpeed Insights](https://pagespeed.
   - [Plugin Ecosystem](#plugin-ecosystem)
   - [Using AI Agents](#using-ai-agents)
     - [Codex](#codex)
-    - [Claude](#claude)
     - [Copilot And Other Agents](#copilot-and-other-agents)
   - [Documentation](#documentation)
   - [Features](#features)
@@ -351,7 +350,7 @@ The bundled v1 plugin repos are:
 
 For existing customized forks, the recommended migration path is to ask an agent to use the [al-folio v1 migration skill](.agents/skills/al-folio-v1-migration/SKILL.md). The skill walks through creating a disposable migration branch, bringing site-owned content/config/data onto the v1 starter contract, running `al_folio_upgrade`, auditing local overrides, and validating the build. This is preferred over a manual file-by-file upgrade because v1 runtime ownership moved into plugins and local overrides need explicit drift tracking.
 
-The canonical skills live in [.agents/skills/](.agents/skills/). They are also exposed through `.codex/skills/` and `.claude/skills/` symlinks for agents that discover skills from tool-specific directories.
+The canonical skills live in [.agents/skills/](.agents/skills/). They are also exposed through the `.codex/skills/` symlink for agents that discover skills from tool-specific directories.
 
 ### Codex
 
@@ -364,10 +363,6 @@ Useful first prompts:
 
 - "Use the al-folio bootstrap skill to configure my new site."
 - "Use the al-folio v1 migration skill to migrate this customized fork and run the override audit."
-
-### Claude
-
-Claude should start from [CLAUDE.md](CLAUDE.md), which imports [AGENTS.md](AGENTS.md). For setup or migration tasks, use the matching skill from `.claude/skills/`, which points to the canonical `.agents/skills/` directory.
 
 ### Copilot And Other Agents
 
