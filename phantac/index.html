@@ -7,14 +7,14 @@
 <title>PhanTac: A Fully Sensorized Anthropomorphic Finger with Phalanx-level Distributed 3D Tactile Sensing</title>
 <meta name="description" content="Explore PhanTac, a robotic finger that estimates 3D contact location and three-axis force across all three phalanges. Research from EPFL and Melexis.">
 <meta property="og:title" content="PhanTac: A Fully Sensorized Anthropomorphic Finger with Phalanx-level Distributed 3D Tactile Sensing">
-<meta property="og:image" content="https://huijiang-wang.github.io/phantac-project/assets/img/photo_strawberry.jpg">
+<meta property="og:image" content="https://huijiang-wang.github.io/phantac/assets/img/photo_strawberry.jpg">
 <link rel="canonical" href="https://huijiang-wang.github.io/phantac/">
-<link rel="icon" href="/phantac-project/assets/mark.svg">
+<link rel="icon" href="/phantac/assets/mark.svg">
 
-<link rel="stylesheet" href="/phantac-project/style.css?v=c598d1f1f0">
-<script defer src="/phantac-project/vendor/gsap.min.js"></script>
-<script defer src="/phantac-project/vendor/ScrollTrigger.min.js"></script>
-<script defer src="/phantac-project/app.js?v=36c6ec1f33"></script>
+<link rel="stylesheet" href="/phantac/style.css?v=c598d1f1f0">
+<script defer src="/phantac/vendor/gsap.min.js"></script>
+<script defer src="/phantac/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/phantac/app.js?v=36c6ec1f33"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7z M14 2v6h5 M8.5 12h7 M8.5 16h5"/></symbol>
@@ -34,11 +34,11 @@
 <a class="skip" href="#design">Skip interactive overview</a>
 <header>
  <div class="frame top">
-  <a class="brand" href="#overview"><img src="/phantac-project/assets/logos/PhanTac-B-dark.svg" alt="PhanTac"></a>
+  <a class="brand" href="#overview"><img src="/phantac/assets/logos/PhanTac-B-dark.svg" alt="PhanTac"></a>
   <nav id="nav" aria-label="Main">
    <a href="#overview" aria-current="location">Overview</a><a href="#design">Sensing</a><a href="#demos">Demos</a><a href="#resources">Resources</a><button type="button" data-open="contact" aria-haspopup="dialog" aria-controls="contact">Contact</button>
   </nav>
-  <div class="partners"><a href="https://www.epfl.ch/labs/create/" target="_blank" rel="noopener"><img src="/phantac-project/assets/img/logo_epfl.png" alt="EPFL CREATE Lab"></a><i></i><a href="https://www.melexis.com/" target="_blank" rel="noopener"><img src="/phantac-project/assets/img/logo_melexis_light.png" alt="Melexis"></a></div>
+  <div class="partners"><a href="https://www.epfl.ch/labs/create/" target="_blank" rel="noopener"><img src="/phantac/assets/img/logo_epfl.png" alt="EPFL CREATE Lab"></a><i></i><a href="https://www.melexis.com/" target="_blank" rel="noopener"><img src="/phantac/assets/img/logo_melexis_light.png" alt="Melexis"></a></div>
   <button id="menu" aria-expanded="false" aria-label="Toggle navigation" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
  </div>
 </header>
@@ -47,19 +47,19 @@
  <div class="aura"></div><canvas id="dust" aria-hidden="true"></canvas><div class="grid"></div>
  <div class="frame intro">
   <div class="heading">
-   <h1><img src="/phantac-project/assets/logos/PhanTac-B-dark.svg" alt="PhanTac"></h1>
+   <h1><img src="/phantac/assets/logos/PhanTac-B-dark.svg" alt="PhanTac"></h1>
    <p class="tagline">A Fully Sensorized Anthropomorphic Finger with Phalanx&#8209;level Distributed 3D Tactile Sensing</p>
   </div>
   <div class="byline">
    <p class="authors"><span>Huijiang&nbsp;Wang<sup>1</sup>,</span> <span>Théo&nbsp;Le&nbsp;Signor<sup>2</sup>,</span> <span>Yu&nbsp;Zhang<sup>1</sup>,</span> <span>Grégoire&nbsp;Lacroix<sup>2</sup>,</span><br class="wide"> <span>Jaemin&nbsp;Eom<sup>1</sup>,</span> <span>Dirk&nbsp;Ettelt<sup>2</sup>,</span> <span>Gaël&nbsp;Close<sup>2</sup>,</span> <span>Josie&nbsp;Hughes<sup>1</sup></span></p>
    <p class="aff"><sup>1</sup> The CREATE Lab, EPFL, 1015 Lausanne, Switzerland<br><sup>2</sup> Melexis Technologies SA, 2022 Bevaix, Switzerland</p>
-   <div class="actions"><a class="button primary" href="/phantac-project/assets/PhanTac_paper.pdf?v=6c560b684d" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg> Paper</a>
+   <div class="actions"><a class="button primary" href="/phantac/assets/PhanTac_paper.pdf?v=6c560b684d" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg> Paper</a>
 <a class="button" href="#demos"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Video</a>
 <button class="button" data-open="bib"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg> BibTeX</button></div>
   </div>
   <div class="interactive">
    <div id="viewport" class="viewport" role="group" aria-label="PhanTac. Use left and right arrows to explore the three phalanges." tabindex="0">
-    <img class="fallback" src="/phantac-project/assets/img/photo_strawberry.jpg" alt="PhanTac grasping a strawberry">
+    <img class="fallback" src="/phantac/assets/img/photo_strawberry.jpg" alt="PhanTac grasping a strawberry">
     <canvas id="model" aria-hidden="true"></canvas>
     <svg class="overlay" aria-hidden="true"></svg>
     <div class="readout" hidden><small>Contact coordinates</small><b></b><span></span></div>
@@ -80,7 +80,7 @@
   <article class="assembly demo">
    <div class="demo-head"><div class="eyebrow">01 / Anatomy</div><button class="auto" aria-label="Pause assembly animation"><i aria-hidden="true"></i><span>Pause</span></button></div>
    <h2>Embodied tactile sensing<span>.</span></h2>
-   <div class="demo-stage" id="cutaway"><img src="/phantac-project/assets/img/fig03_fabrication.jpg" loading="lazy" alt="Fabrication and assembly of the finger."></div>
+   <div class="demo-stage" id="cutaway"><img src="/phantac/assets/img/fig03_fabrication.jpg" loading="lazy" alt="Fabrication and assembly of the finger."></div>
    <div class="slider">
     <label for="explode">Assembled</label>
     <div class="rail"><input id="explode" type="range" min="0" max="100" step="1" value="94" aria-label="Separate the finger layers"><span class="knob" aria-hidden="true"><svg viewBox="0 0 24 16"><path d="M9 3 4 8l5 5m6-10 5 5-5 5"/></svg></span></div>
@@ -125,7 +125,7 @@
   <div class="eyebrow">03 / Demonstrations</div>
   <h2>Real-world experimentation<span>.</span></h2>
   <div class="playlist">
-   <div><video id="movie" controls playsinline preload="none" src="/phantac-project/assets/videos/video_s1.mp4" poster="/phantac-project/assets/img/poster_s1.jpg" aria-label="S1. Temporal response during grasping"></video>
+   <div><video id="movie" controls playsinline preload="none" src="/phantac/assets/videos/video_s1.mp4" poster="/phantac/assets/img/poster_s1.jpg" aria-label="S1. Temporal response during grasping"></video>
     <p class="annotation" id="synopsis" aria-live="polite"></p></div>
    <div id="tracks"></div>
   </div>
@@ -136,7 +136,7 @@
   <div class="eyebrow">04 / Publication</div>
   <div class="paper-heading">
    <h2>Paper accepted by IEEE/ASME Transactions on Mechatronics<span>.</span></h2>
-   <a class="link" href="/phantac-project/assets/PhanTac_paper.pdf?v=6c560b684d" target="_blank" rel="noopener">Open PDF <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+   <a class="link" href="/phantac/assets/PhanTac_paper.pdf?v=6c560b684d" target="_blank" rel="noopener">Open PDF <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
   <div class="reader" aria-label="PhanTac paper" role="region">
    <div class="paper-tools">
@@ -150,7 +150,7 @@
      <button id="zoom-reset" aria-label="Fit page width" title="Fit width">100%</button>
      <button id="zoom-in" aria-label="Zoom in">+</button>
     </div>
-    <a class="paper-download" href="/phantac-project/assets/PhanTac_paper.pdf?v=6c560b684d" download aria-label="Download paper"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a>
+    <a class="paper-download" href="/phantac/assets/PhanTac_paper.pdf?v=6c560b684d" download aria-label="Download paper"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a>
    </div>
    <div id="paper-scroll" tabindex="0" role="region" aria-label="Scroll through the 11-page paper. Use the left and right arrow keys to change pages.">
     <div id="paper-pages"></div>
@@ -186,16 +186,16 @@
  <div id="visitors" title="Visits to the public project page"><span>Visitors</span> <strong id="visitor-no">–</strong></div>
  <a class="to-top" href="#overview">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
  <div id="slogan">
-  <a href="#overview" aria-label="PhanTac is Fantastic! Back to top"><img width="1600" height="280" src="/phantac-project/assets/PhanTac-banner.png?v=410848f674" alt="PhanTac is Fantastic!"></a>
+  <a href="#overview" aria-label="PhanTac is Fantastic! Back to top"><img width="1600" height="280" src="/phantac/assets/PhanTac-banner.png?v=410848f674" alt="PhanTac is Fantastic!"></a>
   <button class="auto" id="banner-play" type="button" hidden><i aria-hidden="true"></i><span>Pause</span></button>
  </div>
 </footer>
-<dialog id="bib" aria-labelledby="bibtitle"><h3 id="bibtitle">Cite PhanTac</h3><pre></pre><div class="actions"><button class="button primary copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy BibTeX</button><a class="button" href="/phantac-project/assets/PhanTac.bib?v=9fa303be0f" download>Download .bib</a></div></dialog>
+<dialog id="bib" aria-labelledby="bibtitle"><h3 id="bibtitle">Cite PhanTac</h3><pre></pre><div class="actions"><button class="button primary copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy BibTeX</button><a class="button" href="/phantac/assets/PhanTac.bib?v=9fa303be0f" download>Download .bib</a></div></dialog>
 <dialog id="contact" aria-labelledby="contact-title">
  <h3 class="eyebrow" id="contact-title">Contact</h3>
  <div class="contact-groups">
   <section class="contact-group" aria-labelledby="contact-epfl">
-   <a class="contact-logo" href="https://www.epfl.ch/labs/create/" target="_blank" rel="noopener"><img src="/phantac-project/assets/img/logo_epfl.png" alt="EPFL"></a>
+   <a class="contact-logo" href="https://www.epfl.ch/labs/create/" target="_blank" rel="noopener"><img src="/phantac/assets/img/logo_epfl.png" alt="EPFL"></a>
    <h4 id="contact-epfl">CREATE Lab, EPFL</h4>
    <address>ME Building, Station 9<br>1015 Lausanne, Switzerland</address>
    <div class="contact-person">
@@ -208,7 +208,7 @@
    </div>
   </section>
   <section class="contact-group" aria-labelledby="contact-melexis">
-   <a class="contact-logo" href="https://www.melexis.com/en/contact/offices-and-locations" target="_blank" rel="noopener"><img src="/phantac-project/assets/img/logo_melexis_light.png" alt="Melexis"></a>
+   <a class="contact-logo" href="https://www.melexis.com/en/contact/offices-and-locations" target="_blank" rel="noopener"><img src="/phantac/assets/img/logo_melexis_light.png" alt="Melexis"></a>
    <h4 id="contact-melexis">Melexis Technologies SA</h4>
    <address>Chemin de Buchaux 38<br>2022 Bevaix, Switzerland</address>
    <div class="contact-person">
