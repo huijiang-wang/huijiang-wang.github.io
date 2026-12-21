@@ -149,6 +149,42 @@ His work has encompassed variable-stiffness anthropomorphic fingers, form-flexib
   </section>
 </div>
 
+<section class="hj-highlights" aria-labelledby="research-highlights">
+  {% assign media_path = '/assets/research-highlights/' | relative_url %}
+  <link rel="stylesheet" href="{{ media_path }}highlights.css">
+  <div class="hj-highlights-heading">
+    <h2 class="hj-section-title" id="research-highlights">Research Highlights</h2>
+    <a href="{{ '/research/' | relative_url }}">View all research <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hj-highlights-grid">
+    {% assign highlights = site.data.research_highlights | sort: 'order' %}
+    {% for project in highlights %}
+    <a class="hj-highlight" href="{{ project.url | relative_url }}">
+      <span class="hj-highlight-media">
+        <video width="960" height="540" autoplay muted loop playsinline preload="none" aria-hidden="true" poster="{{ media_path }}{{ project.poster }}" data-src="{{ media_path }}{{ project.video }}" data-gif="{{ media_path }}{{ project.gif }}"></video>
+      </span>
+      <span class="hj-highlight-title">
+        {{ project.title | escape }}
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 13 13 3M4 3h9v9"></path>
+        </svg>
+      </span>
+      <span class="hj-highlight-subtitle">{{ project.subtitle | escape }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="hj-highlights-footer">
+    <button type="button" hidden>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+        <path class="hj-pause-icon" d="M2 1h3v10H2zM7 1h3v10H7z"></path>
+        <path class="hj-play-icon" d="M2 1v10l9-5z"></path>
+      </svg>
+      <span>Pause animations</span>
+    </button>
+  </div>
+  <script defer src="{{ media_path }}highlights.js"></script>
+</section>
+
 <h2 class="hj-section-title">News</h2>
 
 <div class="hj-news-ticker" aria-label="Recent news" style="--hj-news-visible-items: 4">

@@ -1,0 +1,29 @@
+- title: PhanTac
+  subtitle: Phalanx-level 3D Tactile Sensing
+  publication: IEEE/ASME T-MECH
+  year: 2026
+  url: /phantac/
+  video: phantac.mp4
+  gif: phantac.gif
+  poster: phantac.webp
+  order: 1
+
+- title: Self-Sensing Hand
+  subtitle: Speed-Dictated Shared Force Control
+  publication: arXiv
+  year: 2026
+  url: /selfsensing-hand/
+  video: selfsensing-hand.mp4
+  gif: selfsensing-hand.gif
+  poster: selfsensing-hand.webp
+  order: 2
+
+- title: Modular Hand
+  subtitle: Modular Dexterous Hand Design
+  publication: arXiv
+  year: 2026
+  url: /jcpb-hand/
+  video: modular-hand.mp4
+  gif: modular-hand.gif
+  poster: modular-hand.webp
+  order: 3
