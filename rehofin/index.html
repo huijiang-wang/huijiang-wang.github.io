@@ -1,172 +1,300 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="流鳍 RheoFin | 双舵机仿生机器鱼的机械设计与交互式运动学仿真。">
-<title>RheoFin 流鳍 | 双舵机仿生机器鱼</title>
-<link rel="icon" type="image/svg+xml" href="assets/mark-3.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/tide-touch.png">
-<link rel="stylesheet" href="style.css">
-<link rel="preload" as="image" href="assets/shoal.png">
-<script defer src="assets/three.min.js"></script>
-<script defer src="assets/fish.js"></script>
-<script defer src="main.js"></script>
-</head>
-<body>
-<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.8 4.7Q5.8 2 8.2 3.5L20 10.6Q22 12 20 13.4L8.2 20.5Q5.8 22 5.8 19.3Z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 4V20M16 4V20"/></symbol>
-<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 4.3l9 5"/></symbol>
-<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
-<symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
-</svg>
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#home"><img width="42" height="42" alt="" src="assets/mark-3.svg">RheoFin</a>
-    <nav id="nav">
-      <a class="active" href="#home" data-en="Home">首页</a>
-      <a href="#design" data-en="Design">机械设计</a>
-      <a href="#overview" data-en="Overview">研究概述</a>
-      <a href="#simulation" data-en="Simulation">运动仿真</a>
-      <a href="#media" data-en="Media">视频与报道</a>
-    </nav>
-    <div class="actions">
-      <a class="academic" href="https://huijiang-wang.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Huijiang Wang 个人学术主页 · Academic homepage">Huijiang Wang<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <button id="lang" aria-label="Switch to English"><svg><use href="#globe"/></svg><span>EN</span></button>
-      <button id="burger" aria-controls="nav" aria-expanded="false" aria-label="菜单 Menu"><svg><use href="#menu"/></svg></button>
-    </div>
-  </div>
-</header>
-<main>
-<section id="home" class="hero" aria-label="RheoFin">
-  <div class="scene"><img class="water" src="assets/shoal.png" alt="" fetchpriority="high"><img class="specimen" src="assets/prototype.png" alt="RheoFin" fetchpriority="high"></div>
-  <div class="wrap hero-body">
-    <div class="hero-text">
-      <div class="eyebrow">Bio-inspired robotics</div>
-      <h1>RheoFin</h1>
-      <p data-en="A dual-servo biomimetic robotic fish">双舵机仿生机器鱼</p>
-      <div class="buttons">
-        <button class="btn filled" data-show="video"><svg><use href="#play"/></svg><span data-en="Watch demo">观看演示</span></button>
-        <a class="btn outline" href="#simulation"><svg><use href="#cube"/></svg><span data-en="3D simulation">交互仿真</span></a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="流鳍 RheoFin | 双舵机仿生机器鱼的机械设计与交互式运动学仿真。" />
+    <title>RheoFin 流鳍 | 双舵机仿生机器鱼</title>
+    <link rel="icon" type="image/svg+xml" href="assets/mark-3.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/tide-touch.png" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="assets/shoal.png" />
+    <script defer src="assets/three.min.js"></script>
+    <script defer src="assets/fish.js"></script>
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M5.8 4.7Q5.8 2 8.2 3.5L20 10.6Q22 12 20 13.4L8.2 20.5Q5.8 22 5.8 19.3Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M8 4V20M16 4V20" /></symbol>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M8 4.3l9 5" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <ellipse cx="12" cy="12" rx="4.4" ry="10" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img width="42" height="42" alt="" src="assets/mark-3.svg" />RheoFin</a>
+        <nav id="nav">
+          <a class="active" href="#home" data-en="Home">首页</a>
+          <a href="#design" data-en="Design">机械设计</a>
+          <a href="#overview" data-en="Overview">研究概述</a>
+          <a href="#simulation" data-en="Simulation">运动仿真</a>
+          <a href="#media" data-en="Media">视频与报道</a>
+        </nav>
+        <div class="actions">
+          <a
+            class="academic"
+            href="https://huijiang-wang.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Huijiang Wang 个人学术主页 · Academic homepage"
+            >Huijiang Wang<svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <button id="lang" aria-label="Switch to English">
+            <svg><use href="#globe" /></svg><span>EN</span>
+          </button>
+          <button id="burger" aria-controls="nav" aria-expanded="false" aria-label="菜单 Menu">
+            <svg><use href="#menu" /></svg>
+          </button>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-<section id="design" class="wrap" aria-label="机械设计 Mechanical design">
-  <div class="pair">
-    <figure>
-      <button class="photo light" data-show="assembly" aria-label="查看仿真图 View simulation"><img src="assets/assembly.png" alt="RheoFin"><svg><use href="#expand"/></svg></button>
-      <figcaption data-en="Simulation">仿真图</figcaption>
-    </figure>
-    <figure>
-      <button class="photo" data-show="pool" aria-label="查看现场试验图 View pool test"><img src="assets/pool.png" alt="RheoFin"><svg><use href="#expand"/></svg></button>
-      <figcaption class="pool-caption">
-        <span data-en="Pool test">现场试验图</span>
-        <span class="location"><time datetime="2016-03-31" data-en="31 March 2016">2016年3月31日</time> · <span data-en="Beihang University Swimming Pool">北航游泳馆</span></span>
-      </figcaption>
-    </figure>
-  </div>
-  <div class="pair design-films">
-    <figure>
-      <video id="design-demo" src="assets/RheoFin.mp4" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-labelledby="demo-title"></video>
-      <figcaption id="demo-title" data-en="Simulation · Propulsion and depth control">仿真演示 · 摆尾与升潜</figcaption>
-    </figure>
-    <figure>
-      <video id="design-trial" src="assets/pool-test.mp4" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-labelledby="trial-title"></video>
-      <figcaption class="pool-caption">
-        <span id="trial-title" data-en="Prototype in the pool">样机实拍</span>
-        <a class="film-source" href="https://www.bilibili.com/video/BV1aW411R7sK/" target="_blank" rel="noopener noreferrer"><span data-en="Watch on Bilibili">哔哩哔哩原片</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-<section id="overview" class="wrap section overview">
-  <div>
-    <div class="eyebrow" data-en="Mechanism">Research overview</div>
-    <h2 data-en="Research overview">研究概述</h2>
-    <p data-en="RheoFin has a 3D-printed forebody and two tail servos in series. The diagram uses d for the distance between their output axes.">RheoFin（流鳍）采用 3D 打印前舱，尾部由两台串联的舵机驱动。图中用 d 表示两根舵机输出轴的中心距。</p>
-    <p data-en="The first servo moves the second joint, which sets the angle of the tail fin. Changing the phase lag shifts when the fin reverses direction during each stroke.">前一级舵机带动后一级关节，后一级舵机控制尾鳍相对鱼身的偏转。改变两个关节的相位差，可以调节尾鳍在每个周期内换向的时刻。</p>
-    <div class="dimensions">
-      <div data-en="Overall dimensions with fins, tail straight (approx.)">整机尺寸（尾部直伸，含鱼鳍，取近似值）</div>
-      <dl>
-        <div><dt data-en="Length">长</dt><dd>635 <span>mm</span></dd></div>
-        <div><dt data-en="Width">宽</dt><dd>181 <span>mm</span></dd></div>
-        <div><dt data-en="Height">高</dt><dd>224 <span>mm</span></dd></div>
-      </dl>
-    </div>
-    <a href="#simulation" class="text-link"><span data-en="Explore the simulation">查看运动仿真</span><svg><use href="#arrow"/></svg></a>
-  </div>
-  <figure class="drawing">
-    <button data-show="side" aria-label="查看装配侧视图 View assembly side elevation">
-      <img src="assets/side.png" alt="RheoFin" width="1800" height="720">
-      <svg viewBox="0 0 720 300" class="labels">
-        <path d="M124 112V52M196 114V52M124 62H196M119 66l10-8m62 8 10-8M535 143l48-76h74M55 197l42 62h88"/>
-        <circle cx="124" cy="118" r="4"/><circle cx="196" cy="120" r="4"/>
-        <circle cx="535" cy="143" r="4"/><circle cx="55" cy="197" r="4"/>
-        <text text-anchor="middle" x="160" y="43" class="distance">d</text>
-        <text x="582" y="55" data-en="Forebody">流线型前舱</text>
-        <text x="98" y="282" data-en="Tail fin">一体式尾鳍</text>
-      </svg>
-    </button>
-  </figure>
-</section>
-<section id="simulation" class="wrap section">
-  <div class="eyebrow" data-en="Interactive model">Kinematic simulation</div>
-  <h2 data-en="Kinematic simulation">运动仿真</h2>
-  <div class="lab">
-    <div id="viewport">
-      <div id="stage"></div>
-      <div class="stage-ui">
-        <div class="views"><button class="selected" data-angle="0" data-en="3D">透视</button><button data-angle="1" data-en="Side">侧视</button><button data-angle="2" data-en="Top">俯视</button></div>
-        <button class="round" id="playback" aria-label="暂停 Pause"><svg><use href="#pause"/></svg></button>
+    </header>
+    <main>
+      <section id="home" class="hero" aria-label="RheoFin">
+        <div class="scene">
+          <img class="water" src="assets/shoal.png" alt="" fetchpriority="high" /><img
+            class="specimen"
+            src="assets/prototype.png"
+            alt="RheoFin"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="wrap hero-body">
+          <div class="hero-text">
+            <div class="eyebrow">Bio-inspired robotics</div>
+            <h1>RheoFin</h1>
+            <p data-en="A dual-servo biomimetic robotic fish">双舵机仿生机器鱼</p>
+            <div class="buttons">
+              <button class="btn filled" data-show="video">
+                <svg><use href="#play" /></svg><span data-en="Watch demo">观看演示</span>
+              </button>
+              <a class="btn outline" href="#simulation"
+                ><svg><use href="#cube" /></svg><span data-en="3D simulation">交互仿真</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="design" class="wrap" aria-label="机械设计 Mechanical design">
+        <div class="pair">
+          <figure>
+            <button class="photo light" data-show="assembly" aria-label="查看仿真图 View simulation">
+              <img src="assets/assembly.png" alt="RheoFin" /><svg><use href="#expand" /></svg>
+            </button>
+            <figcaption data-en="Simulation">仿真图</figcaption>
+          </figure>
+          <figure>
+            <button class="photo" data-show="pool" aria-label="查看现场试验图 View pool test">
+              <img src="assets/pool.png" alt="RheoFin" /><svg><use href="#expand" /></svg>
+            </button>
+            <figcaption class="pool-caption">
+              <span data-en="Pool test">现场试验图</span>
+              <span class="location"
+                ><time datetime="2016-03-31" data-en="31 March 2016">2016年3月31日</time> ·
+                <span data-en="Beihang University Swimming Pool">北航游泳馆</span></span
+              >
+            </figcaption>
+          </figure>
+        </div>
+        <div class="pair design-films">
+          <figure>
+            <video
+              id="design-demo"
+              src="assets/RheoFin.mp4"
+              width="1920"
+              height="1080"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-labelledby="demo-title"
+            ></video>
+            <figcaption id="demo-title" data-en="Simulation · Propulsion and depth control">仿真演示 · 摆尾与升潜</figcaption>
+          </figure>
+          <figure>
+            <video
+              id="design-trial"
+              src="assets/pool-test.mp4"
+              width="1920"
+              height="1080"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-labelledby="trial-title"
+            ></video>
+            <figcaption class="pool-caption">
+              <span id="trial-title" data-en="Prototype in the pool">样机实拍</span>
+              <a class="film-source" href="https://www.bilibili.com/video/BV1aW411R7sK/" target="_blank" rel="noopener noreferrer"
+                ><span data-en="Watch on Bilibili">哔哩哔哩原片</span><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="overview" class="wrap section overview">
+        <div>
+          <div class="eyebrow" data-en="Mechanism">Research overview</div>
+          <h2 data-en="Research overview">研究概述</h2>
+          <p
+            data-en="RheoFin has a 3D-printed forebody and two tail servos in series. The diagram uses d for the distance between their output axes."
+          >
+            RheoFin（流鳍）采用 3D 打印前舱，尾部由两台串联的舵机驱动。图中用 d 表示两根舵机输出轴的中心距。
+          </p>
+          <p
+            data-en="The first servo moves the second joint, which sets the angle of the tail fin. Changing the phase lag shifts when the fin reverses direction during each stroke."
+          >
+            前一级舵机带动后一级关节，后一级舵机控制尾鳍相对鱼身的偏转。改变两个关节的相位差，可以调节尾鳍在每个周期内换向的时刻。
+          </p>
+          <div class="dimensions">
+            <div data-en="Overall dimensions with fins, tail straight (approx.)">整机尺寸（尾部直伸，含鱼鳍，取近似值）</div>
+            <dl>
+              <div>
+                <dt data-en="Length">长</dt>
+                <dd>635 <span>mm</span></dd>
+              </div>
+              <div>
+                <dt data-en="Width">宽</dt>
+                <dd>181 <span>mm</span></dd>
+              </div>
+              <div>
+                <dt data-en="Height">高</dt>
+                <dd>224 <span>mm</span></dd>
+              </div>
+            </dl>
+          </div>
+          <a href="#simulation" class="text-link"
+            ><span data-en="Explore the simulation">查看运动仿真</span><svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <figure class="drawing">
+          <button data-show="side" aria-label="查看装配侧视图 View assembly side elevation">
+            <img src="assets/side.png" alt="RheoFin" width="1800" height="720" />
+            <svg viewBox="0 0 720 300" class="labels">
+              <path d="M124 112V52M196 114V52M124 62H196M119 66l10-8m62 8 10-8M535 143l48-76h74M55 197l42 62h88" />
+              <circle cx="124" cy="118" r="4" />
+              <circle cx="196" cy="120" r="4" />
+              <circle cx="535" cy="143" r="4" />
+              <circle cx="55" cy="197" r="4" />
+              <text text-anchor="middle" x="160" y="43" class="distance">d</text>
+              <text x="582" y="55" data-en="Forebody">流线型前舱</text>
+              <text x="98" y="282" data-en="Tail fin">一体式尾鳍</text>
+            </svg>
+          </button>
+        </figure>
+      </section>
+      <section id="simulation" class="wrap section">
+        <div class="eyebrow" data-en="Interactive model">Kinematic simulation</div>
+        <h2 data-en="Kinematic simulation">运动仿真</h2>
+        <div class="lab">
+          <div id="viewport">
+            <div id="stage"></div>
+            <div class="stage-ui">
+              <div class="views">
+                <button class="selected" data-angle="0" data-en="3D">透视</button><button data-angle="1" data-en="Side">侧视</button
+                ><button data-angle="2" data-en="Top">俯视</button>
+              </div>
+              <button class="round" id="playback" aria-label="暂停 Pause">
+                <svg><use href="#pause" /></svg>
+              </button>
+            </div>
+            <small id="hint" data-en="Drag to rotate">拖动旋转模型</small>
+          </div>
+          <div class="controls">
+            <div>
+              <h3 data-en="Joint controls">关节控制</h3>
+              <button id="reset-btn">
+                <svg><use href="#reset" /></svg><span data-en="Reset">重置</span>
+              </button>
+            </div>
+            <label for="freq"><span data-en="Frequency">摆动频率</span><output for="freq"></output></label>
+            <input id="freq" type="range" min="0.1" max="1.25" step="0.01" value="0.56" />
+            <label for="amp"><span data-en="Amplitude">关节摆幅</span><output for="amp"></output></label>
+            <input id="amp" type="range" min="0" max="28" step="1" value="17" />
+            <label for="lag"><span data-en="Phase lag">相邻关节相位差</span><output for="lag"></output></label>
+            <input id="lag" type="range" min="-90" max="90" step="1" value="40" />
+            <canvas id="wave" aria-label="两个关节的角度曲线 Joint angles"></canvas>
+            <div class="legend">
+              <span>J1<b></b></span><span>J2<b></b></span>
+            </div>
+          </div>
+        </div>
+        <details>
+          <summary data-en="Model and assumptions">模型与假设</summary>
+          <div class="method">
+            <div class="formula">θ<sub>i</sub>(t) = A <span>sin</span>[2πft − (i − 1)Δφ]</div>
+            <p
+              data-en="J1 is closest to the forebody and J2 to the tail. A is amplitude, f is frequency and Δφ is phase lag. A positive lag makes J1 lead J2. The model fixes the forebody and treats the fin as rigid. It shows joint angles over one cycle and does not predict thrust or speed."
+            >
+              J1 靠近前舱，J2 靠近尾鳍。A 为摆幅，f 为频率，Δφ 为相位差。相位差为正时，J1 先于 J2
+              摆动。模型固定前舱，将尾鳍视为刚体，仅展示一个周期内的关节角变化，不计算推力或游速。
+            </p>
+          </div>
+        </details>
+      </section>
+      <section id="media" class="wrap section press">
+        <div>
+          <div class="eyebrow" lang="en" data-en="RheoFin">Media</div>
+          <h2 data-en="Videos and media">视频与报道</h2>
+        </div>
+        <div class="reports">
+          <a href="https://www.bilibili.com/video/BV1aW411R7sK/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener noreferrer">
+            <img src="assets/bilibili.jpg" alt="" loading="lazy" />
+            <div>
+              <small><span data-en="Bilibili">哔哩哔哩</span> · <time datetime="2018-08-16">2018.08.16</time></small>
+              <h3 data-en="Xiaobai, a biomimetic robotic fish">智能仿生机器鱼「小白」</h3>
+            </div>
+            <svg><use href="#arrow" /></svg>
+          </a>
+          <a
+            href="https://tv.cctv.com/2018/04/01/VIDEJBElPuovfP0Ah1WHiKNj180401.shtml?spm=C52056131267.PosekSpq74e8.0.0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img src="assets/interview.jpg" alt="" loading="lazy" />
+            <div>
+              <small>CCTV-1 · <time datetime="2018-04-01">2018.04.01</time></small>
+              <h3 data-en="CCTV Open Class · AI in underwater robotics">《开讲啦》现场问答 · 水下机器人的人工智能应用</h3>
+            </div>
+            <svg><use href="#arrow" /></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#home"><img width="42" height="42" alt="" src="assets/mark-3.svg" />RheoFin</a>
+        <div class="visits">
+          <span lang="en">You are the Visitor No. <strong id="visitor">…</strong>.</span
+          ><small id="scope" hidden data-en="Local visits">本机访问计数</small>
+        </div>
+        <a href="#home" class="text-link"
+          ><span data-en="Back to top">返回顶部</span><svg><use href="#arrow" /></svg
+        ></a>
       </div>
-      <small id="hint" data-en="Drag to rotate">拖动旋转模型</small>
-    </div>
-    <div class="controls">
-      <div><h3 data-en="Joint controls">关节控制</h3><button id="reset-btn"><svg><use href="#reset"/></svg><span data-en="Reset">重置</span></button></div>
-      <label for="freq"><span data-en="Frequency">摆动频率</span><output for="freq"></output></label>
-      <input id="freq" type="range" min="0.1" max="1.25" step="0.01" value="0.56">
-      <label for="amp"><span data-en="Amplitude">关节摆幅</span><output for="amp"></output></label>
-      <input id="amp" type="range" min="0" max="28" step="1" value="17">
-      <label for="lag"><span data-en="Phase lag">相邻关节相位差</span><output for="lag"></output></label>
-      <input id="lag" type="range" min="-90" max="90" step="1" value="40">
-      <canvas id="wave" aria-label="两个关节的角度曲线 Joint angles"></canvas>
-      <div class="legend"><span>J1<b></b></span><span>J2<b></b></span></div>
-    </div>
-  </div>
-  <details>
-    <summary data-en="Model and assumptions">模型与假设</summary>
-    <div class="method">
-      <div class="formula">θ<sub>i</sub>(t) = A <span>sin</span>[2πft − (i − 1)Δφ]</div>
-      <p data-en="J1 is closest to the forebody and J2 to the tail. A is amplitude, f is frequency and Δφ is phase lag. A positive lag makes J1 lead J2. The model fixes the forebody and treats the fin as rigid. It shows joint angles over one cycle and does not predict thrust or speed.">J1 靠近前舱，J2 靠近尾鳍。A 为摆幅，f 为频率，Δφ 为相位差。相位差为正时，J1 先于 J2 摆动。模型固定前舱，将尾鳍视为刚体，仅展示一个周期内的关节角变化，不计算推力或游速。</p>
-    </div>
-  </details>
-</section>
-<section id="media" class="wrap section press">
-  <div><div class="eyebrow" lang="en" data-en="RheoFin">Media</div><h2 data-en="Videos and media">视频与报道</h2></div>
-  <div class="reports">
-    <a href="https://www.bilibili.com/video/BV1aW411R7sK/?spm_id_from=333.337.search-card.all.click" target="_blank" rel="noopener noreferrer">
-      <img src="assets/bilibili.jpg" alt="" loading="lazy">
-      <div><small><span data-en="Bilibili">哔哩哔哩</span> · <time datetime="2018-08-16">2018.08.16</time></small><h3 data-en="Xiaobai, a biomimetic robotic fish">智能仿生机器鱼「小白」</h3></div>
-      <svg><use href="#arrow"/></svg>
-    </a>
-    <a href="https://tv.cctv.com/2018/04/01/VIDEJBElPuovfP0Ah1WHiKNj180401.shtml?spm=C52056131267.PosekSpq74e8.0.0" target="_blank" rel="noopener noreferrer">
-      <img src="assets/interview.jpg" alt="" loading="lazy">
-      <div><small>CCTV-1 · <time datetime="2018-04-01">2018.04.01</time></small><h3 data-en="CCTV Open Class · AI in underwater robotics">《开讲啦》现场问答 · 水下机器人的人工智能应用</h3></div>
-      <svg><use href="#arrow"/></svg>
-    </a>
-  </div>
-</section>
-</main>
-<footer><div class="wrap"><a class="brand" href="#home"><img width="42" height="42" alt="" src="assets/mark-3.svg">RheoFin</a>
-  <div class="visits"><span lang="en">You are the Visitor No. <strong id="visitor">…</strong>.</span><small id="scope" hidden data-en="Local visits">本机访问计数</small></div>
-  <a href="#home" class="text-link"><span data-en="Back to top">返回顶部</span><svg><use href="#arrow"/></svg></a></div></footer>
-<dialog id="viewer" aria-labelledby="caption"><div class="modal-top"><span id="caption"></span><button class="round" aria-label="关闭 Close"><svg><use href="#close"/></svg></button></div>
-<img alt="" hidden><video controls playsinline muted loop hidden preload="metadata" src="assets/RheoFin.mp4"></video>
-</dialog>
-</body></html>
+    </footer>
+    <dialog id="viewer" aria-labelledby="caption">
+      <div class="modal-top">
+        <span id="caption"></span
+        ><button class="round" aria-label="关闭 Close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <img alt="" hidden /><video controls playsinline muted loop hidden preload="metadata" src="assets/RheoFin.mp4"></video>
+    </dialog>
+  </body>
+</html>
