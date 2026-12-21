@@ -27,3 +27,13 @@
   gif: modular-hand.gif
   poster: modular-hand.webp
   order: 3
+
+- title: Self-Healing Soft Robot
+  subtitle: Adaptive Grasping with SHUG
+  publication: Advanced Intelligent Systems
+  year: 2023
+  url: /shug/
+  video: shug.mp4
+  gif: shug.gif
+  poster: shug.webp
+  order: 4

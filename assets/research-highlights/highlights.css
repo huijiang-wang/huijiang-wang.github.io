@@ -32,8 +32,8 @@
 
 .hj-highlights-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem 1.25rem;
 }
 
 .post article a.hj-highlight {
@@ -131,7 +131,20 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (min-width: 930px) {
+  .hj-highlight-title {
+    gap: 0.3rem;
+    font-size: 1rem;
+    letter-spacing: -0.015em;
+  }
+
+  .hj-highlight-subtitle {
+    font-size: 0.8125rem;
+    letter-spacing: -0.022em;
+  }
+}
+
+@media (max-width: 929.98px) {
   .hj-highlights-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
