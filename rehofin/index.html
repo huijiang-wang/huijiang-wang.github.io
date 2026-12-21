@@ -12,6 +12,8 @@
     <script defer src="assets/three.min.js"></script>
     <script defer src="assets/fish.js"></script>
     <script defer src="main.js"></script>
+    <script defer src="assets/gait-data.js"></script>
+    <script defer src="gait.js"></script>
   </head>
   <body>
     <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,6 +41,7 @@
           <a href="#design" data-en="Design">机械设计</a>
           <a href="#overview" data-en="Overview">研究概述</a>
           <a href="#simulation" data-en="Simulation">运动仿真</a>
+          <a href="#gait" data-en="Gait &amp; tests">步态与实测</a>
           <a href="#media" data-en="Media">视频与报道</a>
         </nav>
         <div class="actions">
@@ -243,6 +246,221 @@
               J1 靠近前舱，J2 靠近尾鳍。A 为摆幅，f 为频率，Δφ 为相位差。相位差为正时，J1 先于 J2
               摆动。模型固定前舱，将尾鳍视为刚体，仅展示一个周期内的关节角变化，不计算推力或游速。
             </p>
+          </div>
+        </details>
+      </section>
+      <section id="gait" class="wrap section gait">
+        <div class="gait-grid">
+          <div>
+            <div class="eyebrow" data-en="Firmware and pool data">Gait and measurements</div>
+            <h2 data-en="Gait and measurements">步态与实测</h2>
+            <p
+              data-en="The simulation above drives both joints with sine waves. The Arduino code on the prototype sweeps them in turn instead: J1 steps from one side to the other at a fixed rate and stops, then J2 sweeps."
+            >
+              上方仿真用正弦波驱动两个关节，而样机上运行的 Arduino 程序是顺序扫摆：J1 按固定步长从一侧扫到另一侧，停住后 J2 再扫，两个关节轮流运动。
+            </p>
+            <p
+              data-en="We replayed every firmware version from March to May 2016 on a virtual clock, logged each servo command, and added a model of the 20 ms Servo-library refresh and the servo's rated speed of 300°/s. J2 trails J1 by about a quarter cycle, and each joint is idle for about half of every cycle. In the normal and fast modes the commanded speed is higher than the servo's rating."
+            >
+              我们在虚拟时钟上逐行回放了 2016 年 3–5 月的各版固件，记录每一次舵机指令，并叠加 Servo 库 20 ms 刷新与舵机额定转速（300°/s）的模型。结果是 J2 比 J1
+              晚约四分之一周期，每个关节约一半时间静止；常速和快速模式的指令转速已高于舵机额定值。
+            </p>
+            <div class="dimensions">
+              <div data-en="Firmware replay, all modes">固件回放（各模式）</div>
+              <dl>
+                <div>
+                  <dt data-en="J2 phase lag">J2 相位滞后</dt>
+                  <dd>84–89<span>°</span></dd>
+                </div>
+                <div>
+                  <dt data-en="Each joint idle">单关节静止</dt>
+                  <dd>≈ 50<span>%</span></dd>
+                </div>
+                <div>
+                  <dt data-en="Peak commanded speed">最高指令转速</dt>
+                  <dd>556 <span>°/s</span></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <figure class="chart-card">
+            <div class="tabs" id="gait-modes" role="group" aria-label="固件模式 Firmware mode">
+              <button aria-pressed="true" data-key="sweep">
+                <span data-en="16 Mar sweep">3/16 扫摆</span><small>±30° · 0.79 Hz</small>
+              </button>
+              <button aria-pressed="false" data-key="slow">
+                <span data-en="Final · slow">定稿 · 慢速</span><small>±40° · 0.93 Hz</small>
+              </button>
+              <button aria-pressed="false" data-key="normal">
+                <span data-en="Final · normal">定稿 · 常速</span><small>±30° · 1.28 Hz</small>
+              </button>
+              <button aria-pressed="false" data-key="fast">
+                <span data-en="Final · fast">定稿 · 快速</span><small>±20° · 2.39 Hz</small>
+              </button>
+            </div>
+            <div class="chart" id="gait-chart"></div>
+            <div class="key" id="gait-key"></div>
+            <figcaption class="chart-note" id="gait-note"></figcaption>
+          </figure>
+        </div>
+        <div class="gait-grid trial">
+          <div>
+            <h3 data-en="Pool trial · 21 April 2016">泳池实测 · 2016年4月21日</h3>
+            <p
+              data-en="During the fourth pool test, on 21 April 2016, five clips of the prototype swimming freely were filmed by hand from the pool side (1280×720, 30 fps). We located the white body and the blue servo housings in every frame, used the forebody from the nose to the first servo (316 mm) as a ruler, and removed the camera's rotation using the floor stripes."
+            >
+              2016 年 4 月 21 日第四次下水时，在池边手持拍摄了 5 段样机自由游动的视频（1280×720，30 fps）。我们逐帧识别白色鱼身与蓝色舵机外壳，以鼻尖到第一个舵机的前舱长度（316
+              mm）作比例尺，并用池底条纹扣除相机的转动。
+            </p>
+            <p
+              data-en="In the longest clip (13.5 s) the tail-beat spectrum peaks at 0.85 Hz, and successive peaks are 1.22 s apart (0.82 Hz). Both are within one frequency bin (0.13 Hz) of the 0.79 Hz set by the 16 March sweep program, which matches the folder label 'oldest version'. The 1.28 Hz and 2.39 Hz modes of the final firmware are ruled out. In this clip the fish advanced 2.9 cm/s on average."
+            >
+              最长的一段（13.5 s）中，摆尾频谱峰值在 0.85 Hz，相邻波峰间隔 1.22 s（0.82 Hz），与 3 月 16 日扫摆程序的 0.79 Hz
+              相差不到一个频率分辨率（0.13 Hz），也与视频所在文件夹「最老版本」的标注一致；定稿固件的 1.28 Hz 和 2.39 Hz 模式可以排除。这段视频中鱼平均每秒前进约 2.9 cm。
+            </p>
+            <div class="dimensions">
+              <div data-en="Clip of 21 April 2016, measured">2016年4月21日视频，实测</div>
+              <dl>
+                <div>
+                  <dt data-en="Tail-beat frequency">摆尾频率</dt>
+                  <dd>0.85 <span>Hz</span></dd>
+                </div>
+                <div>
+                  <dt data-en="Swimming speed">游速</dt>
+                  <dd>2.9 <span>cm/s</span></dd>
+                </div>
+                <div>
+                  <dt data-en="Relative speed">相对体长</dt>
+                  <dd>0.06 <span>BL/s</span></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <figure class="chart-card">
+            <div class="tabs" id="trial-views" role="group" aria-label="视图 View">
+              <button aria-pressed="true" data-key="spectrum"><span data-en="Spectrum">摆尾频谱</span></button>
+              <button aria-pressed="false" data-key="distance"><span data-en="Distance">前进距离</span></button>
+              <button aria-pressed="false" data-key="fin"><span data-en="Fin tip">尾鳍横摆</span></button>
+            </div>
+            <div class="chart" id="trial-chart"></div>
+            <div class="key" id="trial-key"></div>
+            <figcaption class="chart-note" id="trial-note"></figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary data-en="Firmware modes, method and limitations">固件模式、方法与局限</summary>
+          <div class="gait-notes">
+            <div class="table-wrap">
+              <table class="modes-table">
+                <thead>
+                  <tr>
+                    <th data-en="Firmware">固件</th>
+                    <th data-en="Key">指令</th>
+                    <th data-en="Mode">模式</th>
+                    <th data-en="Amplitude">摆幅</th>
+                    <th data-en="Frequency">频率</th>
+                    <th data-en="Joint speed">转速</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="used">
+                    <td data-en="2016-03-16 sweep">2016-03-16 扫摆</td>
+                    <td>—</td>
+                    <td data-en="Sweep (21 Apr clips)">扫摆（4/21 视频）</td>
+                    <td>±30°</td>
+                    <td>0.79 Hz</td>
+                    <td>200°/s</td>
+                  </tr>
+                  <tr class="group">
+                    <td rowspan="3">2016-03-29</td>
+                    <td>8</td>
+                    <td data-en="Slow">慢速</td>
+                    <td>±30°</td>
+                    <td>0.40 Hz</td>
+                    <td>100°/s</td>
+                  </tr>
+                  <tr>
+                    <td>7</td>
+                    <td data-en="Normal">常速</td>
+                    <td>±30°</td>
+                    <td>0.79 Hz</td>
+                    <td>200°/s</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td data-en="Fast">快速</td>
+                    <td>±30°</td>
+                    <td>2.14 Hz</td>
+                    <td>556°/s</td>
+                  </tr>
+                  <tr class="group">
+                    <td rowspan="3">2016-04-17</td>
+                    <td>2</td>
+                    <td data-en="Slow">慢速</td>
+                    <td>±40°</td>
+                    <td>0.93 Hz</td>
+                    <td>300°/s</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td data-en="Normal">常速</td>
+                    <td>±30°</td>
+                    <td>1.52 Hz</td>
+                    <td>400°/s</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td data-en="'Fasty'">「Fasty」</td>
+                    <td>±30°</td>
+                    <td>1.43 Hz</td>
+                    <td>360°/s</td>
+                  </tr>
+                  <tr class="group">
+                    <td rowspan="3" data-en="2016-05-06 final">2016-05-06 定稿</td>
+                    <td>2</td>
+                    <td data-en="Slow">慢速</td>
+                    <td>±40°</td>
+                    <td>0.93 Hz</td>
+                    <td>300°/s</td>
+                  </tr>
+                  <tr>
+                    <td>3</td>
+                    <td data-en="Normal">常速</td>
+                    <td>±30°</td>
+                    <td>1.28 Hz</td>
+                    <td>333°/s</td>
+                  </tr>
+                  <tr>
+                    <td>9</td>
+                    <td data-en="Fast">快速</td>
+                    <td>±20°</td>
+                    <td>2.39 Hz</td>
+                    <td>400°/s</td>
+                  </tr>
+                </tbody>
+              </table>
+              <small data-en="Commanded values from the firmware replay. The key is the character sent over Bluetooth."
+                >表中为固件回放得到的指令值；“指令”是蓝牙发送的字符。</small
+              >
+            </div>
+            <div class="method-notes">
+              <p
+                data-en="Joint angles. The dashed lines replay the original Arduino code. The solid lines are a model, not a measurement: a 20 ms Servo-library refresh plus a 300°/s limit (HS-646WP, 6 V, no load). Water loads the tail, so the real servos probably lag more."
+              >
+                关节角：虚线是原始 Arduino 程序的逐行回放；实线是模型而非测量，只包含 Servo 库 20 ms 刷新与 300°/s 限速（HS-646WP，6 V 空载）。水中尾部有负载，实际滞后可能更大。
+              </p>
+              <p
+                data-en="Video. The clips were filmed by hand at an oblique angle; the camera is treated as rotating, not translating. The speed comes from one clip: in the other four the fish swims along the floor stripes or too few frames are usable. One body length (BL) is 494 mm, nose to fin tip, from the same video."
+              >
+                视频：斜视角手持拍摄，相机按只转动、不平移处理。游速只来自一段视频，其余 4 段中鱼沿池底条纹游动或有效帧太少，无法测速。体长（BL）按同一视频标定为 494
+                mm（鼻尖至尾鳍尖）。
+              </p>
+              <p
+                data-en="The speed above describes this one clip, running the oldest sweep program at 0.79 Hz. It is not the robot's top speed."
+              >
+                上述游速只代表这一段视频（最早的 0.79 Hz 扫摆程序），不是样机的最高速度。
+              </p>
+            </div>
           </div>
         </details>
       </section>
