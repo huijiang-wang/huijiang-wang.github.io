@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Piano Octaves | How tempo changes a pianist’s movement</title>
+    <meta name="theme-color" content="#c73a64" />
+    <meta
+      name="description"
+      content="Bernstein’s coordination problem at the piano. Can a change in neural inhibition explain how a pianist’s arm adapts to a faster tempo?"
+    />
+    <link rel="canonical" href="https://huijiang-wang.github.io/piano-octaves/" />
+    <meta property="og:title" content="Piano Octaves | How tempo changes a pianist’s movement" />
+    <meta
+      property="og:description"
+      content="Explore how the wrist and elbow coordinate as a pianist speeds up, in a study by Huijiang Wang and colleagues."
+    />
+    <meta property="og:url" content="https://huijiang-wang.github.io/piano-octaves/" />
+    <meta property="og:image" content="https://huijiang-wang.github.io/piano-octaves/figures/model.jpg" />
+    <meta property="og:image:alt" content="The neural controller, arm model and piano from Figure 1 of the study" />
+    <link rel="icon" href="figures/mark.svg" />
+
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="project.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M4 16H3V3h13v1" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#overview">Skip to study</a>
+    <header>
+      <div class="wrap bar">
+        <a href="#overview" class="brand"><img src="figures/mark.svg" width="39" height="39" alt="" />Piano Octaves</a>
+        <nav aria-label="Study">
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#problem">Problem</a>
+          <a href="#mechanism">Mechanism</a>
+          <a href="#results">Results</a>
+          <a href="#publication"><span>Publication</span><span>Paper</span></a>
+        </nav>
+        <a class="profile" href="https://huijiang-wang.github.io/"
+          >Huijiang Wang <svg aria-hidden="true"><use href="#out" /></svg
+        ></a>
+      </div>
+    </header>
+    <nav class="progress" aria-label="Section progress">
+      <a href="#overview" aria-label="00 Overview" aria-current="location"><span>00</span></a>
+      <a href="#problem" aria-label="01 Problem"><span>01</span></a>
+      <a href="#mechanism" aria-label="02 Mechanism"><span>02</span></a>
+      <a href="#results" aria-label="03 Results"><span>03</span></a>
+      <a href="#publication" aria-label="04 Publication"><span>04</span></a>
+    </nav>
+    <main>
+      <section id="overview" aria-labelledby="title">
+        <div class="wrap hero">
+          <div class="intro">
+            <div class="institutions">
+              <a href="https://www.cam.ac.uk/"><img width="2363" height="492" src="figures/cambridge.svg" alt="University of Cambridge" /></a>
+              <a href="https://www.kobe-u.ac.jp/en/"><img width="121" height="46" src="figures/kobe.svg" alt="Kobe University" /></a>
+            </div>
+
+            <h1 id="title">How tempo changes <em>a pianist’s movement</em></h1>
+            <p class="lead">
+              A pianist can strike the same two keys an octave apart in many ways. How does the nervous system coordinate the shoulder, elbow and
+              wrist as the tempo rises?
+            </p>
+            <div class="byline">
+              <p class="authors">
+                <a href="https://huijiang-wang.github.io/">Huijiang Wang¹</a>, <span>Tetsushi Nonaka²</span>, <span>Arsen Abdulali¹</span> and
+                <span>Fumiya Iida¹</span>
+              </p>
+              <ol aria-label="Affiliations">
+                <li>Bio-Inspired Robotics Lab, University of Cambridge, UK</li>
+                <li>Graduate School of Human Development and Environment, <span>Kobe University, Japan</span></li>
+              </ol>
+            </div>
+            <div class="actions">
+              <a class="button primary" href="https://iopscience.iop.org/article/10.1088/1748-3190/acfa51" target="_blank" rel="noopener"
+                >Read paper <svg aria-hidden="true"><use href="#out" /></svg></a
+              ><a class="button" href="paper.pdf" target="_blank" rel="noopener"
+                >Open PDF <svg aria-hidden="true"><use href="#out" /></svg></a
+              ><a class="button" href="#bibtex"
+                ><svg aria-hidden="true"><use href="#copy" /></svg> BibTeX</a
+              >
+            </div>
+          </div>
+          <figure class="overview">
+            <a href="figures/model.jpg" target="_blank" rel="noopener" aria-label="View the original Figure 1">
+              <div class="scheme">
+                <img
+                  src="figures/coupling.png"
+                  width="1434"
+                  height="612"
+                  fetchpriority="high"
+                  alt="The nervous system drives the arm, which presses the piano keys. Arrows show sensory and mechanical feedback."
+                />
+              </div>
+              <div class="comparison">
+                <img src="figures/pianist.jpg" width="682" height="401" alt="A pianist at the keyboard" />
+                <div class="arm">
+                  <img src="figures/hand.png" width="467" height="403" alt="The simulated hand and arm at the keyboard" /><img
+                    src="figures/shoulder.jpeg"
+                    width="188"
+                    height="403"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </a>
+            <figcaption>
+              <a href="paper.pdf#page=2">Fig. 1</a>
+              Neural control, the body and the piano. Below, a pianist and the simulated arm.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="features">
+          <div class="wrap principles">
+            <a href="#problem"
+              ><span class="ordinal">1</span
+              ><svg viewBox="0 0 80 72" aria-hidden="true">
+                <rect class="outline" x="5" y="15" width="70" height="43" rx="3" />
+                <path d="M14 15v43M23 15v43M32 15v43M41 15v43M50 15v43M59 15v43M68 15v43" />
+                <path stroke="currentColor" stroke-width="5" d="M14 17v22M23 17v22M41 17v22M50 17v22M59 17v22" />
+                <path class="spot" stroke-width="4" d="M9 43v11M71 43v11" />
+              </svg>
+              <div>
+                <h2>Bernstein’s problem</h2>
+                <p>One octave, many ways to move</p>
+              </div></a
+            >
+            <a href="#mechanism"
+              ><span class="ordinal">2</span
+              ><svg viewBox="0 0 80 72" aria-hidden="true">
+                <path d="M16 16L40 37 64 16M16 56L40 37 64 56M16 16V56M64 16V56" stroke-width="2.4" />
+                <g class="outline">
+                  <circle cx="16" cy="16" r="8" />
+                  <circle cx="16" cy="56" r="8" />
+                  <circle cx="64" cy="16" r="8" />
+                  <circle cx="64" cy="56" r="8" />
+                </g>
+                <circle class="highlight" cx="40" cy="37" r="11" />
+              </svg>
+              <div>
+                <h2>Body and CPG</h2>
+                <p>How neural rhythms drive the arm</p>
+              </div></a
+            >
+            <a href="#results"
+              ><span class="ordinal">3</span
+              ><svg viewBox="0 0 80 72" aria-hidden="true">
+                <path stroke-width="3" d="M3 31C9 31 9 7 15 7S21 26 28 21 34 31 40 31 46 7 52 7 58 26 65 21 71 31 77 31" />
+                <path class="spot" stroke-width="3" d="M3 64C12 64 12 41 21 41S30 64 40 64 49 41 58 41 67 64 77 64" />
+              </svg>
+              <div>
+                <h2>Pattern transition</h2>
+                <p>Two movement peaks become one</p>
+              </div></a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="problem" class="chapter">
+        <div class="wrap split">
+          <div>
+            <p class="kicker">01 &nbsp; / &nbsp; The problem</p>
+            <h2>Bernstein’s problem <em>at the piano</em></h2>
+          </div>
+          <div class="text">
+            <p>
+              There are more degrees of freedom in the arm than a pianist needs to strike an octave. How do they work together to produce one precise,
+              repeatable action?
+            </p>
+            <p>
+              In 1930, <a href="https://doi.org/10.1123/mcj.7.1.1">Bernstein and Popova</a> studied pianists repeating the same octave at different
+              speeds. At slow and moderate tempos, they proposed that the wrist and elbow each supplied an active impulse. Together, those impulses
+              could explain the two peaks in each joint’s motion during a stroke.
+            </p>
+            <p>
+              At high tempos, the hand behaved more like a spring driven by the forearm. The wrist followed the elbow with a short delay, and each
+              joint traced a single peak.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="mechanism" class="chapter">
+        <div class="wrap">
+          <p class="kicker">02 &nbsp; / &nbsp; Mechanism</p>
+          <h2>Could a change in neural activity turn <em>two peaks into one?</em></h2>
+          <div class="mechanism">
+            <div class="text">
+              <h3>Coupling the body to a central pattern generator</h3>
+              <p>
+                We asked whether the transition could emerge without programming a separate movement for each tempo. In our model, a central pattern
+                generator (CPG) produces rhythmic signals. Pairs of neurons inhibit one another, alternately activating muscles that bend and extend
+                the joints.
+              </p>
+              <p>
+                The arm’s mass, gravity and the resistance of the keys shape the movement. Each muscle’s force depends on its length and contraction
+                speed. As the arm moves, it changes how the muscles respond to the next signal.
+              </p>
+            </div>
+            <figure>
+              <a href="figures/cpg.png" target="_blank" rel="noopener"
+                ><img
+                  loading="lazy"
+                  src="figures/cpg.png"
+                  width="1328"
+                  height="634"
+                  alt="Coupled neural oscillators activate flexor and extensor muscles in a multibody model of the shoulder, elbow and wrist."
+              /></a>
+              <figcaption>
+                <a href="paper.pdf#page=7">Fig. 3A</a>
+                The CPG drives Hill-type muscles. Mechanical feedback couples the muscles to the moving arm.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="test">
+            <h3>Testing the pattern transition</h3>
+            <div>
+              <p>
+                One concert pianist played repeated right-hand octaves as staccato sixteenth notes at 33 and 115 beats per minute. We recorded her
+                movements at 960 Hz and compared the wrist and elbow traces with the model’s.
+              </p>
+              <p>
+                We then tested eight levels of neuronal self-inhibition in the model, changing only this one CPG parameter. We kept the arm’s
+                mechanical properties fixed and let the joint trajectories emerge from the interaction between the CPG, the body and the piano.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="results" aria-labelledby="result-title">
+        <div class="wrap">
+          <p class="kicker">03 &nbsp; / &nbsp; Results</p>
+          <h2 id="result-title">The <em>pattern transition</em></h2>
+          <figure class="traces">
+            <div class="legend"><span>Elbow</span><span>Wrist</span></div>
+            <div class="pair">
+              <div class="rate"><strong>33 BPM</strong><span>2.20 strikes/s</span></div>
+              <div>
+                <h3>Concert pianist</h3>
+                <img
+                  loading="lazy"
+                  src="figures/pianist-slow.png"
+                  width="579"
+                  height="326"
+                  alt="Normalized motion of the pianist at 33 BPM. The elbow and wrist each show two peaks per keystroke."
+                />
+              </div>
+              <div>
+                <h3>Simulated arm</h3>
+                <img
+                  loading="lazy"
+                  src="figures/model-slow.png"
+                  width="586"
+                  height="326"
+                  alt="Simulated joint angles at 33 BPM. The elbow and wrist each show two peaks per keystroke."
+                />
+              </div>
+            </div>
+            <div class="pair">
+              <div class="rate"><strong>115 BPM</strong><span>7.67 strikes/s</span></div>
+              <div>
+                <h3>Concert pianist</h3>
+                <img
+                  loading="lazy"
+                  src="figures/pianist-fast.png"
+                  width="579"
+                  height="322"
+                  alt="Normalized motion of the pianist at 115 BPM. The elbow and wrist each show a single peak per keystroke."
+                />
+              </div>
+              <div>
+                <h3>Simulated arm</h3>
+                <img
+                  loading="lazy"
+                  src="figures/model-fast.png"
+                  width="586"
+                  height="322"
+                  alt="Simulated joint angles at 115 BPM. The elbow and wrist each show a single peak per keystroke."
+                />
+              </div>
+            </div>
+            <figcaption>
+              <a href="paper.pdf#page=15">Fig. 11A</a>
+              <strong>Two peaks at 33 BPM, one at 115 BPM.</strong> The pianist and the model show the same change in pattern. Human motion is
+              normalized. Model angles are in degrees. Time scales differ between plots.
+            </figcaption>
+          </figure>
+          <figure class="sweep">
+            <div>
+              <img
+                loading="lazy"
+                src="figures/elbow.png"
+                width="646"
+                height="535"
+                alt="Simulated elbow motion for eight levels of inhibition. The two peaks at level 1 merge into a single peak as inhibition increases."
+              />
+              <img
+                loading="lazy"
+                src="figures/wrist.png"
+                width="648"
+                height="535"
+                alt="The simulated wrist shows the same transition as the elbow between levels 1 and 8."
+              />
+            </div>
+            <figcaption>
+              <a href="paper.pdf#page=15">Fig. 11B</a>
+              <strong>The transition emerges as inhibition increases.</strong> Read from bottom to top. Each trace shows four seconds of simulated
+              motion at a fixed level of CPG self-inhibition.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="publication" class="chapter">
+        <div class="wrap paper">
+          <a href="paper.pdf"><img src="figures/paper.jpg" width="655" height="927" alt="Open the article PDF" loading="lazy" /></a>
+          <div>
+            <p class="kicker">04 &nbsp; / &nbsp; Publication</p>
+            <h2>Coordinating upper limbs for octave playing on the piano via neuro-musculoskeletal modeling</h2>
+            <p><a href="https://huijiang-wang.github.io/">Huijiang Wang</a>, Tetsushi Nonaka, Arsen Abdulali and Fumiya Iida</p>
+            <p>Bioinspiration &amp; Biomimetics 18 (6), 066009 · 3 October 2023</p>
+            <p><a href="https://doi.org/10.1088/1748-3190/acfa51">doi:10.1088/1748-3190/acfa51</a></p>
+            <div class="actions">
+              <a class="button primary" href="https://iopscience.iop.org/article/10.1088/1748-3190/acfa51" target="_blank" rel="noopener"
+                >Read paper <svg aria-hidden="true"><use href="#out" /></svg></a
+              ><a class="button" href="paper.pdf" target="_blank" rel="noopener"
+                >Open PDF <svg aria-hidden="true"><use href="#out" /></svg></a
+              ><a class="button" href="#bibtex"
+                ><svg aria-hidden="true"><use href="#copy" /></svg> BibTeX</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="wrap" id="bibtex">
+          <div class="bib-heading">
+            <h3>BibTeX</h3>
+            <button id="copy-bib" type="button" aria-label="Copy BibTeX" hidden>
+              <svg aria-hidden="true"><use href="#copy" /></svg><span aria-live="polite">Copy</span>
+            </button>
+          </div>
+          <!-- prettier-ignore -->
+          <pre id="citation">@article{wang2023upperlimbs,
+  title   = {Coordinating upper limbs for octave playing on the piano via neuro-musculoskeletal modeling},
+  author  = {Wang, Huijiang and Nonaka, Tetsushi and Abdulali, Arsen and Iida, Fumiya},
+  journal = {Bioinspiration \&amp; Biomimetics},
+  year    = {2023},
+  volume  = {18},
+  number  = {6},
+  pages   = {066009},
+  doi     = {10.1088/1748-3190/acfa51},
+  url     = {https://doi.org/10.1088/1748-3190/acfa51}
+}</pre>
+        </div>
+        <aside class="wrap related" aria-labelledby="related">
+          <h3 id="related">Related work</h3>
+          <p>
+            H. Wang and F. Iida, “<a href="https://doi.org/10.1088/1757-899X/1292/1/012015"
+              >Self-organization in Piano Playing: Why Pattern Transition?</a
+            >” Embodied Intelligence Conference, 2023.
+          </p>
+          <p>
+            H. Wang et al., “<a href="https://doi.org/10.1109/RoboSoft54090.2022.9762138"
+              >Data-driven simulation framework for expressive piano playing by anthropomorphic hand with variable passive properties</a
+            >,” IEEE RoboSoft, 2022.
+          </p>
+          <p>
+            H. Wang, X. Zhang and F. Iida, “<a href="https://doi.org/10.1109/TRO.2024.3484633"
+              >Human-Robot Cooperative Piano Playing with Learning-Based Real-Time Music Accompaniment</a
+            >,” IEEE Transactions on Robotics, 2024.
+          </p>
+          <p class="credit">
+            Figures adapted from <a href="https://doi.org/10.1088/1748-3190/acfa51">Wang et al. (2023)</a> under
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Figure 1 is shown with fewer labels. Figures 3 and 11 are excerpted
+            and arranged for the web.
+          </p>
+        </aside>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="https://huijiang-wang.github.io/research/">← Back to Research</a>
+      <small id="visitor" hidden>Visitor No. <strong></strong></small>
+      <a href="#overview">Top ↑</a>
+    </footer>
+  </body>
+</html>
