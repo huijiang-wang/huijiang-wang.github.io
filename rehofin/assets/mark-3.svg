@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
+<title>RheoFin · 潮汐</title>
+<circle cx="44" cy="44" r="41" fill="#c73a64"/>
+<path fill="white" d="M11 46Q29 16 53 31C60 35 65 37 76 24Q67 40 75 50Q68 49 60 41C51 32 38 46 24 47Q16 48 11 46Z"/>
+<circle cx="26" cy="37" r="2.6" fill="#c73a64"/>
+<path fill="white" d="M12 51C37 59 47 30 69 50C45 41 41 69 12 51ZM21 61C43 68 54 41 73 57C55 50 45 78 21 61Z"/>
+</svg>

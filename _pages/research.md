@@ -184,27 +184,8 @@ sitemap: true
         <li><a href="{{ '/publications/' | relative_url }}?paper=chen2025footspine" title="Human-Inspired Foot-Spine Coordination Control for Stable Landing of Jumping Robots">CJME, 2025</a></li>
       </ul>
 
-      <figure id="rheofin" style="margin: 0; scroll-margin-top: 6rem;">
-        <video
-          aria-label="RheoFin robotic fish swimming and adjusting its pitch with a movable ballast"
-          src="{{ '/assets/video/rheofin.mp4' | relative_url }}"
-          width="1920"
-          height="1080"
-          style="display: block; width: 100%; height: auto; border-radius: 0.4rem;"
-          autoplay
-          muted
-          loop
-          playsinline
-          controls
-          preload="metadata"
-        ></video>
-        <figcaption style="margin-top: 0.45rem; font-size: 0.9rem;">
-          <strong>RheoFin</strong> &middot; Tail propulsion and depth control
-        </figcaption>
-      </figure>
-
       <div class="hj-research-links" aria-label="Resources for Bio-Inspired Design and Control">
-        <a href="https://www.bilibili.com/video/BV1aW411R7sK/" target="_blank" rel="noopener noreferrer">Pool test (Bilibili)</a>
+        <a href="{{ '/rehofin/' | relative_url }}" target="_blank" rel="noopener noreferrer">Robot Fish</a>
         <a href="{{ '/assets/video/cctv1-robot-fish-program-2016.mp4' | relative_url }}">Robot fish feature (Chinese)</a>
         <a href="{{ '/talks/' | relative_url }}">Talks</a>
       </div>
