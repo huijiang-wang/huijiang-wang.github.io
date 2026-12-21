@@ -292,9 +292,9 @@ function paperReader(){
   if(!entries.some(e=>e.isIntersecting))return;
   near.disconnect();
   try{
-   const lib=await import('./vendor/pdf.min.js');
-   lib.GlobalWorkerOptions.workerSrc=resource('vendor/pdf.worker.min.js');
-   pdf=await lib.getDocument({url:$('.paper-download').href,wasmUrl:resource('vendor/wasm/'),iccUrl:resource('vendor/iccs/'),isEvalSupported:false}).promise;
+   const lib=await import('./lib/pdf.min.js');
+   lib.GlobalWorkerOptions.workerSrc=resource('lib/pdf.worker.min.js');
+   pdf=await lib.getDocument({url:$('.paper-download').href,wasmUrl:resource('lib/wasm/'),iccUrl:resource('lib/iccs/'),isEvalSupported:false}).promise;
    visible.forEach(draw);
   }catch{/* The full local page renders remain available. */}
  },{rootMargin:'360px'});
@@ -538,7 +538,7 @@ const lazy=new IntersectionObserver(async entries=>{
  const test=document.createElement('canvas');
  if(!window.WebGLRenderingContext||!(test.getContext('webgl2')||test.getContext('webgl'))){fallback();return}
  try{
-  await Promise.all([script('vendor/three.min.js'),script('assets/parts.js')]);
+  await Promise.all([script('lib/three.min.js'),script('assets/parts.js')]);
   await script('model.js?v=77ae771ba3');
   if(!document.body.classList.contains('ready'))fallback();
  }catch{fallback()}
