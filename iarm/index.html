@@ -85,17 +85,18 @@
               loop
               playsinline
               poster="media/arm-white.webp"
-              src="media/arm-drive.mp4"
-              aria-label="六节机械臂、线缆与丝杠驱动 · Arm, cable routing and lead screw drive"
+              src="media/arm-drive.mp4?v=51"
+              aria-label="六关节机械臂、丝杠驱动和 18 根钢丝的内部走线 · Six-joint arm, lead screw drive and internal routing of 18 cables"
               aria-describedby="step"
               id="overview"
             ></video>
             <figcaption>
               <div class="scenes" role="group" aria-label="动画章节 · Animation chapters">
                 <button data-start="0" aria-controls="overview" data-en="Motion">臂身</button>
-                <button data-start="6.4" aria-controls="overview" data-en="Cables">走线</button>
-                <button id="drive-box" data-start="16" aria-controls="overview" data-en="Drive box">控制箱</button>
+                <button data-start="6.4" aria-controls="overview" data-en="Link">单节</button>
+                <button id="drive-box" data-start="16" aria-controls="overview" data-en="Drive">控制箱</button>
                 <button data-start="20.3" aria-controls="overview" data-en="Screw">丝杠</button>
+                <button id="cable-view" data-start="35" aria-controls="overview" data-en="Cables">走线</button>
                 <button class="round" id="motion" aria-controls="overview" aria-label="暂停动画 Pause">
                   <svg><use href="#stop" /></svg>
                 </button>
@@ -223,7 +224,7 @@
                 playsinline
                 hidden
                 class="fallback"
-                src="media/arm-drive.mp4"
+                src="media/arm-drive.mp4?v=51"
                 poster="media/arm-white.webp"
                 preload="none"
                 controls
