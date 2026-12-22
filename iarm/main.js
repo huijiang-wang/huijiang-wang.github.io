@@ -201,8 +201,12 @@
   const canvas = $("#model"),
     pause = $("#pause"),
     xray = $("#xray"),
+    picker = $(".cable-picker"),
+    section = $(".cable-section"),
+    jointButtons = all("[data-joint]"),
     buttons = all("[data-move]");
   let scene,
+    joint = 0,
     failed = false,
     active = "wave",
     playing = !motion.matches,
@@ -216,17 +220,29 @@
     for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.move === active));
     icon(pause, playing ? "stop" : "play");
     pause.querySelector("span").textContent = playing ? tr("暂停", "Pause") : tr("播放", "Play");
+    picker.hidden = section.hidden = !xray.checked || failed;
+    section.querySelectorAll("g").forEach((row, i) => {
+      row.classList.toggle("muted", joint > 0 && i + 1 !== joint);
+      row.classList.toggle("active", i + 1 === joint);
+    });
+    for (const button of jointButtons) {
+      const n = Number(button.dataset.joint);
+      button.setAttribute("aria-pressed", String(n === joint));
+      if (n) button.setAttribute("aria-label", tr(`关节 ${n}`, `Joint ${n}`));
+    }
     $("#status").textContent = failed
       ? tr("六节运动重建", "Reconstruction")
-      : scene?.schematic
-        ? tr("运动示意图", "Kinematic diagram")
-        : xray.checked
-          ? tr("末端线组 · 三线透视", "Distal cable paths")
+      : xray.checked
+        ? joint
+          ? tr(`关节 ${joint} · 3 根钢丝`, `Joint ${joint} · 3 cables`)
+          : tr("6 组 · 18 根钢丝", "6 groups · 18 cables")
+        : scene?.schematic
+          ? tr("运动示意图", "Kinematic diagram")
           : tr("三维运动学模型", "3D kinematics");
   }
   function draw() {
     if (!scene) return;
-    scene.update(angles, 5, xray.checked);
+    scene.update(angles, joint - 1, xray.checked);
     scene.render();
   }
   function tick(now) {
@@ -288,7 +304,15 @@
     labels();
     animate();
   };
+  for (const button of jointButtons) {
+    button.onclick = () => {
+      joint = Number(button.dataset.joint);
+      labels();
+      draw();
+    };
+  }
   xray.onchange = () => {
+    joint = 0;
     labels();
     draw();
   };
@@ -300,6 +324,22 @@
         await Promise.all([script("lib/three.min.js"), script("model/segments.js")]);
         await script("model/arm.js");
         scene = window.iArmScene(canvas);
+        // Project the same 18 base guides onto the plane normal to the arm.
+        const svg = section.querySelector("svg");
+        scene.holes.forEach((triplet, index) => {
+          const group = document.createElementNS(svg.namespaceURI, "g");
+          const color = scene.colors[index];
+          group.style.setProperty("--wire", color);
+          $(`[data-joint="${index + 1}"]`).style.setProperty("--wire", color);
+          for (const { x, y } of triplet) {
+            const hole = document.createElementNS(svg.namespaceURI, "circle");
+            hole.setAttribute("cx", x);
+            hole.setAttribute("cy", -y);
+            hole.setAttribute("r", 3.2);
+            group.append(hole);
+          }
+          svg.append(group);
+        });
         draw();
         new ResizeObserver(draw).observe(canvas);
         animate();

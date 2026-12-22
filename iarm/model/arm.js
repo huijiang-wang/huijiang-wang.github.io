@@ -186,7 +186,7 @@
     for (let i = 0; i < 3; i++) casing(base, 187, 5, 5, 2, 0, 105 + i * 10, -74, steel);
     box(base, 162, 6, 4, 0, -120, -73, trim);
     box(base, 62, 6, 5, -50, -120, -72, rose);
-    [
+    const collars = [
       [93, 10, -68, trim],
       [84, 14, -57, porcelain],
       [76, 8, -46, steel],
@@ -194,7 +194,7 @@
       [60, 13, -32, white],
       [55, 10, -22, trim],
       [49, 5, -14, black],
-    ].forEach((v) => drum(base, ...v));
+    ].map((v) => ({ body: drum(base, ...v), material: v[3] }));
     // Finite, feathered contact shadows follow the housing, independent of the joint transforms.
     function shadow(x, z, halfW, halfD, spread, opacity) {
       const pad = spread * 3;
@@ -230,6 +230,15 @@
     shadow(0, -259, 120, 131, 59, 0.25);
     for (const x of [-125, 125]) for (const z of [-384, -134]) shadow(x, z, 25, 24, 16, 0.52);
     for (let i = 0; i < 8; i++) bolt(base, 68 * Math.cos((i * Math.PI) / 4), 68 * Math.sin((i * Math.PI) / 4), -43, 5);
+    // From the base to the tip, each joint owns a triplet of guide holes.
+    // Use the same offsets for the physical guides and the cable centerlines.
+    const colors = ["#ce105d", "#aa7107", "#00817e", "#7249b8", "#cc5124", "#176dc3"];
+    const holes = colors.map((_, target) =>
+      Array.from({ length: 3 }, (_, k) => {
+        const az = (target * 15 - 45 + k * 120) * rad;
+        return { x: 34 * Math.cos(az), y: 34 * Math.sin(az) };
+      })
+    );
     const parts = [];
     let prev = arm;
     for (let i = 0; i < 6; i++) {
@@ -272,11 +281,11 @@
         for (let k = 0; k < 3; k++) box(plate, 0.7, 9, 1, -0.06, 0, 18 + k * 3, steel);
       }
       const fork = group(part);
-      for (let j = 0; j < 18 - 3 * i; j++) {
-        const a = ((Math.floor(j / 3) + i) * 15 - 45 + (j % 3) * 120) * rad,
-          r = 34;
-        const w = drum(fork, 1.25, 20, 0, j % 3 === 0 ? gold : steel, 1.25, 6);
-        w.position.set(r * Math.cos(a), r * Math.sin(a), 1);
+      for (const triplet of holes.slice(i)) {
+        triplet.forEach(({ x, y }, k) => {
+          const w = drum(fork, 1.25, 20, 0, k === 0 ? gold : steel, 1.25, 6);
+          w.position.set(x, y, 1);
+        });
       }
       guides.push(fork);
       prev = seg;
@@ -303,53 +312,97 @@
       pin.position.set(0, 27, 4);
       pin.rotation.y = Math.PI / 2;
     }
-    const indicator = torus(arm, 49, 1.8, 0, light);
-    indicator.visible = false;
-    const paths = leadMats.map((m) => mesh(scene, new T.BufferGeometry(), m));
-    function update(angles, selected = 5, xray = false) {
+    // Each cable runs through the upstream links, ending 6 mm beyond its own pivot.
+    // Cache the guides in their link frames. Only the transforms change during motion.
+    const wiring = group(scene);
+    const shaft = new T.CylinderGeometry(1, 1, 1, 8).rotateX(Math.PI / 2);
+    const bead = new T.SphereGeometry(1, 12, 8);
+    const bundles = holes.map((triplet, target) => {
+      const material = new T.MeshBasicMaterial({ color: colors[target] });
+      const runs = triplet.map(({ x, y }) => {
+        const guide = (node, z) => ({ node, local: new V(x, y, z), world: new V() });
+        const points = [guide(arm, -72)];
+        for (let i = 0; i <= target; i++) {
+          points.push(guide(i ? joints[i - 1].seg : arm, i ? 134 : -16), guide(joints[i].seg, 6));
+        }
+        return { points, anchor: mesh(wiring, bead, material) };
+      });
+      const count = runs.reduce((sum, run) => sum + run.points.length - 1, 0);
+      const spans = new T.InstancedMesh(shaft, material, count);
+      spans.frustumCulled = false;
+      spans.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      wiring.add(spans);
+      return { runs, spans, material };
+    });
+    const indicator = torus(arm, 49, 1.8, 0, new T.MeshBasicMaterial());
+    const transform = new T.Object3D(),
+      direction = new V(),
+      axis = new V(0, 0, 1);
+    let focus = -1;
+    function routeCables() {
+      bundles.forEach(({ runs, spans, material }, target) => {
+        const active = target === focus;
+        const muted = focus !== -1 && !active;
+        material.color.set(muted ? "#c3c0cc" : colors[target]);
+        material.depthTest = !active;
+        spans.renderOrder = active ? 2 : 0;
+        const radius = active ? 2.8 : muted ? 1 : 1.6;
+        let index = 0;
+        for (const { points, anchor } of runs) {
+          for (const p of points) p.world.copy(p.local).applyMatrix4(p.node.matrixWorld);
+          for (let i = 1; i < points.length; i++) {
+            const a = points[i - 1].world,
+              b = points[i].world;
+            direction.subVectors(b, a);
+            transform.position.lerpVectors(a, b, 0.5);
+            transform.scale.set(radius, radius, direction.length() + 0.4);
+            transform.quaternion.setFromUnitVectors(axis, direction.normalize());
+            transform.updateMatrix();
+            spans.setMatrixAt(index++, transform.matrix);
+          }
+          anchor.position.copy(points[points.length - 1].world);
+          anchor.scale.setScalar(active ? 7 : muted ? 2.4 : 5);
+          anchor.renderOrder = active ? 3 : 1;
+        }
+        spans.instanceMatrix.needsUpdate = true;
+      });
+    }
+    function update(angles, selected = -1, xray = false) {
       joints.forEach(({ cross, seg }, i) => {
         cross.rotation.x = angles[i][0] * rad;
         seg.rotation.y = angles[i][1] * rad;
         pieces[i].material = xray ? ghost : tube;
         flanges[i].visible = guides[i].visible = !xray;
       });
-      joints[selected].seg.add(indicator);
-      indicator.position.z = 19;
-      indicator.visible = !capture && xray;
+      for (const { body, material } of collars) body.material = xray ? ghost : material;
+      wiring.visible = xray;
+      indicator.visible = !capture && xray && selected >= 0;
+      if (indicator.visible && indicator.parent !== joints[selected].seg) {
+        joints[selected].seg.add(indicator);
+        indicator.position.z = 19;
+        indicator.material.color.set(colors[selected]);
+      }
       arm.updateMatrixWorld(true);
+      if (xray) {
+        focus = selected;
+        routeCables();
+      }
+      const target = selected < 0 ? joints.length - 1 : selected;
       const local = [],
         upstream = [],
         total = [];
-      for (let k = 0; k < 3; k++) {
-        const az = (selected * 15 - 45 + 120 * k) * rad,
-          x = 34 * Math.cos(az),
-          y = 34 * Math.sin(az),
-          points = [];
+      holes[target].forEach(({ x, y }, k) => {
         let extra = 0;
-        for (let i = 0; i <= selected; i++) {
+        for (let i = 0; i <= target; i++) {
           const a = new V(x, y, -16);
           const b = new V(x, y, 6).applyQuaternion(joints[i].seg.quaternion).applyQuaternion(joints[i].cross.quaternion);
           const dl = b.distanceTo(a) - 22;
-          if (i === selected) local[k] = dl;
+          if (i === target) local[k] = dl;
           else extra += dl;
-          if (xray) {
-            const parent = i ? joints[i - 1].seg : arm;
-            points.push(parent.localToWorld(new V(x, y, i ? 134 : -16)), joints[i].seg.localToWorld(new V(x, y, 6)));
-          }
         }
         upstream[k] = extra;
         total[k] = extra + local[k];
-        const line = paths[k];
-        line.visible = xray;
-        if (xray) {
-          if (!selected) points.unshift(arm.localToWorld(new V(x, y, -60)));
-          line.geometry.dispose();
-          const path = new T.CurvePath();
-          for (let j = 1; j < points.length; j++) path.add(new T.LineCurve3(points[j - 1], points[j]));
-          line.geometry = new T.TubeGeometry(path, Math.max(selected * 20, 10), 2.6, 7, false);
-        }
-      }
-
+      });
       return { local, upstream, total };
     }
     const insert = group(scene);
@@ -454,15 +507,29 @@
         const pt = (z) => point(seg, 0, 0, z);
         stroke(pt(0), pt(150), 39, "#6a6573");
         stroke(pt(42), pt(108), 81, "#b8b6c0");
-        stroke(pt(42), pt(108), 76, paths[0].visible ? "#eceaf0" : "#fdfcf9");
+        stroke(pt(42), pt(108), 76, wiring.visible ? "#eceaf0" : "#fdfcf9");
         stroke(pt(0), pt(0), 17, "#d31160");
       }
       stroke(point(tool, 0, 0, 0), point(jaw, 0, 0, 0), 42, "#5d5966");
-      paths.forEach((path, k) => {
-        if (!path.visible) return;
-        const curves = path.geometry.parameters.path.curves;
-        for (const part of curves) stroke(screen(part.v1.clone()), screen(part.v2.clone()), 6, "#" + leadColor[k].toString(16).padStart(6, "0"));
-      });
+      if (wiring.visible) {
+        function drawBundle(target) {
+          const { runs, material } = bundles[target];
+          const color = material.color.getStyle();
+          const active = target === focus;
+          const width = Math.max(active ? 5.6 : focus < 0 ? 3.2 : 2, (active ? 1.6 : 0.85) / scale);
+          for (const { points, anchor } of runs) {
+            let pt = screen(points[0].world.clone());
+            for (let i = 1; i < points.length; i++) {
+              const next = screen(points[i].world.clone());
+              stroke(pt, next, width, color);
+              pt = next;
+            }
+            stroke(pt, pt, Math.max(2 * anchor.scale.x, 2.4 * width), color);
+          }
+        }
+        for (let j = 0; j < bundles.length; j++) if (j !== focus) drawBundle(j);
+        if (focus >= 0) drawBundle(focus);
+      }
       for (const d of [-1, 1]) {
         stroke(point(jaw, 0, 0, 0), point(jaw, 0, d * 63, 45), 22, "#d20b5f");
         stroke(point(jaw, 0, d * 63, 45), point(jaw, 0, d * 43, 105), 22, "#d20b5f");
@@ -487,7 +554,7 @@
       const hSpan = (span * h) / w;
       camera.left = -span * (capture ? 0.685 : 0.649);
       camera.right = camera.left + span;
-      camera.top = hSpan * (capture ? 0.622 : 0.535);
+      camera.top = hSpan * (capture ? 0.622 : 0.495);
       camera.bottom = camera.top - hSpan;
       camera.updateProjectionMatrix();
       camera.position.set(3000 * Math.sin(az) * Math.cos(el), 3000 * Math.sin(el), 3000 * Math.cos(az) * Math.cos(el));
@@ -531,7 +598,7 @@
       }
       render();
     }
-    return { update, render, hero, schematic: !renderer, dispose: () => renderer?.dispose() };
+    return { update, render, hero, colors, holes, schematic: !renderer, dispose: () => renderer?.dispose() };
   }
   window.iArmScene = makeScene;
 })();

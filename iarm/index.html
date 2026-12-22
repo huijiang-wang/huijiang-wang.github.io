@@ -58,13 +58,15 @@
           <div class="intro">
             <div class="tag">CABLE-DRIVEN ROBOTICS</div>
             <h1 aria-label="iArm">
-              <svg viewBox="0 0 306 91" aria-hidden="true">
-                <circle cx="11" cy="11" r="10" fill="#cd1261" />
-                <path fill="currentColor" d="M2 29H20V89H2ZM28 89L61 4H83L116 89H96L90 72H54L48 89ZM59 56H85L72 20Z" fill-rule="evenodd" />
-                <path
-                  fill="currentColor"
-                  d="M123 29H140V40Q146 26 164 28V46Q141 43 141 64V89H123ZM173 29H190V37C199 23 223 24 230 39C243 20 277 23 277 51V89H259V55C259 37 235 37 235 57V89H217V55C217 37 191 37 191 57V89H173Z"
-                />
+              <svg viewBox="0 0 38 12" aria-hidden="true">
+                <defs>
+                  <clipPath id="wordmark">
+                    <rect x=".22em" width="2.3em" height="1em" />
+                    <rect y=".16em" width=".24em" height="1em" />
+                  </clipPath>
+                </defs>
+                <text x="-.035em" y=".733em" clip-path="url(#wordmark)" fill="currentColor">iArm</text>
+                <circle cx=".104em" cy=".072em" r=".072em" fill="#cd1261" />
               </svg>
             </h1>
             <p class="subtitle" data-en="A six-joint cable-driven arm">六关节线驱动机械臂</p>
@@ -208,7 +210,9 @@
           <div class="label">02 <i></i> KINEMATICS</div>
           <div class="heading">
             <h2 data-en="One base, six moving joints">固定底座，六节联动</h2>
-            <p data-en="The cable view highlights the three cables that steer the tip.">走线透视显示控制末端关节的三根钢丝。</p>
+            <p data-en="Three cables drive each joint. In Cable view, trace all 18 or select a joint from 1 at the base to 6 at the tip.">
+              每个关节由三根钢丝驱动。开启走线透视可查看全部 18 根钢丝，也可按关节追踪。1 号靠近底座，6 号靠近末端。
+            </p>
           </div>
           <div class="lab">
             <div class="stage">
@@ -224,7 +228,24 @@
                 preload="none"
                 controls
               ></video>
-              <div class="stage-top"><span class="dot"></span><span id="status"></span></div>
+              <div class="stage-top"><span class="dot"></span><span id="status" aria-live="polite"></span></div>
+              <div class="cable-section" hidden>
+                <span data-en="Base cross section">底座截面</span>
+                <svg viewBox="-42 -42 84 84" role="img" aria-label="底座截面 · Base cross section">
+                  <circle r="40" fill="#fff" />
+                  <circle r="26" fill="#f7f6f9" />
+                  <path d="M-12 0H12 M0-12V12" />
+                </svg>
+              </div>
+              <div class="cable-picker" role="group" aria-label="关节线组 · Joint cables" hidden>
+                <button data-joint="0" data-en="All">全部</button>
+                <button data-joint="6">6</button>
+                <button data-joint="5">5</button>
+                <button data-joint="4">4</button>
+                <button data-joint="3">3</button>
+                <button data-joint="2">2</button>
+                <button data-joint="1">1</button>
+              </div>
             </div>
             <div class="panel">
               <div class="presets">
@@ -244,7 +265,7 @@
                 ><button id="reset">
                   <svg><use href="#reset-icon" /></svg><span data-en="Straighten">伸直</span>
                 </button>
-                <label class="toggle"><input type="checkbox" id="xray" /><span data-en="Cable view">走线透视</span></label>
+                <label class="toggle"><input type="checkbox" id="xray" aria-controls="model" /><span data-en="Cable view">走线透视</span></label>
               </div>
             </div>
           </div>
