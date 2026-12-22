@@ -91,6 +91,11 @@
     [26.9, "丝杠反转放线，另两根收线，关节转至 −6°", "The screw reverses. The other cables pull the joint to −6°."],
     [29.2, "三根钢丝回到初始长度，关节复位", "All three cables return to their neutral lengths."],
     [30.95, "驱动器归位，驱动板装回控制箱", "The drive returns to its tray and the tray slides back in."],
+    [35, "18 根钢丝分为六组，每组驱动一个关节", "Each of the six joints is driven by three cables."],
+    [38, "底座截面上，同组三个穿线孔相隔 120°", "At the base, the three holes in each group are 120° apart."],
+    [41, "相邻两组的孔位沿圆周错开 15°", "Adjacent groups are offset by 15°."],
+    [44, "钢丝穿过前面的关节，固定在所驱动的关节上", "Each cable runs through the arm to the joint it drives."],
+    [47, "每个关节固定三根钢丝，只有最后三根到达末端", "All 18 cables reach J1. Only three reach J6."],
   ];
   const sceneButtons = all(".scenes [data-start]");
   const zhLine = $("#step [lang=zh-CN]"),
@@ -108,7 +113,7 @@
     for (let k = 0; k < sceneButtons.length; k++) {
       const b = sceneButtons[k];
       const start = Number(b.dataset.start),
-        end = Number(sceneButtons[k + 1]?.dataset.start) || hero.duration || 35;
+        end = Number(sceneButtons[k + 1]?.dataset.start) || hero.duration || 51;
       b.style.setProperty("--playhead", Math.max(0, Math.min(1, (t - start) / (end - start))).toFixed(4));
       if (b === which) b.setAttribute("aria-current", "step");
       else b.removeAttribute("aria-current");
@@ -395,6 +400,8 @@
   english = params.get("lang") === "en";
   if (params.get("scene") === "drive") {
     hero.currentTime = Number($("#drive-box").dataset.start);
+  } else if (params.get("scene") === "cables") {
+    hero.currentTime = Number($("#cable-view").dataset.start);
   }
   translate();
 })();
