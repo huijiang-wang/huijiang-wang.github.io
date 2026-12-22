@@ -11,7 +11,7 @@
     />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" as="image" href="media/pla.webp" />
+    <link rel="preload" as="image" href="media/arm-white.webp" />
     <script defer src="main.js"></script>
   </head>
   <body>
@@ -82,8 +82,8 @@
               muted
               loop
               playsinline
-              poster="media/pla.webp"
-              src="media/mechanism.mp4"
+              poster="media/arm-white.webp"
+              src="media/arm-drive.mp4"
               aria-label="六节机械臂、线缆与丝杠驱动 · Arm, cable routing and lead screw drive"
               aria-describedby="step"
               id="overview"
@@ -136,9 +136,6 @@
           <div class="label">00 <i></i> PROJECT FILM</div>
           <div class="heading">
             <h2 data-en="iArm in motion">iArm 项目影片</h2>
-            <p data-en="The original defense film follows the design from assembly to the bench tests. It includes the early simulation models.">
-              最终答辩原片，记录了从机构装配到样机试验的过程，保留了早期方案的仿真画面。
-            </p>
           </div>
           <video
             controls
@@ -149,7 +146,7 @@
             id="feature"
             poster="media/final.webp"
             src="media/final.mp4"
-            aria-label="最终答辩影片 · Original project film"
+            aria-label="iArm 项目影片 · Project film"
           ></video>
         </div>
       </section>
@@ -169,7 +166,7 @@
               <button data-photo="reach">
                 <img src="media/reach.webp" loading="lazy" alt="红色夹具和白色分节臂 · Articulated prototype" /><svg><use href="#out" /></svg>
               </button>
-              <figcaption data-en="Bench prototype · 6 joints, 18 cables">答辩样机 · 6 个关节，18 根驱动线</figcaption>
+              <figcaption data-en="Bench prototype · 6 joints, 18 cables">样机 · 6 个关节，18 根驱动线</figcaption>
             </figure>
             <div class="copy">
               <h3 data-en="Three cables control two axes">三根线，两个转轴</h3>
@@ -211,14 +208,22 @@
           <div class="label">02 <i></i> KINEMATICS</div>
           <div class="heading">
             <h2 data-en="One base, six moving joints">固定底座，六节联动</h2>
-            <p data-en="Choose a motion to play it. Turn on the cable view to follow the three cables that steer the last joint.">
-              点选动作即可播放。打开走线透视，可以沿臂身追踪控制末端关节的三根钢丝。
-            </p>
+            <p data-en="The cable view highlights the three cables that steer the tip.">走线透视显示控制末端关节的三根钢丝。</p>
           </div>
           <div class="lab">
             <div class="stage">
               <canvas id="model" role="img" aria-label="六关节运动学模型 · Six-joint kinematic model"></canvas>
-              <video muted loop playsinline hidden class="fallback" src="media/mechanism.mp4" poster="media/pla.webp" preload="none" controls></video>
+              <video
+                muted
+                loop
+                playsinline
+                hidden
+                class="fallback"
+                src="media/arm-drive.mp4"
+                poster="media/arm-white.webp"
+                preload="none"
+                controls
+              ></video>
               <div class="stage-top"><span class="dot"></span><span id="status"></span></div>
             </div>
             <div class="panel">
@@ -265,10 +270,8 @@
                 >
                   Arduino Mega 2560 通过 TB6600 驱动器控制步进电机。T8 丝杠每转一圈，滑块移动 8 mm，带动对应的钢丝收放。
                 </p>
-                <p
-                  data-en="Switch between two entries in the 12° worksheet. In group 7, cable C has the largest change for horizontal bending, while A and B do most of the work for vertical bending."
-                >
-                  切换原始 12° 工作表中的两个方向。以第 7 组为例，水平弯曲时 C 线的变化量最大，竖直弯曲时主要由 A、B 两根线收放。
+                <p data-en="In group 7, cable C travels furthest in a horizontal bend. In a vertical bend, cables A and B travel furthest.">
+                  第 7 组水平弯曲时，C 线行程最大。竖直弯曲时，位移主要集中在 A、B 两线。
                 </p>
               </div>
               <div>
@@ -300,9 +303,7 @@
           <div class="label">04 <i></i> BENCH TESTS</div>
           <div class="heading">
             <h2 data-en="Through the opening">穿过一道窄孔</h2>
-            <p data-en="Watch the arm lift, curl its tip and guide a ball through a ring. Four fixed-camera excerpts play at the original speed.">
-              先看臂身抬升和末端弯曲，再看夹爪带球穿环、从隔板后撤回。四段固定机位实拍均按原速播放。
-            </p>
+            <p data-en="Fixed-camera footage · Real time">固定机位 · 原速实拍</p>
           </div>
           <div class="cinema">
             <video
